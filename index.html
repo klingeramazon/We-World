@@ -3,248 +3,815 @@
 <head>
   <base target="_top">
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#29262e">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#25232b">
   <title>NÓS — Nosso Mundo</title>
   <style>
-    :root{--ink:#30282d;--muted:#796d73;--pink:#d84d78;--pink2:#ef789b;--rose:#f9e9ee;--line:#eadde1;--paper:#fffdfc;--bg:#f8f4f5;--sidebar:#29262e;--green:#33836e;--shadow:0 8px 24px rgba(80,35,55,.09)}
-    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif} button,input,textarea,select{font:inherit} button{cursor:pointer}
-    .hidden{display:none!important}.app{min-height:100vh;display:grid;grid-template-columns:226px minmax(0,1fr)}
-    .sidebar{background:var(--sidebar);color:#fff;padding:21px 14px;display:flex;flex-direction:column;min-height:100vh;position:sticky;top:0;height:100vh}
-    .brand{text-align:center;margin:0 0 18px}.heart{font-size:34px;color:#f0799c;line-height:1}.brand-name{font:italic 28px/1 Georgia,serif;margin-top:6px}.brand-line{width:74px;height:3px;background:var(--pink);border-radius:5px;margin:10px auto 0;transform:rotate(-6deg)}
-    .nav-scroll{overflow:auto;min-height:0}.nav-group{margin:15px 0 5px;padding:0 11px;color:#bdadb5;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}.nav{display:grid;gap:4px}.nav button{border:0;color:#e9e3e7;background:transparent;text-align:left;padding:9px 10px;border-radius:11px;display:flex;align-items:center;gap:9px;font-size:12px;width:100%}.nav button:hover{background:#ffffff16}.nav button.active{background:linear-gradient(110deg,#d83b6c,#e74d78);color:white;box-shadow:0 4px 14px #d93f7040}.nav .ico{width:19px;text-align:center;font-size:15px}.side-note{margin:auto 0 4px;text-align:center;color:#f2c5d4;font:italic 15px/1.2 Georgia,serif;padding-top:14px}
-    main{min-width:0;padding:0 0 28px}.topbar{height:58px;padding:0 clamp(17px,3vw,35px);display:flex;align-items:center;justify-content:flex-end;gap:12px;color:var(--muted);font-size:12px}.user-badge{background:white;border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--ink);font-weight:650}.logout{border:0;background:transparent;color:#bd315e;text-decoration:underline;font-size:12px}.hero{min-height:212px;position:relative;overflow:hidden;color:white;background:linear-gradient(110deg,rgba(35,23,32,.62),rgba(35,23,32,.04)),linear-gradient(120deg,#753c54,#b45f79 57%,#e7b1be);display:flex;align-items:center}.hero:after{content:"♡";position:absolute;right:5%;top:-58px;color:#ffffff20;font:270px/1 Georgia,serif;transform:rotate(-12deg);pointer-events:none}.hero-content{position:relative;z-index:1;padding:31px clamp(22px,5vw,62px);max-width:730px}.hero-title{font:italic clamp(38px,5vw,59px)/1.02 Georgia,serif;margin:0 0 8px}.hero-sub{margin:0;color:#fff0f5;font-size:14px;line-height:1.5}.content{max-width:1500px;margin:auto;padding:22px clamp(16px,2.4vw,32px)}
-    .page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:18px}.page-title{font:28px/1.15 Georgia,serif;margin:0}.page-desc{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.5}.primary{border:0;border-radius:12px;padding:11px 15px;background:var(--pink);color:white;font-weight:700;font-size:13px;box-shadow:0 5px 14px #d93f7033}.primary:hover{background:#c43d68}.secondary{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:white;color:var(--ink);font-size:12px;font-weight:600}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 16px}.toolbar input,.toolbar select{min-height:39px;border:1px solid var(--line);border-radius:10px;background:white;padding:8px 11px;color:var(--ink);font-size:13px}.toolbar input{flex:1;min-width:180px}
-    .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px}.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}.card h3{font:20px Georgia,serif;margin:0 0 7px}.card p{margin:0;color:#685d63;font-size:13px;line-height:1.55}.card .small{font-size:11px;color:var(--muted)}.eyebrow{margin:0 0 8px;color:var(--pink);font-size:10px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}.home-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(245px,.8fr);gap:15px}.home-stack{display:grid;gap:14px}.date-card{background:linear-gradient(145deg,#fff,#fae8ee);border:1px solid #f1d3df;border-radius:16px;padding:17px}.date-card h3{font:20px Georgia,serif;margin:0 0 7px}.date-main{font-size:13px;color:#63555d;line-height:1.5}.timeline{display:grid;gap:11px}.memory{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px}.memory-art{min-height:74px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(140deg,#f5d9df,#eab2c0);font-size:25px}.memory:nth-child(2) .memory-art{background:linear-gradient(140deg,#d5e7e4,#99c2b7)}.memory:nth-child(3) .memory-art{background:linear-gradient(140deg,#f3e8c8,#dfc486)}.memory h4{margin:0 0 5px;font:18px Georgia,serif}.memory p{margin:0;color:#685d63;font-size:12px;line-height:1.4}.meta{margin:0 0 5px;color:var(--pink);font-size:10px;font-weight:700;letter-spacing:.06em}.badge{display:inline-block;margin-top:8px;background:var(--rose);color:#9a365a;border-radius:99px;padding:4px 8px;font-size:10px;font-weight:700}.badge.shared{background:#e4f2ed;color:#2e725e}.empty{padding:28px 15px;text-align:center;color:var(--muted);border:1px dashed #d8c6cd;border-radius:14px;font-size:13px;line-height:1.55}.muted{color:var(--muted)}
-    .love-intro{background:linear-gradient(120deg,#fff4f7,#fff);border:1px solid #f0d4de;border-radius:16px;padding:18px;margin-bottom:15px}.love-intro blockquote{margin:7px 0 0;color:#79334e;font:italic 18px/1.4 Georgia,serif}.prompt-list{display:grid;gap:7px;margin-top:10px}.prompt-chip{padding:8px 10px;border-radius:10px;background:#fff6f8;color:#654a55;font-size:12px;line-height:1.45}.agreement-list{display:grid;gap:9px}.agreement{display:flex;align-items:flex-start;gap:11px;padding:12px 13px;background:white;border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.45}.agreement input{accent-color:var(--pink);width:18px;height:18px;flex:0 0 auto;margin:0}.agreement-count{margin:12px 0;color:var(--muted);font-size:12px}.quote{margin:0;padding:13px 15px;border-left:3px solid var(--pink);background:#fff7f9;border-radius:0 10px 10px 0;color:#5d4850;font:italic 15px/1.5 Georgia,serif}.verse-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.quick-question{background:#fff5f8;border:1px solid #f1d5df;border-radius:14px;padding:15px;margin-bottom:15px}.quick-question h3{font:20px Georgia,serif;margin:0 0 7px}.quick-question p{margin:0;font-size:14px;line-height:1.5}.draw-result{font:italic 19px Georgia,serif;color:#833653;margin:11px 0 0}
-    .dialog{width:min(520px,calc(100% - 24px));border:0;border-radius:18px;padding:0;background:var(--paper);color:var(--ink);box-shadow:0 25px 80px #21121b55}.dialog::backdrop{background:#2418229c}.dialog-head{padding:19px 21px 11px;border-bottom:1px solid var(--line)}.dialog-head h2{font:24px Georgia,serif;margin:0}.dialog-body{padding:16px 21px}.form-grid{display:grid;gap:12px}.field{display:grid;gap:5px;color:#5d5057;font-size:12px;font-weight:650}.field input,.field textarea,.field select{width:100%;min-height:42px;border:1px solid #dbc9d0;border-radius:9px;background:white;padding:9px 10px;color:var(--ink);font-size:14px}.field textarea{min-height:91px;resize:vertical}.form-help{color:var(--muted);font-weight:400;line-height:1.4}.checkrow{display:flex;align-items:flex-start;gap:9px;font-size:12px;color:#5d5057;line-height:1.4}.checkrow input{accent-color:var(--pink);margin:1px 0 0}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;padding:0 21px 19px}.error{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#fff0f0;color:#a02c38;font-size:12px}.toast{position:fixed;right:18px;bottom:18px;z-index:10;background:#30282d;color:white;padding:11px 15px;border-radius:11px;box-shadow:var(--shadow);font-size:13px}.loading{color:var(--muted);font-size:13px;padding:16px 0}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(145deg,#fbecf1,#f8f4f5)}.login-card{width:min(420px,100%);background:white;border:1px solid var(--line);border-radius:21px;padding:27px;box-shadow:0 18px 45px #50334420}.login-brand{text-align:center;margin-bottom:21px}.login-brand .heart{font-size:40px}.login-brand h1{font:italic 34px Georgia,serif;margin:7px 0 4px}.login-brand p{color:var(--muted);margin:0;font-size:13px}.login-card .field{margin-top:12px}.login-card .primary{width:100%;margin-top:17px;min-height:45px}.login-hint{text-align:center;color:var(--muted);font-size:11px;margin:13px 0 0}
-    @media(max-width:900px){.app{grid-template-columns:190px minmax(0,1fr)}.home-grid{grid-template-columns:1fr}}
-    @media(max-width:650px){.app{display:block}.sidebar{position:static;height:auto;min-height:0;padding:10px 12px;gap:9px}.brand{display:flex;align-items:center;gap:8px;text-align:left;margin:0}.brand .heart{font-size:24px}.brand-name{font-size:21px;margin:0}.brand-line,.side-note{display:none}.nav-scroll{overflow:visible}.nav-group{display:none}.nav{display:flex;overflow-x:auto;gap:5px;padding:2px 0 4px}.nav button{width:auto;white-space:nowrap;min-height:39px;font-size:11px;padding:7px 9px}.nav .ico{width:auto}.topbar{height:48px}.hero{min-height:166px}.hero:after{right:-58px;top:0;font-size:180px}.content{padding:18px 13px}.page-head{display:block}.page-head .primary{margin-top:13px;width:100%}.page-title{font-size:25px}.toolbar{display:grid;grid-template-columns:1fr}.toolbar input{min-width:0}.card-grid{grid-template-columns:1fr}.memory{grid-template-columns:66px minmax(0,1fr)}.memory-art{min-height:68px}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
-    .server-box{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.server-box summary{cursor:pointer;font-weight:650;text-align:center;color:#6d4a58}.server-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.server-actions .secondary{flex:1;min-width:130px}.server-box .login-hint{margin-top:10px}
-    .refresh{border:0;background:transparent;color:#6d4a58;text-decoration:underline;font-size:12px}
-    .memory-art{overflow:hidden}.memory-art img{width:100%;height:100%;min-height:74px;object-fit:cover}
+    :root{
+      --ink:#292630; --muted:#77717d; --pink:#d93f70; --pink2:#ef6b91;
+      --rose:#fdebf1; --rose2:#f8d7e2; --paper:#fffdfd; --line:#f0dce4;
+      --green:#268b70; --blue:#397eb4; --shadow:0 8px 26px rgba(80,35,55,.08);
+      --sidebar:#24232b;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:#f8f5f7;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    h2,h3,p{margin-top:0}
+    .hidden{display:none!important}
+
+    /* ---------- estrutura (menu lateral + conteúdo) ---------- */
+    .app{min-height:100vh;display:grid;grid-template-columns:220px minmax(0,1fr)}
+    .sidebar{background:var(--sidebar);color:#fff;padding:24px 16px;display:flex;flex-direction:column;min-height:100vh;position:sticky;top:0;height:100vh}
+    .brand{text-align:center;margin:0 0 34px}
+    .brand .heart{font-size:43px;color:#f05b89;line-height:1}
+    .brand-name{font-family:Georgia,serif;font-style:italic;font-size:29px;line-height:1.02;margin-top:8px}
+    .brand-line{width:86px;height:3px;background:var(--pink);border-radius:5px;margin:12px auto 0;transform:rotate(-7deg)}
+    .nav{display:grid;gap:7px}
+    .nav button{border:0;color:#e9e6eb;background:transparent;text-align:left;padding:12px 13px;border-radius:13px;display:flex;align-items:center;gap:12px;font-size:14px;transition:.2s}
+    .nav button:hover{background:#ffffff14}
+    .nav button.active{background:linear-gradient(110deg,#d83b6c,#e74d78);color:white;box-shadow:0 5px 16px #d93f7040}
+    .nav .ico{width:21px;text-align:center;font-size:18px}
+    .sidebar-note{margin:auto auto 12px;text-align:center;color:#f2c5d4;font-family:Georgia,serif;font-style:italic;font-size:21px;line-height:1.1}
+    .sidebar-note span{display:block;font-size:29px;margin-top:8px}
+    main{min-width:0;padding:0 0 26px}
+    .hero{height:265px;position:relative;overflow:hidden;color:white;background:
+      linear-gradient(90deg,rgba(25,20,28,.45),rgba(25,20,28,.03) 70%),
+      linear-gradient(0deg,rgba(25,20,28,.28),transparent 55%),
+      url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=85") center 48%/cover,
+      linear-gradient(120deg,#753c54,#b45f79 57%,#e7b1be)}
+    .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,18,25,.25),transparent 75%);pointer-events:none}
+    .hero-content{position:relative;z-index:1;padding:44px clamp(24px,5vw,70px);max-width:850px}
+    .hero-title{font-family:Georgia,serif;font-style:italic;font-size:clamp(38px,5vw,64px);font-weight:400;margin:0 0 6px;text-shadow:0 2px 15px #30202b70}
+    .hero-sub{font-size:17px;margin:0 0 0 10px}
+    .date-pill{position:absolute;z-index:2;right:28px;top:24px;background:#fff0f4e8;color:#392d36;padding:13px 18px;border-radius:16px;font-size:13px;line-height:1.55;box-shadow:var(--shadow)}
+    .pill-links{display:flex;gap:12px;margin-top:4px}
+    .link-btn{border:0;background:transparent;padding:0;color:#c62e60;font-size:12px;font-weight:700;text-decoration:underline}
+    .content{padding:22px clamp(16px,2vw,28px);max-width:1600px;margin:auto}
+    #pageContent.fade{animation:fadeIn .35s ease}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    footer{text-align:center;color:#99919b;font-size:11px;padding:22px 10px 0}
+
+    /* ---------- início ---------- */
+    .welcome-row{display:grid;grid-template-columns:1.1fr 1fr .83fr;gap:16px;align-items:stretch;margin-bottom:17px}
+    .welcome{display:flex;align-items:center;gap:17px;padding:15px 12px}
+    .welcome-heart{font-size:54px;color:var(--pink)}
+    .welcome h2{font-size:21px;margin-bottom:7px}
+    .welcome p{font-size:13px;line-height:1.5;margin:0;color:#514a54}
+    .highlight{border:1px solid #f5d2df;border-radius:17px;padding:14px 16px;background:linear-gradient(120deg,#fbdce7,#fff0f4);display:flex;gap:12px;align-items:center;min-width:0;justify-content:space-between}
+    .highlight .big{font-size:26px}
+    .highlight h3{font-size:15px;margin:0 0 7px}
+    .highlight p{font-size:12px;color:#655966;margin:0 0 7px;line-height:1.4}
+    .highlight a{font-size:12px;color:#c62e60;font-weight:700;text-decoration:none}
+    .polaroid{width:76px;height:83px;flex:0 0 auto;background:#fff;padding:5px 5px 13px;transform:rotate(5deg);box-shadow:0 4px 10px #8d536244}
+    .polaroid img{width:100%;height:100%;object-fit:cover}
+    .section-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px}
+    .group{border:1px solid var(--line);border-radius:18px;padding:15px;background:#fffdfd;box-shadow:0 3px 12px #5d33400a}
+    .group-head{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+    .group-icon{font-size:28px}
+    .group-head h2{font-size:18px;margin:0 0 3px}
+    .group-head p{font-size:12px;color:var(--muted);margin:0}
+    .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+    .tiles.big{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
+    .tile{border:1px solid #eee7eb;border-radius:14px;background:linear-gradient(145deg,#fff,#fbf7f9);min-height:76px;padding:10px 5px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;color:var(--ink);box-shadow:0 3px 7px #34202a0b;transition:.2s}
+    .tile:hover{transform:translateY(-3px);border-color:#edb6c9;box-shadow:var(--shadow)}
+    .tile .emoji{font-size:22px}
+    .tile span:last-child{font-size:12px;font-weight:600;text-align:center}
+    .group.personal{border-color:#f2cad8}
+    .group.couple{border-color:#f2c9d8}
+    .group.experience{border-color:#d8e9e3}
+    .group.experience .group-head h2{color:#176b68}
+    .lower-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+    .feature-card{min-height:124px;border-radius:17px;padding:15px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;border:1px solid transparent}
+    .feature-card h3{font-size:15px;margin:0 0 4px}
+    .feature-card p{font-size:12px;margin:0;color:#514a54}
+    .feature-card .deco{position:absolute;right:12px;bottom:7px;font-size:38px;opacity:.88}
+    .feature-card button{align-self:flex-start;border:1px solid currentColor;background:#ffffff70;border-radius:999px;padding:6px 13px;font-size:11px;font-weight:700;color:inherit;margin-top:10px}
+    .evolution{background:#eaf7e9;border-color:#cce7c9;color:#176b51}
+    .watch{background:#f0e8ff;border-color:#ded0fb;color:#5e3e9b}
+    .gift{background:#fff0d9;border-color:#f7ddb0;color:#9c5b12}
+    .future{background:#eaf6e8;border-color:#cde5c7;color:#387d32}
+    .bottom-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:16px}
+    .bottom-card{background:#fff0f4;border:1px solid #f4d1dd;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;min-height:85px}
+    .bottom-card .symbol{font-size:27px;color:var(--pink)}
+    .bottom-card h3{font-size:13px;margin:0 0 5px}
+    .bottom-card p{font-size:11px;margin:0;color:#625560}
+    .quote{justify-content:center;text-align:center;background:linear-gradient(120deg,#fff0f1,#fce2e8);font-family:Georgia,serif;font-style:italic;font-size:19px}
+    .quote .symbol{font-size:28px}
+    .bottom-card button{margin-top:7px;border:1px solid #dc4774;border-radius:999px;background:#fff8fa;color:#c62e60;padding:5px 10px;font-size:11px}
+
+    /* ---------- páginas de seção ---------- */
+    .page-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 0 20px}
+    .page-header h1{font-family:Georgia,serif;font-size:27px;font-weight:400;margin:0 0 5px}
+    .page-header p{color:var(--muted);font-size:13px;margin:0;line-height:1.5}
+    .primary{border:0;background:var(--pink);color:white;padding:10px 16px;border-radius:11px;font-weight:700;box-shadow:0 5px 13px #d93f7033}
+    .primary:hover{background:#c43d68}
+    .secondary{border:1px solid #e7dce2;background:white;padding:9px 14px;border-radius:10px;color:var(--ink);font-weight:600;font-size:13px}
+    .panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 16px #5d33400a;margin-bottom:14px}
+    .empty{padding:30px 15px;text-align:center;color:var(--muted);border:1px dashed #d8c6cd;border-radius:14px;font-size:13px;line-height:1.55}
+    .empty .emoji{font-size:34px;margin-bottom:8px}
+    .loading{color:var(--muted);font-size:13px;padding:16px 0}
+    .error{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#fff0f0;color:#a02c38;font-size:12px}
+    .small{font-size:11px;color:var(--muted)}
+    .toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 14px}
+    .toolbar input,.toolbar select{min-height:39px;border:1px solid var(--line);border-radius:10px;background:white;padding:8px 11px;color:var(--ink);font-size:13px}
+    .toolbar input{flex:1;min-width:170px}
+    .list{display:grid;gap:9px}
+    .list-item{display:flex;justify-content:space-between;gap:12px;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff;flex-wrap:wrap;transition:.2s}
+    .list-item:hover{box-shadow:var(--shadow)}
+    .list-item.done{opacity:.62}
+    .list-item.alert{border-color:var(--pink);box-shadow:0 0 0 2px #d93f7022}
+    .list-item.in{border-left:5px solid var(--green)} .list-item.out{border-left:5px solid #d95a5a}
+    .list-main{flex:1;min-width:190px}
+    .list-main strong{font-size:14px;display:block;margin-bottom:3px;word-break:break-word}
+    .list-meta{font-size:12px;color:var(--muted);line-height:1.5}
+    .row-note{font-size:13px;color:#685d63;margin:6px 0 0;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+    .row-note a,.list-meta a{color:#c62e60}
+    .pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+    .pill{font-size:10px;font-weight:700;padding:4px 8px;border-radius:99px;background:var(--rose);color:#9a365a}
+    .pill.green{background:#e4f2ed;color:#2e725e} .pill.gold{background:#fff0d9;color:#9c5b12} .pill.red{background:#fde8e8;color:#b13a3a}
+    .list-side{display:flex;gap:7px;align-items:center;align-self:flex-start;flex-wrap:wrap}
+    .mini-select{border:1px solid #e6dce2;border-radius:9px;padding:6px 8px;font-size:12px;background:white;max-width:150px}
+    .icon-btn{border:1px solid #e7dce2;background:white;border-radius:9px;padding:5px 8px;font-size:14px}
+    .icon-btn:hover{background:var(--rose)}
+    .bar{height:8px;border-radius:8px;background:#f0dce4;overflow:hidden;margin-top:9px}
+    .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--pink2));transition:width .6s}
+    .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
+    .sum-box{background:white;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+    .sum-box small{display:block;color:var(--muted);font-size:11px}
+    .sum-box b{font-size:16px}.sum-box.in b{color:var(--green)}.sum-box.out b{color:#d95a5a}
+    .memory-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:13px}
+    .memory{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:white;transition:.2s}
+    .memory:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+    .memory img,.memory .noimg{width:100%;height:145px;object-fit:cover;display:grid;place-items:center;background:#fdebf1;font-size:38px}
+    .memory .meta{padding:10px}
+    .memory strong{font-size:13px;display:block;margin-bottom:4px;word-break:break-word}
+    .memory small{color:var(--muted)}
+    .memory .row-note{font-size:12px}
+    .memory .list-side{margin-top:8px}
+    .love-intro{background:linear-gradient(120deg,#fff4f7,#fff);border:1px solid #f0d4de;border-radius:16px;padding:18px;margin-bottom:15px}
+    .love-intro blockquote{margin:7px 0 0;color:#79334e;font:italic 18px/1.4 Georgia,serif}
+    .eyebrow{margin:0 0 8px;color:var(--pink);font-size:10px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+    .prompt-list{display:grid;gap:7px;margin-top:10px}
+    .prompt-chip{padding:8px 10px;border-radius:10px;background:#fff6f8;color:#654a55;font-size:12px;line-height:1.45}
+    .quick-question{background:#fff5f8;border:1px solid #f1d5df;border-radius:14px;padding:15px;margin-bottom:15px}
+    .quick-question h3{font:20px Georgia,serif;margin:0 0 7px}
+    .draw-result{font:italic 19px Georgia,serif;color:#833653;margin:11px 0 0}
+    .quote-block{margin:0 0 16px;padding:13px 15px;border-left:3px solid var(--pink);background:#fff7f9;border-radius:0 10px 10px 0;color:#5d4850;font:italic 15px/1.5 Georgia,serif}
+    .agreement-list{display:grid;gap:9px}
+    .agreement{display:flex;align-items:flex-start;gap:11px;padding:12px 13px;background:white;border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.45}
+    .agreement input{accent-color:var(--pink);width:18px;height:18px;flex:0 0 auto;margin:0}
+    .settings-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+    /* ---------- formulários ---------- */
+    .field{display:grid;gap:5px;color:#5d5057;font-size:12px;font-weight:650;margin-bottom:12px}
+    .field input,.field textarea,.field select{width:100%;min-height:42px;border:1px solid #dbc9d0;border-radius:9px;background:white;padding:9px 10px;color:var(--ink);font-size:14px;outline:none}
+    .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--pink);box-shadow:0 0 0 3px #d93f7018}
+    .field textarea{min-height:91px;resize:vertical}
+    .form-help{color:var(--muted);font-weight:400;line-height:1.4}
+    .checkrow{display:flex;align-items:flex-start;gap:9px;font-size:12px;color:#5d5057;line-height:1.4;margin-bottom:6px}
+    .checkrow input{accent-color:var(--pink);margin:1px 0 0}
+    dialog.modal{width:min(480px,calc(100% - 24px));border:0;border-radius:18px;padding:0;background:var(--paper);color:var(--ink);box-shadow:0 25px 80px #21121b55;max-height:92vh}
+    dialog.modal::backdrop{background:#2418229c}
+    dialog.modal[open]{animation:fadeIn .25s ease}
+    .modal-head{padding:19px 21px 11px;border-bottom:1px solid var(--line)}
+    .modal-head h2{font:24px Georgia,serif;margin:0}
+    .modal-body{padding:16px 21px;overflow:auto;max-height:68vh}
+    .modal-actions{display:flex;justify-content:flex-end;gap:8px;padding:0 21px 19px}
+    .toast{position:fixed;bottom:22px;right:22px;background:#292630;color:white;padding:12px 16px;border-radius:11px;box-shadow:var(--shadow);z-index:30;font-size:13px;max-width:calc(100vw - 44px)}
+
+    /* ---------- login ---------- */
+    .login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(145deg,#fbecf1,#f8f4f5)}
+    .login-card{width:min(420px,100%);background:white;border:1px solid var(--line);border-radius:21px;padding:27px;box-shadow:0 18px 45px #50334420}
+    .login-brand{text-align:center;margin-bottom:21px}
+    .login-brand .heart{font-size:40px;color:#f0799c;line-height:1}
+    .login-brand h1{font:italic 34px Georgia,serif;margin:7px 0 4px}
+    .login-brand p{color:var(--muted);margin:0;font-size:13px}
+    .login-card .field{margin-top:12px}
+    .login-card .primary{width:100%;margin-top:17px;min-height:45px}
+    .login-hint{text-align:center;color:var(--muted);font-size:11px;margin:13px 0 0}
+    .server-box{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+    .server-box summary{cursor:pointer;font-weight:650;text-align:center;color:#6d4a58}
+    .server-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+    .server-actions .secondary{flex:1;min-width:130px}
+    .server-box .login-hint{margin-top:10px}
+
+    @media(max-width:1100px){
+      .app{grid-template-columns:190px minmax(0,1fr)}
+      .welcome-row{grid-template-columns:1fr 1fr}
+      .welcome{grid-column:1/-1}
+      .section-grid{grid-template-columns:1fr 1fr}
+      .group.experience{grid-column:1/-1}
+      .lower-grid{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:700px){
+      .app{display:block;padding-bottom:68px}
+      .sidebar{position:fixed;z-index:10;top:auto;bottom:0;left:0;right:0;height:64px;min-height:0;padding:5px 7px;display:block}
+      .brand,.sidebar-note{display:none}
+      .nav{display:flex;justify-content:space-around;gap:2px;height:100%}
+      .nav button{flex:1;justify-content:center;flex-direction:column;gap:2px;padding:5px 2px;font-size:9px;border-radius:9px;text-align:center}
+      .nav .ico{font-size:17px}
+      .hero{height:210px}
+      .hero-content{padding:47px 20px}
+      .hero-title{font-size:42px}
+      .hero-sub{font-size:13px;margin-left:2px}
+      .date-pill{right:12px;top:12px;padding:7px 10px;font-size:10px}
+      .content{padding:14px 12px}
+      .welcome-row{grid-template-columns:1fr}
+      .welcome{grid-column:auto;padding:8px}
+      .highlight{min-height:100px}
+      .section-grid{grid-template-columns:1fr}
+      .group.experience{grid-column:auto}
+      .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+      .tile{min-height:68px}
+      .tile span:last-child{font-size:10px}
+      .lower-grid{grid-template-columns:1fr 1fr;gap:8px}
+      .feature-card{min-height:125px;padding:11px}
+      .feature-card h3{font-size:13px}
+      .feature-card p{font-size:10px;max-width:80%}
+      .feature-card .deco{font-size:30px;right:7px}
+      .bottom-row{grid-template-columns:1fr}
+      .page-header{align-items:flex-start;flex-direction:column}
+      .page-header .primary{width:100%}
+      .toolbar{display:grid;grid-template-columns:1fr}
+      .toolbar input{min-width:0}
+      .toast{right:12px;left:12px;bottom:78px}
+    }
+    @media(max-width:390px){.tiles{grid-template-columns:repeat(2,1fr)}.lower-grid{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
   </style>
 </head>
 <body>
-  <section id="loginView" class="login-wrap">
-    <form id="loginForm" class="login-card">
-      <div class="login-brand"><div class="heart" aria-hidden="true">♥</div><h1>NÓS</h1><p>Um cantinho para cuidar da nossa história.</p></div>
-      <div id="loginError" class="error hidden" role="alert"></div>
-      <label class="field">Seu nome<input id="loginName" autocomplete="username" required maxlength="120"></label>
-      <label class="field">Sua senha<input id="loginPassword" type="password" autocomplete="current-password" required></label>
-      <button id="loginButton" class="primary" type="submit">Entrar no nosso mundo</button>
-      <p class="login-hint">Use o nome e a senha cadastrados na aba “usuarios”.</p>
-      <details id="serverBox" class="server-box">
-        <summary>⚙ Configurar servidor</summary>
-        <label class="field">URL do Apps Script (termina em /exec)
-          <input id="apiUrlInput" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec">
-        </label>
-        <div class="server-actions">
-          <button id="saveApiUrl" class="secondary" type="button">Salvar URL</button>
-          <button id="refreshApp" class="secondary" type="button">Atualizar página (limpar cache)</button>
-        </div>
-        <p id="serverStatus" class="login-hint" role="status"></p>
-      </details>
-    </form>
-  </section>
 
-  <div id="appView" class="app hidden">
-    <aside class="sidebar">
-      <div class="brand"><div class="heart" aria-hidden="true">♥</div><div><div class="brand-name">NÓS</div><div style="font-size:10px;color:#d7cbd1">nosso mundo</div></div></div>
-      <div class="nav-scroll"><nav id="navigation" class="nav" aria-label="Seções do NÓS"></nav></div>
-      <p class="side-note">“Cuidar também é<br>aprender a escutar.”</p>
-    </aside>
-    <main>
-      <div class="topbar"><span id="todayLabel"></span><span id="userBadge" class="user-badge"></span><button id="refreshData" class="refresh" type="button" title="Buscar de novo os registros">↻ Atualizar</button><button id="logoutButton" class="logout" type="button">Sair</button></div>
-      <header class="hero"><div class="hero-content"><h1 class="hero-title">Nosso mundo</h1><p class="hero-sub">Lembranças, planos e pequenos gestos para cuidar do que construímos juntos.</p></div></header>
-      <section id="pageContent" class="content" aria-live="polite"></section>
-    </main>
-  </div>
+<!-- ============ ENTRADA ============ -->
+<section id="loginView" class="login-wrap">
+  <form id="loginForm" class="login-card">
+    <div class="login-brand"><div class="heart" aria-hidden="true">♥</div><h1>NÓS</h1><p>Um cantinho para cuidar da nossa história.</p></div>
+    <div id="loginError" class="error hidden" role="alert"></div>
+    <label class="field">Seu nome<input id="loginName" autocomplete="username" required maxlength="120"></label>
+    <label class="field">Sua senha<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+    <button id="loginButton" class="primary" type="submit">Entrar no nosso mundo</button>
+    <p class="login-hint">Use o nome e a senha cadastrados na aba “usuarios”.</p>
+    <details id="serverBox" class="server-box">
+      <summary>⚙ Configurar servidor</summary>
+      <label class="field">URL do Apps Script (termina em /exec)
+        <input id="apiUrlInput" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec">
+      </label>
+      <div class="server-actions">
+        <button id="saveApiUrl" class="secondary" type="button">Salvar URL</button>
+        <button id="refreshApp" class="secondary" type="button">Atualizar página (limpar cache)</button>
+      </div>
+      <p id="serverStatus" class="login-hint" role="status"></p>
+    </details>
+  </form>
+</section>
 
-  <dialog id="entryDialog" class="dialog" aria-labelledby="dialogTitle">
-    <form id="entryForm">
-      <div class="dialog-head"><h2 id="dialogTitle">Novo registro</h2></div>
-      <div class="dialog-body"><div id="formError" class="error hidden" role="alert"></div><div id="formFields" class="form-grid"></div></div>
-      <div class="dialog-actions"><button id="cancelEntry" class="secondary" type="button">Cancelar</button><button id="saveEntry" class="primary" type="submit">Guardar</button></div>
-    </form>
-  </dialog>
-  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<!-- ============ APLICATIVO ============ -->
+<div id="appView" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="heart" aria-hidden="true">♡</div>
+      <div class="brand-name">Nosso<br> Mundo</div>
+      <div class="brand-line"></div>
+    </div>
+    <nav id="navigation" class="nav" aria-label="Navegação principal"></nav>
+    <div class="sidebar-note">Juntos,<br>sempre!<span>♡</span></div>
+  </aside>
 
-  <script>
-    const MODULES = {
-      memorias:{label:"Nossas lembranças",icon:"♡",group:"Nossa história",desc:"Fotos, histórias e momentos que queremos guardar.",categories:["Passeio","Viagem","Comemoração","Dia a dia","Outro"],placeholder:"Conte o que aconteceu e por que esse momento é especial."},
-      amor:{label:"Nosso Jeito de Amar",icon:"❤",group:"Nosso cuidado",desc:"Um espaço de diálogo para conhecer sentimentos, respeitar limites e cuidar um do outro.",categories:["O que me chateia","O que nunca devemos fazer","Como gosto de ser cuidado(a)","Como resolver nossos conflitos","O que precisamos melhorar","Resposta às perguntas"],placeholder:"Escreva com sinceridade, usando exemplos e falando sobre como você se sente."},
-      ciclo:{label:"Meu Ciclo Menstrual",icon:"🌙",group:"Meu espaço",desc:"Registre cada período com suas próprias datas. Você pode adicionar mais de um registro no mesmo mês; as informações ficam privadas para sua conta.",categories:["Menstruação","Outro sangramento"],placeholder:"Se quiser, anote sintomas ou observações para seu acompanhamento pessoal."},
-      acordos:{label:"Nosso compromisso",icon:"✓",group:"Nosso cuidado",desc:"Acordos construídos pelos dois, para conversar e rever juntos.",categories:[]},
-      playlist:{label:"Nossa Playlist",icon:"♫",group:"Nossos gostos",desc:"Músicas especiais e links para ouvir juntos.",categories:["Nossa música","Lembra um momento","Quero mostrar","Para ouvir depois"],placeholder:"Por que essa música é especial para vocês?"},
-      presentes:{label:"Ideias de Presentes",icon:"🎁",group:"Nossos gostos",desc:"Desejos, sugestões e presentes que já deram um ao outro.",categories:["Ideia","Quero ganhar","Já presenteamos","Surpresa"],placeholder:"Tamanho, cor, ocasião ou qualquer detalhe útil."},
-      lugares:{label:"Mapa de Memórias",icon:"📍",group:"Nossa história",desc:"Registrem lugares visitados e os momentos que viveram por lá.",categories:["Visitamos","Queremos conhecer","Lugar especial"],placeholder:"Endereço, cidade ou o que aconteceu nesse lugar."},
-      filmes:{label:"Nossa Lista de Filmes",icon:"🎬",group:"Nossos gostos",desc:"Filmes assistidos, notas e próximos da lista.",categories:["Queremos assistir","Já assistimos","Favorito","Série"],placeholder:"Comentário, nota ou com quem recomendamos assistir."},
-      perguntas:{label:"Pergunta do Dia",icon:"💬",group:"Nosso cuidado",desc:"Uma pergunta para conversar e se conhecer cada vez melhor.",categories:["Resposta de hoje","Conversa especial"],placeholder:"Cada pessoa pode responder no seu próprio registro."},
-      evolucao:{label:"Evolução do Casal",icon:"🌱",group:"Nossos planos",desc:"Metas, aprendizados e objetivos que querem construir juntos.",categories:["Meta","Aprendizado","Conquista","Próximo passo"],placeholder:"Como vocês vão perceber que avançaram?"},
-      futuro:{label:"Nosso Futuro",icon:"🏡",group:"Nossos planos",desc:"Planos de casa, viagens, projetos e conquistas.",categories:["Casa","Viagem","Projeto","Sonho","Conquista"],placeholder:"O que gostariam de planejar ou realizar?"},
-      diario:{label:"Diário do Casal",icon:"📖",group:"Nossa história",desc:"Pequenos relatos sobre acontecimentos do dia.",categories:["Aconteceu hoje","Gratidão","Momento engraçado","Quero lembrar"],placeholder:"Escreva um relato curto do dia."},
-      motivos:{label:"Motivos para Amar",icon:"♥",group:"Nosso cuidado",desc:"Registrem qualidades e atitudes que admiram um no outro.",categories:["Admiro em você","Agradecimento","Pequeno gesto","Quero reconhecer"],placeholder:"Conte qual atitude ou qualidade fez diferença."},
-      programas:{label:"Sorteio de Programas",icon:"🎲",group:"Nossos gostos",desc:"Guardem ideias de passeios, filmes e atividades e sorteiem uma.",categories:["Passeio","Filme","Atividade em casa","Comida","Surpresa"],placeholder:"Uma ideia simples e possível para fazerem juntos."},
-      games:{label:"Nossos Videogames",icon:"🎮",group:"Nossos gostos",desc:"Jogos para jogar juntos, em dupla ou cada um na sua vez.",categories:["Queremos jogar","Jogando agora","Já zeramos","Favorito","Para jogar em dupla"],placeholder:"Plataforma, modo de jogo, progresso ou quem venceu a última partida."},
-      comidas:{label:"Nossas Comidas",icon:"🍜",group:"Nossos gostos",desc:"Pratos favoritos, receitas e comidas que querem experimentar.",categories:["Favorita","Queremos provar","Receita","Restaurante","Noite de cozinhar"],placeholder:"Ingredientes, restaurante, receita ou lembrança ligada a esse prato."},
-      datas:{label:"Datas Especiais",icon:"📅",group:"Nossa história",desc:"Aniversários, comemorações e datas que querem celebrar.",categories:["Aniversário de namoro","Aniversário","Comemoração","Outra data"],placeholder:"Como gostariam de celebrar?"}
-    };
-    const QUESTIONS = [
-      "O que mais te faz sentir acolhido(a) por mim?",
-      "Qual lembrança nossa sempre te faz sorrir?",
-      "O que você gostaria que fizéssemos mais vezes juntos?",
-      "Como posso demonstrar melhor meu amor no dia a dia?",
-      "O que te ajuda a se sentir ouvido(a) durante uma conversa difícil?",
-      "Qual sonho você gostaria que começássemos a planejar?",
-      "Que pequena atitude minha faz diferença para você?",
-      "O que você gostaria de aprender ou experimentar comigo?",
-      "Como podemos tornar nossa rotina mais leve?",
-      "Qual qualidade sua você gostaria que eu reconhecesse mais?"
-    ];
-    const AGREEMENTS = [
-      ["listen-first","Ouvir antes de julgar."],
-      ["no-silence","Não usar o silêncio como punição."],
-      ["no-humiliation","Não humilhar ou diminuir o outro durante discussões."],
-      ["no-vulnerabilities","Não usar inseguranças e vulnerabilidades contra o parceiro."],
-      ["no-threats","Não ameaçar terminar para conseguir algo."],
-      ["own-mistakes","Reconhecer os próprios erros e buscar mudanças."]
-    ];
-    const state = {name:"",password:"",page:"home",cache:{},busy:false,question:"",drawn:""};
-    const $ = (selector, root=document) => root.querySelector(selector);
-    const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+  <main>
+    <header class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">Nosso Mundo ♡</h1>
+        <p class="hero-sub">Planejar, registrar, sonhar e viver juntos! ♥</p>
+      </div>
+      <div class="date-pill">▦ &nbsp;<strong>Hoje é:</strong><br><span id="todayDate"></span>
+        <div class="pill-links"><span id="userBadge"></span><button id="refreshData" class="link-btn" type="button">↻ Atualizar</button></div>
+      </div>
+    </header>
+    <div class="content"><section id="pageContent" aria-live="polite"></section></div>
+    <footer>Feito com carinho • NÓS — Nosso Mundo</footer>
+  </main>
+</div>
 
-    // Quando a página está no GitHub Pages, ela fala com o Apps Script por fetch.
-    // Dentro do próprio Apps Script (URL .../exec), usa google.script.run automaticamente.
-    const API_URL = "COLE_AQUI_A_URL_DO_APPS_SCRIPT"; // termina em /exec
+<dialog id="entryDialog" class="modal" aria-labelledby="dialogTitle">
+  <form id="entryForm">
+    <div class="modal-head"><h2 id="dialogTitle">Novo registro</h2></div>
+    <div class="modal-body"><div id="formError" class="error hidden" role="alert"></div><div id="formFields"></div></div>
+    <div class="modal-actions"><button id="cancelEntry" class="secondary" type="button">Cancelar</button><button id="saveEntry" class="primary" type="submit">Guardar</button></div>
+  </form>
+</dialog>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-    // A URL pode ser colada na própria tela de entrada (fica salva neste aparelho).
-    const API_URL_KEY = "nos_api_url";
-    const API_URL_RE = /^https:\/\/script\.google\.com\/.+\/exec$/;
-    const lsGet = key => { try { return localStorage.getItem(key) || ""; } catch (_) { return ""; } };
-    const lsSet = (key, value) => { try { localStorage.setItem(key, value); return true; } catch (_) { return false; } };
-    const lsDel = key => { try { localStorage.removeItem(key); } catch (_) {} };
-    function getApiUrl(){ return (lsGet(API_URL_KEY) || API_URL).trim(); }
+<script>
+// =====================================================================
+//  CONFIGURAÇÃO DO SERVIDOR
+//  Quando a página está no GitHub Pages, ela fala com o Apps Script por fetch.
+//  Dentro do próprio Apps Script (URL .../exec), usa google.script.run sozinha.
+//  A URL pode ser colada na tela de entrada (⚙ Configurar servidor) ou aqui:
+// =====================================================================
+const API_URL = "COLE_AQUI_A_URL_DO_APPS_SCRIPT"; // termina em /exec
 
-    function callApi(payload){
-      const body = {...payload,nome:state.name,senha:state.password};
-      if(window.google && google.script && google.script.run){
-        return new Promise((resolve,reject)=>{
-          google.script.run.withSuccessHandler(resolve).withFailureHandler(error=>reject(new Error(error && error.message ? error.message : String(error)))).api(body);
-        });
-      }
-      const url = getApiUrl();
-      if(!API_URL_RE.test(url)){
-        return Promise.reject(new Error("Falta configurar o servidor. Abra “⚙ Configurar servidor” aqui embaixo e cole a URL do Apps Script (termina em /exec)."));
-      }
-      return fetch(url,{method:"POST",body:JSON.stringify(body)}).then(
-        response=>response.text().then(text=>{
-          try{return JSON.parse(text);}
-          catch(_){throw new Error("O servidor não respondeu como esperado. Confira se a implantação está como \"Qualquer pessoa\" e se a URL termina em /exec.");}
-        }),
-        ()=>{throw new Error("Não foi possível falar com o servidor. Confira a internet e a URL do Apps Script.");}
-      );
-    }
-    function showToast(message){const el=$("#toast");el.textContent=message;el.classList.remove("hidden");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>el.classList.add("hidden"),2800);}
-    function errorBox(el,message){el.textContent=message;el.classList.remove("hidden");}
-    function dateLabel(value){if(!value)return "";const d=new Date(value+(/T/.test(value)?"":"T12:00:00"));return isNaN(d)?value:d.toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"});}
-    function setBusy(button,busy,label){if(button){button.disabled=busy;button.dataset.original=button.dataset.original||button.textContent;button.textContent=busy?label:button.dataset.original;}}
+const API_URL_KEY = "nos_api_url";
+const API_URL_RE = /^https:\/\/script\.google\.com\/.+\/exec$/;
+const lsGet = key => { try { return localStorage.getItem(key) || ""; } catch (_) { return ""; } };
+const lsSet = (key, value) => { try { localStorage.setItem(key, value); return true; } catch (_) { return false; } };
+const lsDel = key => { try { localStorage.removeItem(key); } catch (_) {} };
+const getApiUrl = () => (lsGet(API_URL_KEY) || API_URL).trim();
 
-    $("#loginForm").addEventListener("submit",async event=>{
-      event.preventDefault();const button=$("#loginButton"),error=$("#loginError");error.classList.add("hidden");
-      state.name=$("#loginName").value.trim();state.password=$("#loginPassword").value.trim();setBusy(button,true,"Entrando...");
-      try{const result=await callApi({action:"login"});if(!result.ok)throw new Error(result.error||"Não foi possível entrar.");state.name=result.usuario||state.name;$("#loginView").classList.add("hidden");$("#appView").classList.remove("hidden");$("#userBadge").textContent=state.name;$("#todayLabel").textContent=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});renderNavigation();await navigate("home");}
-      catch(err){errorBox(error,err.message||"Não foi possível entrar.");if(/configurar o servidor/i.test(err.message||""))$("#serverBox").open=true;}
-      finally{setBusy(button,false,"Entrando...");}
+// =====================================================================
+//  SEÇÕES (cada uma vira uma aba na planilha)
+//  Campos opcionais: categories, statuses, value, goal, share, dateDefault...
+// =====================================================================
+const MODS = {
+  // ---- Meu Espaço
+  afazeres:{label:"Afazeres",tile:"Afazeres",emoji:"✅",desc:"Tarefas, prazos e pequenas conquistas do dia a dia.",nameLabel:"Tarefa",categories:["Baixa","Média","Alta"],catLabel:"Prioridade",statuses:["A fazer","Feito"],done:"Feito",dateLabel:"Prazo (opcional)",placeholder:"Detalhes da tarefa."},
+  compras:{label:"Compras",tile:"Compras",emoji:"🛒",desc:"Acompanhe preços vistos e preços-alvo. Quando o preço visto chegar ao alvo, a página avisa.",nameLabel:"Item",categories:["Casa","Mercado","Roupas","Eletrônicos","Presente","Outro"],catLabel:"Tipo",statuses:["Quero","Vigiando preço","Comprado"],done:"Comprado",value:{label:"Preço visto",kind:"money"},goal:{label:"Preço alvo",kind:"money"},dateLabel:"Data em que viu o preço (opcional)",placeholder:"Loja, cor, tamanho ou observações."},
+  filmes:{label:"Filmes e Séries",tile:"Filmes",emoji:"🎬",desc:"Uma lista do que querem assistir juntos.",categories:["Filme","Série","Anime","Documentário"],catLabel:"Tipo",statuses:["Quero ver","Vendo","Visto"],done:"Visto",draw:"Quero ver",share:true,placeholder:"Onde assistir, nota ou comentário."},
+  financas:{label:"Finanças",tile:"Finanças",emoji:"👛",desc:"Entradas, saídas e saldo do mês.",nameLabel:"Descrição",categories:["Moradia","Alimentação","Transporte","Lazer","Saúde","Doações","Outros"],catLabel:"Categoria",statuses:["Saída","Entrada"],statusLabel:"Tipo",value:{label:"Valor",kind:"money",required:true},dateDefault:"today",dateLabel:"Data",finance:true,placeholder:"Observações (opcional)."},
+  leitura:{label:"Leitura",tile:"Leitura",emoji:"📘",desc:"Acompanhe livros e seu progresso.",nameLabel:"Livro",statuses:["Quero ler","Lendo","Lido"],done:"Lido",value:{label:"Página atual",kind:"number"},goal:{label:"Total de páginas",kind:"number"},progress:true,placeholder:"Autor, o que está achando..."},
+  biblia:{label:"Leitura Bíblica",tile:"Bíblia",emoji:"✝️",desc:"Registre a leitura e as reflexões do dia.",nameLabel:"Passagem (ex.: João 3)",statuses:["A ler","Lido"],done:"Lido",dateDefault:"today",dateLabel:"Data",noteLabel:"Reflexão",placeholder:"O que esta leitura trouxe para o seu dia?"},
+  gibis:{label:"Gibis",tile:"Gibis",emoji:"📚",desc:"Organize títulos e edições da coleção. O app avisa se você tentar cadastrar um gibi repetido.",nameLabel:"Título",categories:["Novo","Bom","Regular","Ruim"],catLabel:"Estado",statuses:["Tenho","Falta","Quero"],value:{label:"Valor pago",kind:"money"},goal:{label:"Edição / nº",kind:"text"},unique:true,placeholder:"Editora, ano ou onde guardou."},
+  ciclo:{label:"Meu Ciclo Menstrual",tile:"Ciclo",emoji:"🌙",desc:"Registre cada período com suas próprias datas. As informações ficam privadas para sua conta.",categories:["Menstruação","Outro sangramento"],placeholder:"Se quiser, anote sintomas ou observações para seu acompanhamento pessoal.",noShare:true,range:true},
+  // ---- Nosso Mundo
+  memorias:{label:"Nossas lembranças",tile:"Galeria",emoji:"📸",desc:"Fotos, histórias e momentos que queremos guardar.",categories:["Passeio","Viagem","Comemoração","Dia a dia","Outro"],share:true,photo:true,gallery:true,placeholder:"Conte o que aconteceu e por que esse momento é especial."},
+  lugares:{label:"Mapa de Memórias",tile:"Lugares",emoji:"📍",desc:"Registrem lugares visitados e os momentos que viveram por lá.",categories:["Visitamos","Queremos conhecer","Lugar especial"],share:true,placeholder:"Endereço, cidade ou o que aconteceu nesse lugar."},
+  encontros:{label:"Nossos Encontros",tile:"Encontros",emoji:"🤝",desc:"Planeje e registre momentos a dois.",categories:["Jantar","Passeio","Cinema","Em casa","Viagem","Outro"],statuses:["Planejado","Feito"],done:"Feito",share:true,dateLabel:"Quando",placeholder:"Onde, que horas e o que querem fazer."},
+  motivos:{label:"Cartinhas e Motivos para Amar",tile:"Cartinhas",emoji:"💌",desc:"Palavras, carinho e qualidades que admiram um no outro.",categories:["Admiro em você","Agradecimento","Pequeno gesto","Quero reconhecer"],share:true,placeholder:"Conte qual atitude ou qualidade fez diferença."},
+  datas:{label:"Datas Especiais",tile:"Datas",emoji:"💝",desc:"Aniversários, comemorações e datas que querem celebrar.",categories:["Aniversário de namoro","Aniversário","Comemoração","Outra data"],share:true,dateLabel:"Data",countdown:true,placeholder:"Como gostariam de celebrar?"},
+  futuro:{label:"Nosso Futuro",tile:"Sonhos",emoji:"⭐",desc:"Planos de casa, viagens, projetos e conquistas.",categories:["Casa","Viagem","Projeto","Sonho","Conquista"],share:true,placeholder:"O que gostariam de planejar ou realizar?"},
+  amor:{label:"Nosso Jeito de Amar",tile:"Jeito de amar",emoji:"❤",desc:"Um espaço de diálogo para conhecer sentimentos, respeitar limites e cuidar um do outro.",categories:["O que me chateia","O que nunca devemos fazer","Como gosto de ser cuidado(a)","Como resolver nossos conflitos","O que precisamos melhorar","Resposta às perguntas"],intro:"love",placeholder:"Escreva com sinceridade, usando exemplos e falando sobre como você se sente."},
+  acordos:{label:"Nosso compromisso",tile:"Compromisso",emoji:"✓",desc:"Acordos construídos pelos dois, para conversar e rever juntos.",special:"agreements"},
+  perguntas:{label:"Pergunta do Dia",tile:"Pergunta do dia",emoji:"💬",desc:"Uma pergunta para conversar e se conhecer cada vez melhor.",categories:["Resposta de hoje","Conversa especial"],share:true,intro:"question",placeholder:"Cada pessoa pode responder no seu próprio registro."},
+  playlist:{label:"Nossa Playlist",tile:"Playlist",emoji:"♫",desc:"Músicas especiais e links para ouvir juntos.",categories:["Nossa música","Lembra um momento","Quero mostrar","Para ouvir depois"],share:true,placeholder:"Por que essa música é especial para vocês?"},
+  // ---- Experiências
+  viagens:{label:"Viagens",tile:"Viagens",emoji:"✈️",desc:"Destinos, roteiros e recordações.",nameLabel:"Destino",categories:["Nacional","Internacional"],catLabel:"Tipo",statuses:["Sonhando","Planejando","Reservada","Feita"],done:"Feita",value:{label:"Orçamento",kind:"money"},share:true,dateLabel:"Quando",placeholder:"Roteiro, hospedagem, ideias..."},
+  comidas:{label:"Nosso Livro de Receitas",tile:"Receitas",emoji:"🍴",desc:"Pratos favoritos, receitas e comidas que querem experimentar.",categories:["Favorita","Queremos provar","Receita","Restaurante","Noite de cozinhar"],share:true,placeholder:"Ingredientes, restaurante, receita ou lembrança ligada a esse prato."},
+  programas:{label:"Roteiros e Sorteio de Programas",tile:"Roteiros",emoji:"🗺️",desc:"Guardem ideias de passeios, filmes e atividades e sorteiem uma.",categories:["Passeio","Filme","Atividade em casa","Comida","Surpresa"],share:true,draw:"",demo:["Fazer um piquenique","Escolher um filme e preparar pipoca","Experimentar uma receita nova"],placeholder:"Uma ideia simples e possível para fazerem juntos."},
+  evolucao:{label:"Nossos Objetivos",tile:"Objetivos",emoji:"🎯",desc:"Metas, aprendizados e conquistas que querem construir juntos.",categories:["Meta","Aprendizado","Conquista","Próximo passo"],statuses:["Em andamento","Concluído"],done:"Concluído",share:true,placeholder:"Como vocês vão perceber que avançaram?"},
+  presentes:{label:"Ideias de Presentes",tile:"Presentes",emoji:"🎁",desc:"Desejos, sugestões e presentes que já deram um ao outro.",categories:["Ideia","Quero ganhar","Já presenteamos","Surpresa"],share:true,placeholder:"Tamanho, cor, ocasião ou qualquer detalhe útil."},
+  diario:{label:"Diário do Casal",tile:"Diário",emoji:"📔",desc:"Pequenos relatos sobre acontecimentos do dia.",categories:["Aconteceu hoje","Gratidão","Momento engraçado","Quero lembrar"],share:true,placeholder:"Escreva um relato curto do dia."},
+  games:{label:"Nossos Videogames",tile:"Games",emoji:"🎮",desc:"Jogos para jogar juntos, em dupla ou cada um na sua vez.",categories:["Queremos jogar","Jogando agora","Já zeramos","Favorito","Para jogar em dupla"],share:true,placeholder:"Plataforma, modo de jogo, progresso ou quem venceu a última partida."}
+};
+
+const GROUPS = {
+  "meu-espaco":{label:"Meu Espaço",desc:"Organização pessoal",icon:"📷",cls:"personal",modules:["afazeres","compras","filmes","financas","leitura","biblia","gibis","ciclo"]},
+  "nosso-mundo":{label:"Nosso Mundo",desc:"Relacionamento e memórias",icon:"♥",cls:"couple",modules:["memorias","lugares","encontros","motivos","datas","futuro","amor","acordos","perguntas","playlist"]},
+  "experiencias":{label:"Experiências",desc:"Planos e aventuras juntos",icon:"✈️",cls:"experience",modules:["viagens","comidas","programas","evolucao","presentes","diario","games"]},
+  "planejamento":{label:"Planejamento",desc:"Organize os próximos passos e encontros.",icon:"▦",cls:"couple",modules:["encontros","viagens","datas","afazeres","evolucao","futuro"],pageOnly:true}
+};
+const HOME_GROUPS = ["meu-espaco","nosso-mundo","experiencias"];
+const NAV = [
+  {page:"home",label:"Início",ico:"⌂"},
+  {page:"meu-espaco",label:"Meu Espaço",ico:"♙"},
+  {page:"nosso-mundo",label:"Nosso Mundo",ico:"♥"},
+  {page:"experiencias",label:"Experiências",ico:"➤"},
+  {page:"planejamento",label:"Planejamento",ico:"▦"},
+  {page:"memorias",label:"Registros",ico:"▧"},
+  {page:"configuracoes",label:"Configurações",ico:"⚙"}
+];
+
+const QUESTIONS = [
+  "O que mais te faz sentir acolhido(a) por mim?",
+  "Qual lembrança nossa sempre te faz sorrir?",
+  "O que você gostaria que fizéssemos mais vezes juntos?",
+  "Como posso demonstrar melhor meu amor no dia a dia?",
+  "O que te ajuda a se sentir ouvido(a) durante uma conversa difícil?",
+  "Qual sonho você gostaria que começássemos a planejar?",
+  "Que pequena atitude minha faz diferença para você?",
+  "O que você gostaria de aprender ou experimentar comigo?",
+  "Como podemos tornar nossa rotina mais leve?",
+  "Qual qualidade sua você gostaria que eu reconhecesse mais?"
+];
+const LOVE_PROMPTS = [
+  "O que mais te machuca durante uma discussão?",
+  "Você prefere conversar imediatamente ou ter um tempo para pensar?",
+  "Qual atitude faz você se sentir desvalorizado(a)?",
+  "O que considera falta de respeito?",
+  "O que você gostaria que eu nunca fizesse?",
+  "Como posso demonstrar melhor meu amor?",
+  "Existe alguma atitude minha que você gostaria que eu mudasse?"
+];
+const AGREEMENTS = [
+  ["listen-first","Ouvir antes de julgar."],
+  ["no-silence","Não usar o silêncio como punição."],
+  ["no-humiliation","Não humilhar ou diminuir o outro durante discussões."],
+  ["no-vulnerabilities","Não usar inseguranças e vulnerabilidades contra o parceiro."],
+  ["no-threats","Não ameaçar terminar para conseguir algo."],
+  ["own-mistakes","Reconhecer os próprios erros e buscar mudanças."]
+];
+const FALLBACK_PHOTO = "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=300&q=80";
+
+// =====================================================================
+//  UTILITÁRIOS
+// =====================================================================
+const state = {name:"",password:"",page:"home",cache:{},question:"",drawn:"",editing:null,entryModule:""};
+const $ = (selector, root=document) => root.querySelector(selector);
+const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+const todayISO = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const money = n => new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}).format(Number(n) || 0);
+const num = v => { const n = Number(String(v == null ? "" : v).replace(",", ".")); return isNaN(n) ? 0 : n; };
+const fmtKind = (kind, v) => kind === "money" ? money(v) : kind === "number" ? String(num(v)) : String(v);
+const isMine = row => String(row.author).trim().toLowerCase() === state.name.trim().toLowerCase();
+
+function dateLabel(value){if(!value)return "";const d=new Date(value+(/T/.test(value)?"":"T12:00:00"));return isNaN(d)?value:d.toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"});}
+function safeUrl(value){try{const url=new URL(value);return ["https:","http:"].includes(url.protocol)?url.href:"#";}catch(_){return "#";}}
+function annualDays(dateStr){
+  if(!dateStr)return null;const p=String(dateStr).slice(0,10).split("-").map(Number);
+  if(p.length<3||p.some(isNaN))return null;
+  const today=new Date();today.setHours(0,0,0,0);
+  let next=new Date(today.getFullYear(),p[1]-1,p[2]);
+  if(next<today)next=new Date(today.getFullYear()+1,p[1]-1,p[2]);
+  return Math.round((next-today)/86400000);
+}
+function nearestDate(rows){let best=null;for(const row of rows){const days=annualDays(row.date);if(days==null)continue;if(!best||days<best.days)best={name:row.name,date:row.date,days};}return best;}
+function setBusy(button,busy,label){if(button){button.disabled=busy;button.dataset.original=button.dataset.original||button.textContent;button.textContent=busy?label:button.dataset.original;}}
+function showToast(message){const el=$("#toast");el.textContent=message;el.classList.remove("hidden");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>el.classList.add("hidden"),2800);}
+function errorBox(el,message){el.textContent=message;el.classList.remove("hidden");}
+
+// =====================================================================
+//  COMUNICAÇÃO COM O SERVIDOR
+// =====================================================================
+function callApi(payload){
+  const body = {...payload,nome:state.name,senha:state.password};
+  if(window.google && google.script && google.script.run){
+    return new Promise((resolve,reject)=>{
+      google.script.run.withSuccessHandler(resolve).withFailureHandler(error=>reject(new Error(error && error.message ? error.message : String(error)))).api(body);
     });
-    $("#logoutButton").addEventListener("click",()=>{state.name="";state.password="";state.cache={};$("#appView").classList.add("hidden");$("#loginView").classList.remove("hidden");$("#loginPassword").value="";});
+  }
+  const url = getApiUrl();
+  if(!API_URL_RE.test(url)){
+    return Promise.reject(new Error("Falta configurar o servidor. Abra “⚙ Configurar servidor” e cole a URL do Apps Script (termina em /exec)."));
+  }
+  return fetch(url,{method:"POST",body:JSON.stringify(body)}).then(
+    response=>response.text().then(text=>{
+      try{return JSON.parse(text);}
+      catch(_){throw new Error("O servidor não respondeu como esperado. Confira se a implantação está como \"Qualquer pessoa\" e se a URL termina em /exec.");}
+    }),
+    ()=>{throw new Error("Não foi possível falar com o servidor. Confira a internet e a URL do Apps Script.");}
+  );
+}
+async function getRows(module){
+  if(!state.cache[module]){
+    const result=await callApi({action:"list",module});
+    if(!result.ok)throw new Error(result.error||"Erro ao carregar registros.");
+    state.cache[module]=result.rows||[];
+  }
+  return state.cache[module];
+}
+async function send(payload,okMessage){
+  const result=await callApi(payload);
+  if(!result.ok)throw new Error(result.error||"Não foi possível concluir.");
+  if(okMessage)showToast(okMessage);
+  return result;
+}
 
-    $("#saveApiUrl").addEventListener("click",()=>{
-      const value=$("#apiUrlInput").value.trim(),status=$("#serverStatus");
-      if(!value){lsDel(API_URL_KEY);status.textContent=API_URL_RE.test(API_URL)?"URL salva removida. Usando a URL padrão da página.":"URL removida. Cole uma nova para entrar.";return;}
-      if(!API_URL_RE.test(value)){status.textContent="Essa URL não parece certa. Ela deve começar com https://script.google.com/ e terminar em /exec.";return;}
-      if(!lsSet(API_URL_KEY,value)){status.textContent="Este navegador não deixou salvar. Saia do modo anônimo e tente de novo.";return;}
-      $("#loginError").classList.add("hidden");status.textContent="URL salva neste aparelho ✔ Agora é só entrar.";
-    });
-    function recarregar(url){location.replace(url);}
-    async function refreshApp(){
-      try{
-        if(window.caches){const keys=await caches.keys();await Promise.all(keys.map(k=>caches.delete(k)));}
-        if(navigator.serviceWorker){const regs=await navigator.serviceWorker.getRegistrations();await Promise.all(regs.map(r=>r.unregister()));}
-      }catch(_){}
-      state.cache={};
-      const next=new URL(location.href);next.searchParams.set("v",Date.now());
-      recarregar(next.toString());
-    }
-    $("#refreshApp").addEventListener("click",refreshApp);
-    $("#refreshData").addEventListener("click",()=>{state.cache={};showToast("Atualizando…");navigate(state.page);});
-    (function initServerBox(){
-      $("#apiUrlInput").value=lsGet(API_URL_KEY)||(API_URL_RE.test(API_URL)?API_URL:"");
-      if(!API_URL_RE.test(getApiUrl())){$("#serverBox").open=true;$("#serverStatus").textContent="Cole aqui a URL do Apps Script para começar.";}
-    })();
+// ---------- URL do servidor e atualização ----------
+function saveApiUrl(value){
+  value=String(value||"").trim();
+  if(!value){lsDel(API_URL_KEY);return {ok:true,msg:API_URL_RE.test(API_URL)?"URL salva removida. Usando a URL padrão da página.":"URL removida. Cole uma nova para entrar."};}
+  if(!API_URL_RE.test(value))return {ok:false,msg:"Essa URL não parece certa. Ela deve começar com https://script.google.com/ e terminar em /exec."};
+  if(!lsSet(API_URL_KEY,value))return {ok:false,msg:"Este navegador não deixou salvar. Saia do modo anônimo e tente de novo."};
+  return {ok:true,msg:"URL salva neste aparelho ✔"};
+}
+function recarregar(url){location.replace(url);}
+async function refreshApp(){
+  try{
+    if(window.caches){const keys=await caches.keys();await Promise.all(keys.map(k=>caches.delete(k)));}
+    if(navigator.serviceWorker){const regs=await navigator.serviceWorker.getRegistrations();await Promise.all(regs.map(r=>r.unregister()));}
+  }catch(_){}
+  state.cache={};
+  const next=new URL(location.href);next.searchParams.set("v",Date.now());
+  recarregar(next.toString());
+}
+$("#saveApiUrl").addEventListener("click",()=>{
+  const r=saveApiUrl($("#apiUrlInput").value);
+  $("#serverStatus").textContent=r.ok&&$("#apiUrlInput").value.trim()?r.msg+" Agora é só entrar.":r.msg;
+  if(r.ok)$("#loginError").classList.add("hidden");
+});
+$("#refreshApp").addEventListener("click",refreshApp);
+$("#refreshData").addEventListener("click",()=>{state.cache={};showToast("Atualizando…");navigate(state.page);});
+(function initServerBox(){
+  $("#apiUrlInput").value=lsGet(API_URL_KEY)||(API_URL_RE.test(API_URL)?API_URL:"");
+  if(!API_URL_RE.test(getApiUrl())){$("#serverBox").open=true;$("#serverStatus").textContent="Cole aqui a URL do Apps Script para começar.";}
+})();
 
-    function renderNavigation(){
-      const nav=$("#navigation");nav.innerHTML="";const groups=["Meu espaço","Nossa história","Nosso cuidado","Nossos gostos","Nossos planos"];
-      const items={"Meu espaço":["ciclo"],"Nossa história":["memorias","diario","datas","lugares"],"Nosso cuidado":["amor","acordos","motivos","perguntas"],"Nossos gostos":["playlist","presentes","filmes","games","comidas","programas"],"Nossos planos":["evolucao","futuro"]};
-      for(const group of groups){const label=document.createElement("div");label.className="nav-group";label.textContent=group;nav.append(label);for(const id of items[group]){const b=document.createElement("button");b.type="button";b.dataset.page=id;b.innerHTML=`<span class="ico" aria-hidden="true">${MODULES[id].icon}</span>${esc(MODULES[id].label)}`;b.addEventListener("click",()=>navigate(id));nav.append(b);}}
-      const home=document.createElement("button");home.type="button";home.dataset.page="home";home.innerHTML='<span class="ico" aria-hidden="true">⌂</span>Início';home.addEventListener("click",()=>navigate("home"));nav.prepend(home);
-    }
-    async function getRows(module){if(!state.cache[module]){const result=await callApi({action:"list",module});if(!result.ok)throw new Error(result.error||"Erro ao carregar registros.");state.cache[module]=result.rows||[];}return state.cache[module];}
-    async function navigate(page){state.page=page;document.querySelectorAll("#navigation button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("#pageContent").innerHTML='<div class="loading">Carregando…</div>';try{if(page==="home")await renderHome();else if(page==="amor")await renderLove();else if(page==="acordos")await renderAgreements();else if(page==="perguntas")renderQuestionPage();else if(page==="programas")await renderPlans();else await renderModule(page);}catch(err){$("#pageContent").innerHTML=`<div class="error" role="alert">${esc(err.message||"Não foi possível carregar esta seção.")}</div>`;}}
+// ---------- login ----------
+$("#loginForm").addEventListener("submit",async event=>{
+  event.preventDefault();const button=$("#loginButton"),error=$("#loginError");error.classList.add("hidden");
+  state.name=$("#loginName").value.trim();state.password=$("#loginPassword").value.trim();setBusy(button,true,"Entrando...");
+  try{
+    const result=await callApi({action:"login"});
+    if(!result.ok)throw new Error(result.error||"Não foi possível entrar.");
+    state.name=result.usuario||state.name;state.cache={};
+    $("#loginView").classList.add("hidden");$("#appView").classList.remove("hidden");
+    $("#userBadge").textContent="👤 "+state.name;
+    $("#todayDate").textContent=new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"});
+    renderNavigation();await navigate("home");
+  }catch(err){
+    errorBox(error,err.message||"Não foi possível entrar.");
+    if(/configurar o servidor/i.test(err.message||""))$("#serverBox").open=true;
+  }finally{setBusy(button,false,"Entrando...");}
+});
+function logout(){state.name="";state.password="";state.cache={};$("#appView").classList.add("hidden");$("#loginView").classList.remove("hidden");$("#loginPassword").value="";}
 
-    function pageHead(title,desc,buttonText="＋ Adicionar",buttonAction="add"){
-      return `<div class="page-head"><div><h2 class="page-title">${esc(title)}</h2><p class="page-desc">${esc(desc)}</p></div>${buttonText?`<button class="primary" type="button" data-action="${buttonAction}">${esc(buttonText)}</button>`:""}</div>`;
-    }
-    function addCardHandlers(){document.querySelectorAll('[data-action="add"]').forEach(button=>button.addEventListener("click",()=>openEntry(state.page)));}
-    function recordHtml(row,module){
-      const icon=module==="memorias"?"♡":module==="games"?"🎮":module==="comidas"?"🍜":module==="lugares"?"📍":"✦";
-      let photo=row.photo||"";if(photo&&!/^data:image\//i.test(photo))photo="data:image/jpeg;base64,"+photo;
-      const art=photo?`<img src="${esc(photo)}" alt="Foto da lembrança: ${esc(row.name)}">`:icon;
-      const dates=module==="ciclo"?(row.date?" · início "+esc(dateLabel(row.date)):"")+(row.endDate?" · fim "+esc(dateLabel(row.endDate)):""):(row.date?" · "+esc(dateLabel(row.date)):"");
-      return `<article class="memory"><div class="memory-art" role="img" aria-label="${esc(MODULES[module]?.label||"Registro")}">${art}</div><div><p class="meta">${esc(row.category||MODULES[module]?.label||"")}${dates}</p><h4>${esc(row.name)}</h4><p>${esc(row.note||row.link||"")}</p>${row.link?`<p style="margin-top:6px"><a href="${esc(safeUrl(row.link))}" target="_blank" rel="noopener">Abrir link ↗</a></p>`:""}<span class="badge ${row.shared?"shared":""}">${row.shared?"Compartilhado":module==="ciclo"?"Privado":"Só para mim"}</span></div></article>`;
-    }
-    function safeUrl(value){try{const url=new URL(value);return ["https:","http:"].includes(url.protocol)?url.href:"#";}catch(_){return "#";}}
-    function memoryList(rows,module,limit){const result=limit?rows.slice(0,limit):rows;return result.length?`<div class="timeline">${result.map(row=>recordHtml(row,module)).join("")}</div>`:`<div class="empty">Ainda não há registros por aqui.<br>Que tal guardar o primeiro momento?</div>`;}
-    async function renderHome(){
-      const [memories,dates]=await Promise.all([getRows("memorias"),getRows("datas")]);
-      const nearest=nearestDate(dates);
-      const content=$("#pageContent");
-      content.innerHTML=`<div class="home-grid"><div class="home-stack"><div class="page-head"><div><p class="eyebrow">Bem-vindos ao cantinho de vocês</p><h2 class="page-title">Um lugar para a vida a dois</h2><p class="page-desc">Guardem momentos, conversem sobre o que importa e planejem novas histórias.</p></div></div><div class="card"><div class="page-head" style="margin-bottom:13px"><div><h3 style="font:22px Georgia,serif;margin:0">Últimas lembranças</h3><p class="page-desc">Uma pequena linha do tempo do que viveram.</p></div><button class="secondary" type="button" id="homeAddMemory">＋ Nova lembrança</button></div><div id="homeMemoryList"></div></div><div class="quick-question"><p class="eyebrow">Pergunta para hoje</p><h3>Uma conversa que aproxima</h3><p id="dailyQuestion"></p><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="secondary" id="newQuestion" type="button">Outra pergunta</button><button class="primary" id="answerQuestion" type="button">Guardar minha resposta</button></div></div></div><div class="home-stack"><div class="date-card"><p class="eyebrow">Próxima data especial</p>${nearest?`<h3>${esc(nearest.name)}</h3><p class="date-main">${esc(dateLabel(nearest.date))}<br><strong>${nearest.days===0?"É hoje!":`Faltam ${nearest.days} dia${nearest.days===1?"":"s"}`}</strong></p>`:`<h3>Uma data para celebrar</h3><p class="date-main">Registrem um aniversário ou outra data importante para ver a contagem regressiva aqui.</p>`}<button class="secondary" type="button" id="homeAddDate" style="margin-top:12px">＋ Adicionar data</button></div><div class="card"><p class="eyebrow">Versículo para lembrar</p><p class="quote">“O amor é paciente, o amor é bondoso.”<br><span class="small">1 Coríntios 13:4 (NVI)</span></p><p class="small" style="margin-top:11px">Palavras gentis também são uma forma de cuidado.</p></div><div class="card"><p class="eyebrow">Um compromisso</p><h3>Diálogo com respeito</h3><p>Os acordos de vocês podem ser revistos juntos, com carinho e sem cobranças.</p><button class="secondary" type="button" id="homeAgreements" style="margin-top:12px">Ver nossos acordos</button></div></div></div>`;
-      $("#homeMemoryList").innerHTML=memoryList(memories,"memorias",3);setDailyQuestion();
-      $("#homeAddMemory").onclick=()=>openEntry("memorias");$("#homeAddDate").onclick=()=>openEntry("datas");$("#homeAgreements").onclick=()=>navigate("acordos");$("#newQuestion").onclick=setDailyQuestion;$("#answerQuestion").onclick=()=>openEntry("perguntas",state.question); 
-    }
-    function nearestDate(rows){const today=new Date();today.setHours(0,0,0,0);let result=null;for(const row of rows){if(!row.date)continue;const parts=row.date.slice(0,10).split("-").map(Number);if(parts.length<3)continue;let candidate=new Date(today.getFullYear(),parts[1]-1,parts[2]);if(candidate<today)candidate=new Date(today.getFullYear()+1,parts[1]-1,parts[2]);const days=Math.round((candidate-today)/86400000);if(!result||days<result.days)result={name:row.name,date:row.date,days};}return result;}
-    function setDailyQuestion(){const index=Math.floor(Date.now()/86400000)%QUESTIONS.length;state.question=QUESTIONS[index];const el=$("#dailyQuestion");if(el)el.textContent=state.question;}
+// =====================================================================
+//  NAVEGAÇÃO
+// =====================================================================
+function renderNavigation(){
+  $("#navigation").innerHTML=NAV.map(n=>`<button type="button" data-open="${n.page}" data-nav="${n.page}"><span class="ico" aria-hidden="true">${n.ico}</span>${esc(n.label)}</button>`).join("");
+}
+function navFor(page){
+  if(page==="home"||page==="memorias"||page==="configuracoes"||GROUPS[page])return page;
+  for(const [key,group] of Object.entries(GROUPS)){if(!group.pageOnly&&group.modules.includes(page))return key;}
+  return "home";
+}
+async function navigate(page){
+  state.page=page;
+  const active=navFor(page);
+  document.querySelectorAll("#navigation button").forEach(b=>b.classList.toggle("active",b.dataset.nav===active));
+  const content=$("#pageContent");
+  content.innerHTML='<div class="loading">Carregando…</div>';
+  content.classList.remove("fade");void content.offsetWidth;content.classList.add("fade");
+  window.scrollTo({top:0});
+  try{
+    if(page==="home")await renderHome();
+    else if(page==="configuracoes")renderSettings();
+    else if(GROUPS[page])renderGroup(page);
+    else if(page==="acordos")await renderAgreements();
+    else if(MODS[page])await renderModule(page);
+    else throw new Error("Seção não encontrada.");
+  }catch(err){content.innerHTML=`<div class="error" role="alert">${esc(err.message||"Não foi possível carregar esta seção.")}</div>`;}
+}
+const tileHtml = key => `<button class="tile" type="button" data-open="${key}"><span class="emoji">${MODS[key].emoji}</span><span>${esc(MODS[key].tile)}</span></button>`;
 
-    async function renderModule(id){const config=MODULES[id];if(!config)throw new Error("Seção não encontrada.");const rows=await getRows(id);const content=$("#pageContent");content.innerHTML=`${pageHead(config.label,config.desc)}<div class="toolbar"><input id="searchRecords" type="search" aria-label="Buscar registros" placeholder="Buscar por título ou descrição"><select id="categoryFilter" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option>${config.categories.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("")}</select></div><div id="recordsList"></div>`;addCardHandlers();renderFiltered(rows,id);$("#searchRecords").addEventListener("input",()=>renderFiltered(rows,id));$("#categoryFilter").addEventListener("change",()=>renderFiltered(rows,id));}
-    function renderFiltered(rows,module){const term=$("#searchRecords")?.value.trim().toLowerCase()||"";const category=$("#categoryFilter")?.value||"";const filtered=rows.filter(row=>(!category||row.category===category)&&(!term||`${row.name} ${row.note} ${row.category}`.toLowerCase().includes(term)));$("#recordsList").innerHTML=memoryList(filtered,module);}
+// ---------- início ----------
+async function renderHome(){
+  const [memories,dates]=await Promise.all([getRows("memorias"),getRows("datas")]);
+  const next=nearestDate(dates);
+  const last=memories[0];
+  const photo=(memories.find(r=>r.photo)||{}).photo||"";
+  const photoSrc=photo?(/^data:image\//i.test(photo)?photo:"data:image/jpeg;base64,"+photo):FALLBACK_PHOTO;
+  setDailyQuestion();
+  $("#pageContent").innerHTML=`
+    <div class="welcome-row">
+      <div class="welcome"><div class="welcome-heart">♡</div><div><h2>Olá, ${esc(state.name)}!</h2><p>Que bom ter você por aqui. Que seja mais um dia para construirmos lindas memórias juntos! <b style="color:var(--pink)">♥</b></p></div></div>
+      <div class="highlight">
+        <div style="min-width:0"><div class="big">📸</div><h3>Hoje na nossa história</h3><p>${last?`<b>${esc(last.name)}</b><br>${esc(dateLabel(last.date)||"")}`:"Uma lembrança especial merece ser revivida."}</p><a href="#" data-open="memorias">Ver todas as lembranças →</a></div>
+        <div class="polaroid"><img src="${esc(photoSrc)}" alt="Lembrança de casal"></div>
+      </div>
+      <div class="highlight">
+        <div><div class="big">💝</div><h3>${next?"Próxima data especial":"Próximo encontro"}</h3><p>${next?`<b>${esc(next.name)}</b><br>${next.days===0?"É hoje!":`Faltam ${next.days} dia${next.days===1?"":"s"}`}`:"<b>Vamos planejar?</b><br>Escolham um momento especial."}</p><a href="#" data-open="${next?"datas":"encontros"}">${next?"Ver datas →":"Planejar encontro →"}</a></div>
+        <div style="font-size:35px">🎬</div>
+      </div>
+    </div>
+    <div class="section-grid">${HOME_GROUPS.map(key=>{const g=GROUPS[key];return `<section class="group ${g.cls}"><div class="group-head"><span class="group-icon">${g.icon}</span><div><h2>${esc(g.label)}</h2><p>${esc(g.desc)}</p></div></div><div class="tiles">${g.modules.map(tileHtml).join("")}</div></section>`;}).join("")}</div>
+    <div class="lower-grid">
+      <article class="feature-card evolution"><div><h3>📈 Nossa Evolução</h3><p>Acompanhe nossos progressos</p></div><button type="button" data-open="evolucao">Ver detalhes →</button><span class="deco">💗</span></article>
+      <article class="feature-card watch"><div><h3>🎬 Nossa Lista</h3><p>Filmes, séries e músicas</p></div><button type="button" data-open="filmes">Explorar →</button><span class="deco">🍿</span></article>
+      <article class="feature-card gift"><div><h3>🎁 Ideias de Presentes</h3><p>Sugestões e desejos</p></div><button type="button" data-open="presentes">Ver ideias →</button><span class="deco">🎀</span></article>
+      <article class="feature-card future"><div><h3>⭐ Nosso Futuro</h3><p>Planos e sonhos</p></div><button type="button" data-open="futuro">Planejar →</button><span class="deco">🏡</span></article>
+    </div>
+    <div class="bottom-row">
+      <article class="bottom-card"><span class="symbol">💬</span><div><h3>Pergunta do Dia</h3><p>${esc(state.question)}</p><button type="button" data-answer="1">Responder →</button></div></article>
+      <article class="bottom-card quote"><span class="symbol">“</span>Eu escolho você, hoje e sempre. ♡</article>
+      <article class="bottom-card"><span class="symbol">♡</span><div><h3>Motivos para Amar</h3><p>Porque você torna minha vida melhor!</p><button type="button" data-open="motivos">Ver lista →</button></div></article>
+    </div>`;
+}
+function setDailyQuestion(){state.question=QUESTIONS[Math.floor(Date.now()/86400000)%QUESTIONS.length];}
 
-    async function renderLove(){const rows=await getRows("amor");const config=MODULES.amor;const prompts=["O que mais te machuca durante uma discussão?","Você prefere conversar imediatamente ou ter um tempo para pensar?","Qual atitude faz você se sentir desvalorizado(a)?","O que considera falta de respeito?","O que você gostaria que eu nunca fizesse?","Como posso demonstrar melhor meu amor?","Existe alguma atitude minha que você gostaria que eu mudasse?"];const content=$("#pageContent");content.innerHTML=`${pageHead(config.label,config.desc)}<div class="love-intro"><p class="eyebrow">Conhecer você também é aprender a cuidar do seu coração.</p><blockquote>“Amar também é aprender o que não fazer para não machucar quem escolhemos amar.” ♥</blockquote><p class="page-desc">Cada pessoa pode responder no próprio espaço e escolher quando compartilhar. A proposta é abrir diálogo, não criar uma lista de cobranças.</p></div><div class="home-grid"><div><div class="toolbar"><input id="searchRecords" type="search" aria-label="Buscar respostas" placeholder="Buscar respostas"><select id="categoryFilter" aria-label="Filtrar tema"><option value="">Todos os temas</option>${config.categories.map(x=>`<option>${esc(x)}</option>`).join("")}</select></div><div id="loveList"></div></div><div class="card"><p class="eyebrow">Perguntas para conversar</p><div class="prompt-list">${prompts.map(p=>`<div class="prompt-chip">${esc(p)}</div>`).join("")}</div><button class="primary" id="addLove" type="button" style="margin-top:13px;width:100%">＋ Escrever uma resposta</button><p class="small" style="margin-top:9px">Na hora de salvar, escolha se quer compartilhar a resposta.</p></div></div>`;renderLoveList(rows);$("#addLove").onclick=()=>openEntry("amor");$("#searchRecords").oninput=()=>renderLoveList(rows);$("#categoryFilter").onchange=()=>renderLoveList(rows);}
-    function renderLoveList(rows){const term=$("#searchRecords")?.value.trim().toLowerCase()||"";const cat=$("#categoryFilter")?.value||"";const filtered=rows.filter(r=>(!cat||r.category===cat)&&(!term||`${r.name} ${r.note} ${r.category}`.toLowerCase().includes(term)));$("#loveList").innerHTML=filtered.length?`<div class="timeline">${filtered.map(r=>`<article class="card"><p class="eyebrow">${esc(r.category||"Resposta")}${r.date?" · "+esc(dateLabel(r.date)):""}</p><h3>${esc(r.name)}</h3><p>${esc(r.note)}</p><span class="badge ${r.shared?"shared":""}">${r.shared?"Compartilhado":"Só para mim"}</span><span class="small" style="margin-left:7px">${esc(r.author)}</span></article>`).join("")}</div>`:`<div class="empty">Ainda não há respostas. Cada um pode começar no seu tempo.</div>`;}
+// ---------- páginas de grupo ----------
+function renderGroup(key){
+  const g=GROUPS[key];
+  const extra=key==="planejamento"?"":"";
+  $("#pageContent").innerHTML=`<div class="page-header"><div><h1>${esc(g.label)}</h1><p>${esc(g.desc)}</p></div></div><div class="panel"><div class="tiles big">${g.modules.map(tileHtml).join("")}</div></div>${extra}`;
+}
 
-    async function renderAgreements(){const rows=await getRows("acordos");const checked=new Set(rows.filter(r=>r.status==="sim").map(r=>r.id.replace("agreement_","")));const content=$("#pageContent");content.innerHTML=`${pageHead("Nosso compromisso",MODULES.acordos.desc,"","add")}<div class="card" style="max-width:800px"><p class="quote">“Não precisamos pensar igual em tudo, mas precisamos aprender a respeitar aquilo que machuca o outro.”</p><p class="eyebrow" style="margin-top:18px">Acordos que queremos construir</p><div class="agreement-list">${AGREEMENTS.map(([key,label])=>`<label class="agreement"><input type="checkbox" data-agreement="${key}" ${checked.has(key)?"checked":""}><span>${esc(label)}</span></label>`).join("")}</div><p class="agreement-count" id="agreementCount"></p><p class="small">Estes são exemplos para conversar, não regras impostas. Marquem juntos apenas o que fizer sentido e revisem sempre que precisarem.</p></div>`;document.querySelectorAll("[data-agreement]").forEach(input=>input.addEventListener("change",async()=>{input.disabled=true;try{const res=await callApi({action:"setAgreement",key:input.dataset.agreement,checked:input.checked});if(!res.ok)throw new Error(res.error);state.cache.acordos=null;updateAgreementCount();showToast("Acordo atualizado.");}catch(err){input.checked=!input.checked;showToast(err.message||"Não foi possível salvar.");}finally{input.disabled=false;}}));updateAgreementCount();}
-    function updateAgreementCount(){const all=[...document.querySelectorAll("[data-agreement]")];const count=all.filter(x=>x.checked).length;const el=$("#agreementCount");if(el)el.textContent=`${count} de ${all.length} acordo${all.length===1?"":"s"} selecionado${count===1?"":"s"}.`;}
+// ---------- configurações ----------
+function renderSettings(){
+  $("#pageContent").innerHTML=`<div class="page-header"><div><h1>Configurações</h1><p>Preferências e informações do portal.</p></div></div>
+    <div class="panel" style="max-width:640px">
+      <p>Você entrou como <strong>${esc(state.name)}</strong>.</p>
+      <label class="field">URL do Apps Script (termina em /exec)<input id="settingsUrl" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec"></label>
+      <div class="settings-actions">
+        <button class="primary" id="settingsSave" type="button">Salvar URL</button>
+        <button class="secondary" id="settingsData" type="button">↻ Atualizar dados</button>
+        <button class="secondary" id="settingsCache" type="button">Atualizar página (limpar cache)</button>
+        <button class="secondary" id="settingsLogout" type="button">Sair</button>
+      </div>
+      <p class="small" id="settingsStatus" style="margin-top:10px"></p>
+      <p class="small">A URL fica guardada só neste aparelho. “Atualizar página” baixa de novo a versão mais recente do site e mantém a URL.</p>
+    </div>`;
+  $("#settingsUrl").value=lsGet(API_URL_KEY)||(API_URL_RE.test(API_URL)?API_URL:"");
+  $("#settingsSave").onclick=()=>{$("#settingsStatus").textContent=saveApiUrl($("#settingsUrl").value).msg;};
+  $("#settingsData").onclick=()=>{state.cache={};showToast("Dados atualizados.");navigate("configuracoes");};
+  $("#settingsCache").onclick=refreshApp;
+  $("#settingsLogout").onclick=logout;
+}
 
-    function renderQuestionPage(){const config=MODULES.perguntas;$("#pageContent").innerHTML=`${pageHead(config.label,config.desc,"","add")}<div class="quick-question"><p class="eyebrow">Pergunta de hoje</p><h3 id="questionText"></h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="secondary" id="anotherQuestion" type="button">Sortear outra pergunta</button><button class="primary" id="saveQuestionAnswer" type="button">Responder</button></div></div><div id="questionHistory"></div>`;setDailyQuestion();$("#anotherQuestion").onclick=()=>{state.question=QUESTIONS[Math.floor(Math.random()*QUESTIONS.length)];$("#questionText").textContent=state.question;};$("#questionText").textContent=state.question;$("#saveQuestionAnswer").onclick=()=>openEntry("perguntas",state.question);getRows("perguntas").then(rows=>{$("#questionHistory").innerHTML=memoryList(rows,"perguntas");});}
-    async function renderPlans(){const config=MODULES.programas;const rows=await getRows("programas");$("#pageContent").innerHTML=`${pageHead(config.label,config.desc)}<div class="card" style="margin-bottom:16px"><p class="eyebrow">Decidam sem ficar meia hora escolhendo</p><h3>O que vamos fazer juntos?</h3><p>Adicionem ideias abaixo e deixem a sorte escolher.</p><button class="primary" id="drawPlan" type="button" style="margin-top:12px">🎲 Sortear um programa</button><p id="drawResult" class="draw-result" aria-live="polite">${esc(state.drawn||"")}</p></div><div class="page-head"><div><h3 style="font:21px Georgia,serif;margin:0">Ideias guardadas</h3></div><button class="secondary" type="button" data-action="add">＋ Adicionar ideia</button></div><div class="toolbar"><input id="searchRecords" type="search" placeholder="Buscar ideias" aria-label="Buscar ideias"><select id="categoryFilter" aria-label="Filtrar por tipo"><option value="">Todas as ideias</option>${config.categories.map(x=>`<option>${esc(x)}</option>`).join("")}</select></div><div id="recordsList"></div>`;const demo=["Fazer um piquenique","Escolher um filme e preparar pipoca","Experimentar uma receita nova"];$("#drawPlan").onclick=()=>{const options=rows.length?rows.map(r=>r.name):demo;state.drawn=options[Math.floor(Math.random()*options.length)];$("#drawResult").textContent=state.drawn;};addCardHandlers();renderFiltered(rows,"programas");$("#searchRecords").oninput=()=>renderFiltered(rows,"programas");$("#categoryFilter").onchange=()=>renderFiltered(rows,"programas");}
+// =====================================================================
+//  PÁGINA DE UMA SEÇÃO (lista + busca + filtros)
+// =====================================================================
+function pageHeader(cfg,key,addLabel="＋ Adicionar"){
+  return `<div class="page-header"><div><h1>${esc(cfg.label)}</h1><p>${esc(cfg.desc)}</p></div>${addLabel?`<button class="primary" type="button" data-add="${key}">${esc(addLabel)}</button>`:""}</div>`;
+}
+async function renderModule(key){
+  const cfg=MODS[key];const rows=await getRows(key);
+  $("#pageContent").innerHTML=`${pageHeader(cfg,key,key==="perguntas"?"":"＋ Adicionar")}<div id="moduleTop"></div>
+    <div class="toolbar"><input id="searchRecords" type="search" aria-label="Buscar registros" placeholder="Buscar por título ou descrição">
+    ${cfg.categories?`<select id="categoryFilter" aria-label="Filtrar"><option value="">Todos: ${esc(cfg.catLabel||"categorias")}</option>${cfg.categories.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("")}</select>`:""}
+    ${cfg.statuses?`<select id="statusFilter" aria-label="Filtrar status"><option value="">Todos: ${esc(cfg.statusLabel||"status")}</option>${cfg.statuses.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("")}</select>`:""}</div>
+    <div id="recordsList"></div>`;
+  $("#searchRecords").addEventListener("input",()=>renderFiltered(key));
+  $("#categoryFilter")?.addEventListener("change",()=>renderFiltered(key));
+  $("#statusFilter")?.addEventListener("change",()=>renderFiltered(key));
+  renderTop(key);renderFiltered(key);
+}
+function renderTop(key){
+  const cfg=MODS[key],rows=state.cache[key]||[],el=$("#moduleTop");if(!el)return;let html="";
+  if(cfg.finance){
+    const month=todayISO().slice(0,7);const inMonth=rows.filter(r=>(r.date||"").startsWith(month));
+    const sum=type=>inMonth.filter(r=>r.status===type).reduce((s,r)=>s+num(r.value),0);
+    const inc=sum("Entrada"),out=sum("Saída"),bal=inc-out;
+    html=`<div class="summary"><div class="sum-box in"><small>Entradas</small><b>${money(inc)}</b></div><div class="sum-box out"><small>Saídas</small><b>${money(out)}</b></div><div class="sum-box ${bal>=0?"in":"out"}"><small>Saldo</small><b>${money(bal)}</b></div></div><p class="small" style="margin:0 0 14px">Resumo de ${month.split("-").reverse().join("/")}</p>`;
+  }
+  if(cfg.draw!==undefined){
+    html+=`<div class="panel"><p class="eyebrow">Decidam sem ficar meia hora escolhendo</p><h3>O que vamos fazer juntos?</h3><button class="primary" type="button" data-draw="${key}">🎲 Sortear</button><p class="draw-result" id="drawResult" aria-live="polite">${esc(state.drawn&&state.drawnModule===key?state.drawn:"")}</p></div>`;
+  }
+  if(cfg.intro==="love"){
+    html+=`<div class="love-intro"><p class="eyebrow">Conhecer você também é aprender a cuidar do seu coração.</p><blockquote>“Amar também é aprender o que não fazer para não machucar quem escolhemos amar.” ♥</blockquote><p class="small" style="margin-top:8px">Cada pessoa pode responder no próprio espaço e escolher quando compartilhar. A proposta é abrir diálogo, não criar uma lista de cobranças.</p><div class="prompt-list">${LOVE_PROMPTS.map(p=>`<div class="prompt-chip">${esc(p)}</div>`).join("")}</div><button class="primary" type="button" data-add="amor" style="margin-top:12px">＋ Escrever uma resposta</button></div>`;
+  }
+  if(cfg.intro==="question"){
+    html+=`<div class="quick-question"><p class="eyebrow">Pergunta de hoje</p><h3 id="questionText">${esc(state.question)}</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="secondary" type="button" data-newq="1">Sortear outra pergunta</button><button class="primary" type="button" data-answer="1">Responder</button></div></div>`;
+  }
+  el.innerHTML=html;
+}
+function renderFiltered(key){
+  const cfg=MODS[key],rows=state.cache[key]||[];
+  const term=($("#searchRecords")?.value||"").trim().toLowerCase();
+  const category=$("#categoryFilter")?.value||"",status=$("#statusFilter")?.value||"";
+  const filtered=rows.filter(r=>(!category||r.category===category)&&(!status||r.status===status)&&(!term||`${r.name} ${r.note} ${r.category}`.toLowerCase().includes(term)));
+  const list=$("#recordsList");if(!list)return;
+  if(!filtered.length){list.innerHTML=`<div class="empty"><div class="emoji">${cfg.emoji}</div>${rows.length?"Nenhum registro com esse filtro.":"Este espaço está pronto para receber suas ideias.<br>Adicione o primeiro registro para começar."}</div>`;return;}
+  list.className=cfg.gallery?"memory-list":"list";
+  list.innerHTML=filtered.map(r=>cfg.gallery?galleryHtml(key,r):itemHtml(key,r)).join("");
+}
+function sideHtml(key,row){
+  const cfg=MODS[key],mine=isMine(row);let html="";
+  if(cfg.statuses&&!cfg.finance&&(mine||(row.shared&&!cfg.noShare))){
+    html+=`<select class="mini-select" data-status="${esc(row.id)}" aria-label="${esc(cfg.statusLabel||"Status")}">${cfg.statuses.map(s=>`<option value="${esc(s)}" ${s===row.status?"selected":""}>${esc(s)}</option>`).join("")}</select>`;
+  }
+  if(mine)html+=`<button class="icon-btn" type="button" data-edit="${esc(row.id)}" aria-label="Editar">✏️</button><button class="icon-btn" type="button" data-del="${esc(row.id)}" aria-label="Apagar">🗑️</button>`;
+  return html;
+}
+function pillsHtml(key,row,onTarget){
+  const cfg=MODS[key];const pills=[];
+  if(onTarget)pills.push('<span class="pill gold">🔥 No preço-alvo!</span>');
+  if(cfg.finance&&row.status)pills.push(`<span class="pill ${row.status==="Entrada"?"green":"red"}">${esc(row.status)}</span>`);
+  else if(cfg.statuses&&row.status&&!(isMine(row)||(row.shared&&!cfg.noShare)))pills.push(`<span class="pill">${esc(row.status)}</span>`);
+  if(cfg.countdown){const d=annualDays(row.date);if(d!=null)pills.push(`<span class="pill gold">${d===0?"É hoje!":`Faltam ${d} dia${d===1?"":"s"}`}</span>`);}
+  pills.push(cfg.noShare?'<span class="pill">Privado</span>':row.shared?'<span class="pill green">Compartilhado</span>':'<span class="pill">Só para mim</span>');
+  if(!isMine(row))pills.push(`<span class="pill">de ${esc(row.author)}</span>`);
+  return `<div class="pills">${pills.join("")}</div>`;
+}
+function itemHtml(key,row){
+  const cfg=MODS[key];const meta=[];
+  if(row.category)meta.push(esc(row.category));
+  if(row.date)meta.push(esc(dateLabel(row.date))+(row.endDate?" → "+esc(dateLabel(row.endDate)):""));
+  if(cfg.value&&row.value!=="")meta.push(`${esc(cfg.value.label)}: <b>${esc(fmtKind(cfg.value.kind,row.value))}</b>`);
+  if(cfg.goal&&row.goal!=="")meta.push(`${esc(cfg.goal.label)}: <b>${esc(fmtKind(cfg.goal.kind,row.goal))}</b>`);
+  const onTarget=key==="compras"&&row.value!==""&&row.goal!==""&&row.status!==cfg.done&&num(row.value)<=num(row.goal);
+  const done=cfg.done&&row.status===cfg.done;
+  let progress="";
+  if(cfg.progress&&num(row.goal)>0){const pct=Math.min(100,Math.round(num(row.value)/num(row.goal)*100));progress=`<div class="bar" role="img" aria-label="${pct}% lido"><i style="width:${pct}%"></i></div><div class="small">${pct}% lido</div>`;}
+  const cls=["list-item",done?"done":"",onTarget?"alert":"",cfg.finance?(row.status==="Entrada"?"in":"out"):""].join(" ");
+  return `<article class="${cls}"><div class="list-main"><strong>${esc(row.name)}</strong><div class="list-meta">${meta.join(" · ")}</div>${row.note?`<p class="row-note">${esc(row.note)}</p>`:""}${row.link?`<p class="list-meta" style="margin:6px 0 0"><a href="${esc(safeUrl(row.link))}" target="_blank" rel="noopener">Abrir link ↗</a></p>`:""}${progress}${pillsHtml(key,row,onTarget)}</div><div class="list-side">${sideHtml(key,row)}</div></article>`;
+}
+function galleryHtml(key,row){
+  let photo=row.photo||"";if(photo&&!/^data:image\//i.test(photo))photo="data:image/jpeg;base64,"+photo;
+  return `<article class="memory">${photo?`<img src="${esc(photo)}" alt="Foto da lembrança: ${esc(row.name)}">`:'<div class="noimg">♡</div>'}<div class="meta"><strong>${esc(row.name)}</strong><small>${esc(row.category||"")}${row.date?" · "+esc(dateLabel(row.date)):""}</small>${row.note?`<p class="row-note">${esc(row.note)}</p>`:""}${row.link?`<p class="list-meta" style="margin:6px 0 0"><a href="${esc(safeUrl(row.link))}" target="_blank" rel="noopener">Abrir link ↗</a></p>`:""}${pillsHtml(key,row,false)}<div class="list-side">${sideHtml(key,row)}</div></div></article>`;
+}
 
-    function openEntry(module,seed=""){
-      const config=MODULES[module];if(!config)return;const dialog=$("#entryDialog"),fields=$("#formFields"),error=$("#formError");error.classList.add("hidden");$("#dialogTitle").textContent=module==="amor"?"Compartilhar uma resposta":module==="ciclo"?"Registrar um período":`Novo registro · ${config.label}`;
-      const dateFields=module==="ciclo"?'<label class="field">Data de início<input name="date" type="date" required></label><label class="field">Data de fim (opcional)<input name="endDate" type="date"></label>':'<label class="field">Data (opcional)<input name="date" type="date"></label>';
-      const sharing=module==="ciclo"?'<p class="form-help">Este registro fica privado e só aparece para você.</p>':'<label class="checkrow"><input name="shared" type="checkbox"><span>Compartilhar com meu parceiro(a). Se não marcar, só você poderá ver este registro.</span></label>';
-      const defaultTitle=module==="ciclo"?"Período menstrual":module==="perguntas"?seed:"";
-      fields.innerHTML=`${config.categories.length?`<label class="field">Tema ou categoria<select name="category" required>${config.categories.map((c,i)=>`<option value="${esc(c)}" ${i===0?"selected":""}>${esc(c)}</option>`).join("")}</select></label>`:""}<label class="field">${module==="ciclo"?"Identificação":"Título"}<input name="name" maxlength="180" required placeholder="Ex.: ${esc(module==="perguntas"?"Resposta: "+seed:"Um momento especial")}" value="${esc(defaultTitle)}"></label>${dateFields}<label class="field">${module==="ciclo"?"Sintomas ou observações":"Descrição"}<textarea name="note" maxlength="3000" placeholder="${esc(config.placeholder)}"></textarea></label>${module==="ciclo"?"":'<label class="field">Link (opcional)<input name="link" type="url" maxlength="1000" placeholder="https://"></label>'}${sharing}`;
-      if(module==="memorias")fields.insertAdjacentHTML("beforeend",'<label class="field">Foto (opcional)<input id="memoryPhoto" type="file" accept="image/*"><span class="form-help">A imagem será reduzida para caber com segurança na planilha.</span></label>');
-      dialog.dataset.module=module;dialog.showModal();fields.querySelector("[name=name]").focus();
-    }
-    function compressPhoto(file){
-      if(!file)return Promise.resolve("");
-      if(!file.type.startsWith("image/"))return Promise.reject(new Error("Escolha um arquivo de imagem."));
-      return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(new Error("Não foi possível abrir a imagem."));reader.onload=()=>{const image=new Image();image.onerror=()=>reject(new Error("Não foi possível ler a imagem."));image.onload=()=>{const canvas=document.createElement("canvas");let width=image.width,height=image.height,quality=.68;for(let attempt=0;attempt<9;attempt++){const scale=Math.min(1,480/Math.max(width,height));canvas.width=Math.max(1,Math.round(width*scale));canvas.height=Math.max(1,Math.round(height*scale));const context=canvas.getContext("2d");context.drawImage(image,0,0,canvas.width,canvas.height);const data=canvas.toDataURL("image/jpeg",quality);if(data.length<=42000){resolve(data);return;}width=Math.round(width*.78);height=Math.round(height*.78);quality=Math.max(.35,quality-.05);}reject(new Error("A foto ficou grande demais. Escolha uma imagem menor."));};image.src=reader.result;};reader.readAsDataURL(file);});
-    }
-    $("#cancelEntry").addEventListener("click",()=>$("#entryDialog").close());
-    $("#entryForm").addEventListener("submit",async event=>{event.preventDefault();const form=event.currentTarget,module=$("#entryDialog").dataset.module;const button=$("#saveEntry"),error=$("#formError");error.classList.add("hidden");setBusy(button,true,"Salvando...");const formData=new FormData(form);const data={action:"add",module,name:formData.get("name"),category:formData.get("category")||"",date:formData.get("date")||"",endDate:formData.get("endDate")||"",note:formData.get("note")||"",link:formData.get("link")||"",shared:formData.get("shared")==="on",photo:""};try{if(module==="memorias"){const file=$("#memoryPhoto")?.files?.[0];data.photo=await compressPhoto(file);}const result=await callApi(data);if(!result.ok)throw new Error(result.error||"Não foi possível salvar.");state.cache[module]=null;$("#entryDialog").close();form.reset();showToast("Registro guardado.");await navigate(state.page);}catch(err){errorBox(error,err.message||"Não foi possível salvar.");}finally{setBusy(button,false,"Salvando...");}});
-  </script>
+// ---------- compromissos ----------
+async function renderAgreements(){
+  const rows=await getRows("acordos");const checked=new Set(rows.filter(r=>r.status==="sim").map(r=>r.id.replace("agreement_","")));
+  $("#pageContent").innerHTML=`${pageHeader(MODS.acordos,"acordos","")}<div class="panel" style="max-width:800px"><p class="quote-block">“Não precisamos pensar igual em tudo, mas precisamos aprender a respeitar aquilo que machuca o outro.”</p><p class="eyebrow">Acordos que queremos construir</p><div class="agreement-list">${AGREEMENTS.map(([key,label])=>`<label class="agreement"><input type="checkbox" data-agreement="${key}" ${checked.has(key)?"checked":""}><span>${esc(label)}</span></label>`).join("")}</div><p class="small" id="agreementCount" style="margin:12px 0"></p><p class="small">Estes são exemplos para conversar, não regras impostas. Marquem juntos apenas o que fizer sentido e revisem sempre que precisarem.</p></div>`;
+  document.querySelectorAll("[data-agreement]").forEach(input=>input.addEventListener("change",async()=>{
+    input.disabled=true;
+    try{await send({action:"setAgreement",key:input.dataset.agreement,checked:input.checked},"Acordo atualizado.");state.cache.acordos=null;updateAgreementCount();}
+    catch(err){input.checked=!input.checked;showToast(err.message||"Não foi possível salvar.");}
+    finally{input.disabled=false;}
+  }));
+  updateAgreementCount();
+}
+function updateAgreementCount(){const all=[...document.querySelectorAll("[data-agreement]")];const count=all.filter(x=>x.checked).length;const el=$("#agreementCount");if(el)el.textContent=`${count} de ${all.length} acordo${all.length===1?"":"s"} selecionado${count===1?"":"s"}.`;}
+
+// =====================================================================
+//  AÇÕES: sortear, mudar status, editar, apagar
+// =====================================================================
+function drawOne(key){
+  const cfg=MODS[key],rows=state.cache[key]||[];
+  let pool=rows.filter(r=>!cfg.draw||r.status===cfg.draw).map(r=>r.name);
+  if(!pool.length)pool=cfg.demo||[];
+  if(!pool.length){showToast(cfg.draw?`A lista "${cfg.draw}" está vazia.`:"Ainda não há ideias para sortear.");return;}
+  state.drawn="🎲 "+pool[Math.floor(Math.random()*pool.length)];state.drawnModule=key;
+  const el=$("#drawResult");if(el)el.textContent=state.drawn;
+}
+async function changeStatus(id,value){
+  const key=state.page,row=(state.cache[key]||[]).find(r=>r.id===id);if(!row)return;
+  const before=row.status;row.status=value;renderTop(key);renderFiltered(key);
+  try{await send({action:"update",module:key,id,status:value},"Atualizado ✔");}
+  catch(err){row.status=before;renderTop(key);renderFiltered(key);showToast(err.message||"Não foi possível atualizar.");}
+}
+async function deleteRecord(id){
+  const key=state.page,row=(state.cache[key]||[]).find(r=>r.id===id);if(!row)return;
+  if(!confirm(`Apagar "${row.name}"?`))return;
+  try{await send({action:"delete",module:key,id},"Registro apagado.");state.cache[key]=null;await navigate(state.page);}
+  catch(err){showToast(err.message||"Não foi possível apagar.");}
+}
+
+// =====================================================================
+//  FORMULÁRIO (novo / editar)
+// =====================================================================
+function openEntry(key,opts={}){
+  const cfg=MODS[key];if(!cfg||cfg.special)return;
+  const rec=opts.record||null,seed=opts.seed||"";
+  state.editing=rec?rec.id:null;state.entryModule=key;
+  const v=name=>esc(rec?rec[name]:"");
+  $("#formError").classList.add("hidden");
+  $("#dialogTitle").textContent=rec?`Editar · ${cfg.label}`:(key==="ciclo"?"Registrar um período":`Novo registro · ${cfg.label}`);
+  let html="";
+  if(cfg.categories){
+    const cats=[...cfg.categories];if(rec&&rec.category&&!cats.includes(rec.category))cats.push(rec.category);
+    html+=`<label class="field">${esc(cfg.catLabel||"Tema ou categoria")}<select name="category" required>${cats.map(c=>`<option value="${esc(c)}" ${(rec?rec.category===c:c===cats[0])?"selected":""}>${esc(c)}</option>`).join("")}</select></label>`;
+  }
+  const defName=rec?rec.name:(key==="ciclo"?"Período menstrual":key==="perguntas"?seed:"");
+  html+=`<label class="field">${esc(cfg.nameLabel||(key==="ciclo"?"Identificação":"Título"))}<input name="name" maxlength="180" required value="${esc(defName)}" placeholder="${esc(key==="perguntas"?"Resposta: "+seed:"Ex.: um momento especial")}"></label>`;
+  const defDate=rec?rec.date:(cfg.dateDefault==="today"?todayISO():"");
+  html+=`<label class="field">${esc(cfg.range?"Data de início":(cfg.dateLabel||"Data (opcional)"))}<input name="date" type="date" ${cfg.range?"required":""} value="${esc(defDate)}"></label>`;
+  if(cfg.range)html+=`<label class="field">Data de fim (opcional)<input name="endDate" type="date" value="${v("endDate")}"></label>`;
+  if(cfg.value)html+=`<label class="field">${esc(cfg.value.label)}<input name="value" type="${cfg.value.kind==="text"?"text":"number"}" step="any" inputmode="decimal" ${cfg.value.required?"required":""} value="${v("value")}"></label>`;
+  if(cfg.goal)html+=`<label class="field">${esc(cfg.goal.label)}<input name="goal" type="${cfg.goal.kind==="text"?"text":"number"}" step="any" maxlength="60" value="${v("goal")}"></label>`;
+  if(cfg.statuses)html+=`<label class="field">${esc(cfg.statusLabel||"Status")}<select name="status">${cfg.statuses.map(s=>`<option value="${esc(s)}" ${(rec?rec.status===s:s===cfg.statuses[0])?"selected":""}>${esc(s)}</option>`).join("")}</select></label>`;
+  html+=`<label class="field">${esc(cfg.noteLabel||(key==="ciclo"?"Sintomas ou observações":"Descrição"))}<textarea name="note" maxlength="3000" placeholder="${esc(cfg.placeholder||"")}">${v("note")}</textarea></label>`;
+  if(key!=="ciclo")html+=`<label class="field">Link (opcional)<input name="link" type="url" maxlength="1000" placeholder="https://" value="${v("link")}"></label>`;
+  if(cfg.photo)html+=`<label class="field">Foto (opcional)<input id="memoryPhoto" type="file" accept="image/*"><span class="form-help">${rec?"Escolha uma imagem só se quiser trocar a foto atual. ":""}A imagem será reduzida para caber com segurança na planilha.</span></label>`;
+  html+=cfg.noShare?'<p class="form-help">Este registro fica privado e só aparece para você.</p>':`<label class="checkrow"><input name="shared" type="checkbox" ${(rec?rec.shared:cfg.share)?"checked":""}><span>Compartilhar com meu parceiro(a). Se não marcar, só você poderá ver este registro.</span></label>`;
+  $("#formFields").innerHTML=html;
+  $("#entryDialog").showModal();
+  $("#formFields [name=name]").focus();
+}
+function compressPhoto(file){
+  if(!file)return Promise.resolve("");
+  if(!file.type.startsWith("image/"))return Promise.reject(new Error("Escolha um arquivo de imagem."));
+  return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(new Error("Não foi possível abrir a imagem."));reader.onload=()=>{const image=new Image();image.onerror=()=>reject(new Error("Não foi possível ler a imagem."));image.onload=()=>{const canvas=document.createElement("canvas");let width=image.width,height=image.height,quality=.68;for(let attempt=0;attempt<9;attempt++){const scale=Math.min(1,480/Math.max(width,height));canvas.width=Math.max(1,Math.round(width*scale));canvas.height=Math.max(1,Math.round(height*scale));const context=canvas.getContext("2d");context.drawImage(image,0,0,canvas.width,canvas.height);const data=canvas.toDataURL("image/jpeg",quality);if(data.length<=42000){resolve(data);return;}width=Math.round(width*.78);height=Math.round(height*.78);quality=Math.max(.35,quality-.05);}reject(new Error("A foto ficou grande demais. Escolha uma imagem menor."));};image.src=reader.result;};reader.readAsDataURL(file);});
+}
+$("#cancelEntry").addEventListener("click",()=>$("#entryDialog").close());
+$("#entryForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const key=state.entryModule,cfg=MODS[key],form=event.currentTarget,button=$("#saveEntry"),error=$("#formError");
+  error.classList.add("hidden");
+  const fd=new FormData(form),editing=state.editing;
+  const payload={module:key,name:fd.get("name")};
+  if(cfg.categories)payload.category=fd.get("category")||"";
+  payload.date=fd.get("date")||"";
+  if(cfg.range)payload.endDate=fd.get("endDate")||"";
+  if(cfg.value)payload.value=fd.get("value")||"";
+  if(cfg.goal)payload.goal=fd.get("goal")||"";
+  if(cfg.statuses)payload.status=fd.get("status")||cfg.statuses[0];
+  payload.note=fd.get("note")||"";
+  if(key!=="ciclo"){payload.link=fd.get("link")||"";payload.shared=fd.get("shared")==="on";}
+  if(!editing&&cfg.unique){
+    const same=r=>`${r.name}|${r.goal}`.trim().toLowerCase()===`${payload.name}|${payload.goal||""}`.trim().toLowerCase();
+    if((state.cache[key]||[]).some(same)&&!confirm("Já existe um registro igual na lista. Adicionar mesmo assim?"))return;
+  }
+  setBusy(button,true,"Salvando...");
+  try{
+    if(cfg.photo){const file=$("#memoryPhoto")?.files?.[0];if(file)payload.photo=await compressPhoto(file);else if(!editing)payload.photo="";}
+    await send(editing?{...payload,action:"update",id:editing}:{...payload,action:"add"},editing?"Registro atualizado.":"Registro guardado.");
+    state.cache[key]=null;$("#entryDialog").close();form.reset();
+    await navigate(state.page);
+  }catch(err){errorBox(error,err.message||"Não foi possível salvar.");}
+  finally{setBusy(button,false,"Salvando...");}
+});
+
+// =====================================================================
+//  CLIQUES (uma única "escuta" para todos os botões gerados pela página)
+// =====================================================================
+document.addEventListener("click",event=>{
+  const t=event.target;if(!t.closest)return;
+  let el;
+  if((el=t.closest("[data-open]"))){event.preventDefault();navigate(el.dataset.open);return;}
+  if((el=t.closest("[data-add]"))){openEntry(el.dataset.add||state.page);return;}
+  if((el=t.closest("[data-edit]"))){const row=(state.cache[state.page]||[]).find(r=>r.id===el.dataset.edit);if(row)openEntry(state.page,{record:row});return;}
+  if((el=t.closest("[data-del]"))){deleteRecord(el.dataset.del);return;}
+  if((el=t.closest("[data-draw]"))){drawOne(el.dataset.draw);return;}
+  if((el=t.closest("[data-answer]"))){openEntry("perguntas",{seed:state.question});return;}
+  if((el=t.closest("[data-newq]"))){state.question=QUESTIONS[Math.floor(Math.random()*QUESTIONS.length)];const q=$("#questionText");if(q)q.textContent=state.question;return;}
+});
+document.addEventListener("change",event=>{
+  const el=event.target.closest&&event.target.closest("select[data-status]");
+  if(el)changeStatus(el.dataset.status,el.value);
+});
+</script>
 </body>
 </html>
