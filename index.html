@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#25232b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <title>NÓS — Nosso Mundo</title>
   <style>
     :root{
@@ -194,6 +198,12 @@
     .server-actions .secondary{flex:1;min-width:130px}
     .server-box .login-hint{margin-top:10px}
 
+    .love-sections{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:12px}
+    .love-card{background:#fff;border:1px solid #f0d4de;border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:8px}
+    .love-card p{margin:0;font-size:12px;color:#625560;line-height:1.5}
+    .love-card blockquote{margin:0;padding:8px 10px;border-left:3px solid var(--pink);background:#fff7f9;border-radius:0 8px 8px 0;font:italic 12px/1.5 Georgia,serif;color:#5d4850}
+    .love-card cite{display:block;margin-top:5px;font:700 10px Inter,sans-serif;color:var(--pink);font-style:normal}
+    .love-card button{align-self:flex-start;margin-top:auto}
     .tab-on{background:var(--pink);color:#fff;border-color:var(--pink)}
     .fin-row{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;font-size:12px;margin-bottom:8px}
     .fin-row .bar{margin:0}.fin-row small{color:var(--muted);font-weight:400}
@@ -422,6 +432,7 @@ const QUESTIONS = [
   "Como podemos tornar nossa rotina mais leve?",
   "Qual qualidade sua você gostaria que eu reconhecesse mais?"
 ];
+const LOVE_SECTIONS = [[1, "O que me chateia", "Atitudes, palavras e situações que me deixam triste, desconfortável ou frustrado(a).", "Tiago 1:19", "Sabei isto, meus amados irmãos: Todo o homem seja pronto para ouvir, tardio para falar, tardio para se irar."], [2, "O que nunca devemos fazer", "Limites e atitudes que não queremos que façam parte do nosso relacionamento.", "Provérbios 15:1", "A resposta branda desvia o furor, mas a palavra dura suscita a ira."], [3, "Como gosto de ser cuidado(a)", "O que me faz sentir amado(a), respeitado(a), acolhido(a) e valorizado(a).", "1 Coríntios 13:4-7", "O amor é sofredor, é benigno; o amor não é invejoso; o amor não trata com leviandade, não se ensoberbece, não se porta convenientemente, não busca os seus interesses, não se irrita, não suspeita mal; não folga com a injustiça, mas folga com a verdade; tudo sofre, tudo crê, tudo espera, tudo suporta."], [4, "Como resolver nossos conflitos", "Como prefiro conversar, receber desculpas e encontrar soluções quando algo não vai bem.", "Efésios 4:26 e 32", "Irai-vos, e não pequeis; não se ponha o sol sobre a vossa ira. Antes sede uns para com os outros benignos, misericordiosos, perdoando-vos uns aos outros, como também Deus vos perdoou em Cristo."], [5, "O que precisamos melhorar", "Um espaço para reconhecer erros, propor mudanças e acompanhar nossa evolução.", "Colossenses 3:13", "Suportando-vos uns aos outros, e perdoando-vos uns aos outros, se alguém tiver queixa contra outro; assim como Cristo vos perdoou, assim fazei vós também."]];
 const LOVE_PROMPTS = [
   "O que mais te machuca durante uma discussão?",
   "Você prefere conversar imediatamente ou ter um tempo para pensar?",
@@ -700,7 +711,7 @@ function renderTop(key){
       <div id="bibResult" aria-live="polite"></div></div>`;
   }
   if(cfg.intro==="love"){
-    html+=`<div class="love-intro"><p class="eyebrow">Conhecer você também é aprender a cuidar do seu coração.</p><blockquote>“Amar também é aprender o que não fazer para não machucar quem escolhemos amar.” ♥</blockquote><p class="small" style="margin-top:8px">Cada pessoa pode responder no próprio espaço e escolher quando compartilhar. A proposta é abrir diálogo, não criar uma lista de cobranças.</p><div class="prompt-list">${LOVE_PROMPTS.map(p=>`<div class="prompt-chip">${esc(p)}</div>`).join("")}</div><button class="primary" type="button" data-add="amor" style="margin-top:12px">＋ Escrever uma resposta</button></div>`;
+    html+=`<div class="love-intro"><p class="eyebrow">Conhecer você também é aprender a cuidar do seu coração.</p><blockquote>“Amar também é aprender o que não fazer para não machucar quem escolhemos amar.” ♥</blockquote><p class="small" style="margin-top:8px">Cada pessoa pode responder no próprio espaço e escolher quando compartilhar. A proposta é abrir diálogo, não criar uma lista de cobranças.</p><div class="love-sections">${LOVE_SECTIONS.map(([n,t,d,r,v])=>`<div class="love-card"><b>${n}. ${esc(t)}</b><p>${esc(d)}</p><blockquote>“${esc(v)}”<cite>— ${esc(r)} (Almeida Revista e Corrigida)</cite></blockquote><button class="secondary" type="button" data-addcat="${esc(t)}">＋ Responder</button></div>`).join("")}</div><p class="eyebrow" style="margin-top:14px">Perguntas para conversar</p><div class="prompt-list">${LOVE_PROMPTS.map(p=>`<div class="prompt-chip">${esc(p)}</div>`).join("")}</div><button class="primary" type="button" data-add="amor" style="margin-top:12px">＋ Escrever uma resposta</button></div>`;
   }
   if(cfg.intro==="question"){
     html+=`<div class="quick-question"><p class="eyebrow">Pergunta de hoje</p><h3 id="questionText">${esc(state.question)}</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="secondary" type="button" data-newq="1">Sortear outra pergunta</button><button class="primary" type="button" data-answer="1">Responder</button></div></div>`;
@@ -809,7 +820,7 @@ function galleryHtml(key,row){
 // ---------- compromissos ----------
 async function renderAgreements(){
   const rows=await getRows("acordos");const checked=new Set(rows.filter(r=>r.status==="sim").map(r=>r.id.replace("agreement_","")));
-  $("#pageContent").innerHTML=`${pageHeader(MODS.acordos,"acordos","")}<div class="panel" style="max-width:800px"><p class="quote-block">“Não precisamos pensar igual em tudo, mas precisamos aprender a respeitar aquilo que machuca o outro.”</p><p class="eyebrow">Acordos que queremos construir</p><div class="agreement-list">${AGREEMENTS.map(([key,label])=>`<label class="agreement"><input type="checkbox" data-agreement="${key}" ${checked.has(key)?"checked":""}><span>${esc(label)}</span></label>`).join("")}</div><p class="small" id="agreementCount" style="margin:12px 0"></p><p class="small">Estes são exemplos para conversar, não regras impostas. Marquem juntos apenas o que fizer sentido e revisem sempre que precisarem.</p></div>`;
+  $("#pageContent").innerHTML=`${pageHeader(MODS.acordos,"acordos","")}<div class="panel" style="max-width:800px"><p class="quote-block">“Não precisamos pensar igual em tudo, mas precisamos aprender a respeitar aquilo que machuca o outro.”</p><p class="eyebrow">Acordos que queremos construir</p><div class="agreement-list">${AGREEMENTS.map(([key,label])=>`<label class="agreement"><input type="checkbox" data-agreement="${key}" ${checked.has(key)?"checked":""}><span>${esc(label)}</span></label>`).join("")}</div><blockquote class="quote-block" style="margin-top:14px">“Suportando-vos uns aos outros, e perdoando-vos uns aos outros, se alguém tiver queixa contra outro; assim como Cristo vos perdoou, assim fazei vós também.”<br><small style="font:700 10px Inter,sans-serif;color:var(--pink);font-style:normal">— Colossenses 3:13 (Almeida Revista e Corrigida)</small></blockquote><p class="small" id="agreementCount" style="margin:12px 0"></p><p class="small">Estes são exemplos para conversar, não regras impostas. Marquem juntos apenas o que fizer sentido e revisem sempre que precisarem.</p></div>`;
   document.querySelectorAll("[data-agreement]").forEach(input=>input.addEventListener("change",async()=>{
     input.disabled=true;
     try{await send({action:"setAgreement",key:input.dataset.agreement,checked:input.checked},"Acordo atualizado.");state.cache.acordos=null;updateAgreementCount();}
@@ -958,6 +969,7 @@ document.addEventListener("click",event=>{
   const t=event.target;if(!t.closest)return;
   let el;
   if((el=t.closest("[data-open]"))){event.preventDefault();navigate(el.dataset.open);return;}
+  if((el=t.closest("[data-addcat]"))){openEntry("amor");const s=$("#formFields [name=category]");if(s)s.value=el.dataset.addcat;return;}
   if((el=t.closest("[data-add]"))){openEntry(el.dataset.add||state.page);return;}
   if((el=t.closest("[data-edit]"))){const row=(state.cache[state.page]||[]).find(r=>r.id===el.dataset.edit);if(row)openEntry(state.page,{record:row});return;}
   if((el=t.closest("[data-del]"))){deleteRecord(el.dataset.del);return;}
