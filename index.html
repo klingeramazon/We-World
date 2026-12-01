@@ -196,6 +196,18 @@
     .server-actions .secondary{flex:1;min-width:130px}
     .server-box .login-hint{margin-top:10px}
 
+    .tab-on{background:var(--pink);color:#fff;border-color:var(--pink)}
+    .fin-row{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;font-size:12px;margin-bottom:8px}
+    .fin-row .bar{margin:0}.fin-row small{color:var(--muted);font-weight:400}
+    .fin-chart{display:flex;gap:8px;align-items:flex-end;height:150px}
+    .fin-col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:4px}
+    .fin-bars{display:flex;gap:3px;align-items:flex-end;height:120px;width:100%;justify-content:center}
+    .fin-bars i{width:38%;max-width:22px;border-radius:5px 5px 0 0;min-height:2px}
+    .fin-bars .g{background:var(--green)}.fin-bars .r{background:#d95a5a}
+    .fin-col small{font-size:10px;color:var(--muted)}
+    .fin-table{width:100%;border-collapse:collapse;font-size:13px;min-width:480px}
+    .fin-table th,.fin-table td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+    .fin-table th{font-size:11px;color:var(--muted)}.fin-table tfoot td{border-bottom:0;font-weight:600}
     @media(max-width:1100px){
       .app{grid-template-columns:190px minmax(0,1fr)}
       .welcome-row{grid-template-columns:1fr 1fr}
@@ -205,6 +217,7 @@
       .lower-grid{grid-template-columns:1fr 1fr}
     }
     @media(max-width:700px){
+      .fin-row{grid-template-columns:80px 1fr auto}
       .app{display:block;padding-bottom:68px}
       .sidebar{position:fixed;z-index:10;top:auto;bottom:0;left:0;right:0;height:64px;min-height:0;padding:5px 7px;display:block}
       .brand,.sidebar-note{display:none}
@@ -300,6 +313,19 @@
     <div class="modal-actions"><button id="cancelEntry" class="secondary" type="button">Cancelar</button><button id="saveEntry" class="primary" type="submit">Guardar</button></div>
   </form>
 </dialog>
+<dialog id="importDialog" class="modal" aria-labelledby="importTitle">
+  <form id="importForm">
+    <div class="modal-head"><h2 id="importTitle">Importar lista</h2></div>
+    <div class="modal-body">
+      <div id="importError" class="error hidden" role="alert"></div>
+      <p class="form-help" style="margin:0 0 10px">Cole uma linha por item, neste formato:<br><b>Título | link do Drive | descrição</b><br>O link e a descrição são opcionais. Até 100 itens por vez.</p>
+      <div id="importCat"></div>
+      <label class="field">Lista<textarea id="importText" style="min-height:160px" placeholder="Turma da Mônica 01 | https://drive.google.com/... | Edição de 1990&#10;Aula de inglês 1 | https://drive.google.com/..."></textarea></label>
+      <label class="checkrow"><input id="importShared" type="checkbox"><span>Compartilhar com meu parceiro(a)</span></label>
+    </div>
+    <div class="modal-actions"><button id="cancelImport" class="secondary" type="button">Cancelar</button><button id="saveImport" class="primary" type="submit">Importar</button></div>
+  </form>
+</dialog>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
 <script>
@@ -330,6 +356,7 @@ const MODS = {
   financas:{label:"Finanças",tile:"Finanças",emoji:"👛",desc:"Entradas, saídas e saldo do mês.",nameLabel:"Descrição",categories:["Moradia","Alimentação","Transporte","Lazer","Saúde","Doações","Outros"],catLabel:"Categoria",statuses:["Saída","Entrada"],statusLabel:"Tipo",value:{label:"Valor",kind:"money",required:true},dateDefault:"today",dateLabel:"Data",finance:true,placeholder:"Observações (opcional)."},
   leitura:{label:"Leitura",tile:"Leitura",emoji:"📘",desc:"Acompanhe livros e seu progresso.",nameLabel:"Livro",statuses:["Quero ler","Lendo","Lido"],done:"Lido",value:{label:"Página atual",kind:"number"},goal:{label:"Total de páginas",kind:"number"},progress:true,placeholder:"Autor, o que está achando..."},
   biblia:{label:"Leitura Bíblica",tile:"Bíblia",emoji:"✝️",desc:"Registre a leitura e as reflexões do dia.",nameLabel:"Passagem (ex.: João 3)",statuses:["A ler","Lido"],done:"Lido",dateDefault:"today",dateLabel:"Data",noteLabel:"Reflexão",placeholder:"O que esta leitura trouxe para o seu dia?"},
+  ingles:{label:"Inglês",tile:"Inglês",emoji:"🇬🇧",desc:"Sites, canais, redes e apps para estudar, mais um curso básico passo a passo.",nameLabel:"Nome (site, canal, aula...)",categories:["Site","Rede social / canal","Aplicativo","Podcast","Aula do curso"],catLabel:"Tipo",statuses:["A estudar","Estudando","Concluído"],done:"Concluído",share:true,intro:"english",placeholder:"Descreva para que serve e como pretendem usar."},
   gibis:{label:"Gibis",tile:"Gibis",emoji:"📚",desc:"Organize títulos e edições da coleção. O app avisa se você tentar cadastrar um gibi repetido.",nameLabel:"Título",categories:["Novo","Bom","Regular","Ruim"],catLabel:"Estado",statuses:["Tenho","Falta","Quero"],value:{label:"Valor pago",kind:"money"},goal:{label:"Edição / nº",kind:"text"},unique:true,placeholder:"Editora, ano ou onde guardou."},
   ciclo:{label:"Meu Ciclo Menstrual",tile:"Ciclo",emoji:"🌙",desc:"Registre cada período com suas próprias datas. As informações ficam privadas para sua conta.",categories:["Menstruação","Outro sangramento"],placeholder:"Se quiser, anote sintomas ou observações para seu acompanhamento pessoal.",noShare:true,range:true},
   // ---- Nosso Mundo
@@ -354,7 +381,7 @@ const MODS = {
 };
 
 const GROUPS = {
-  "meu-espaco":{label:"Meu Espaço",desc:"Organização pessoal",icon:"📷",cls:"personal",modules:["afazeres","compras","filmes","financas","leitura","biblia","gibis","ciclo"]},
+  "meu-espaco":{label:"Meu Espaço",desc:"Organização pessoal",icon:"📷",cls:"personal",modules:["afazeres","compras","filmes","financas","leitura","biblia","ingles","gibis","ciclo"]},
   "nosso-mundo":{label:"Nosso Mundo",desc:"Relacionamento e memórias",icon:"♥",cls:"couple",modules:["memorias","lugares","encontros","motivos","datas","futuro","amor","acordos","perguntas","playlist"]},
   "experiencias":{label:"Experiências",desc:"Planos e aventuras juntos",icon:"✈️",cls:"experience",modules:["viagens","comidas","programas","evolucao","presentes","diario","games"]},
   "planejamento":{label:"Planejamento",desc:"Organize os próximos passos e encontros.",icon:"▦",cls:"couple",modules:["encontros","viagens","datas","afazeres","evolucao","futuro"],pageOnly:true}
@@ -370,6 +397,21 @@ const NAV = [
   {page:"configuracoes",label:"Configurações",ico:"⚙"}
 ];
 
+
+const ENGLISH_COURSE=[
+ ["Aula 1 · Cumprimentos","Hello, Hi, Good morning/afternoon/night, How are you?, Nice to meet you. Exercício: apresente-se em 3 frases."],
+ ["Aula 2 · Verbo To Be","I am, You are, He/She is, We are, They are. Exercício: 5 frases sobre você e seu parceiro(a)."],
+ ["Aula 3 · Números e datas","Números de 1 a 100, dias da semana, meses. Exercício: diga sua data de aniversário e telefone."],
+ ["Aula 4 · Família e pessoas","Mother, father, husband, wife, friend. Exercício: descreva sua família."],
+ ["Aula 5 · Rotina (Present Simple)","I wake up, I work, I study. Exercício: escreva sua rotina de um dia."],
+ ["Aula 6 · Comida e restaurante","I would like..., The bill, please. Exercício: simule um pedido em restaurante."],
+ ["Aula 7 · Perguntas (Wh-questions)","What, Where, When, Who, Why, How. Exercício: faça 5 perguntas ao seu parceiro(a)."],
+ ["Aula 8 · Casa e objetos","Kitchen, bedroom, table, chair. Exercício: nomeie 10 objetos da sua casa em inglês."],
+ ["Aula 9 · Passado simples","I went, I ate, I saw. Exercício: conte o que fez ontem."],
+ ["Aula 10 · Futuro e planos","I will, I am going to. Exercício: fale dos planos do casal para o próximo ano."],
+ ["Aula 11 · Viagens","Airport, ticket, hotel, reservation. Exercício: monte um diálogo no aeroporto."],
+ ["Aula 12 · Conversa livre","Revisão geral. Exercício: grave um áudio de 1 minuto falando sobre o seu dia."]
+];
 const QUESTIONS = [
   "O que mais te faz sentir acolhido(a) por mim?",
   "Qual lembrança nossa sempre te faz sorrir?",
@@ -612,7 +654,7 @@ function renderSettings(){
 //  PÁGINA DE UMA SEÇÃO (lista + busca + filtros)
 // =====================================================================
 function pageHeader(cfg,key,addLabel="＋ Adicionar"){
-  return `<div class="page-header"><div><h1>${esc(cfg.label)}</h1><p>${esc(cfg.desc)}</p></div>${addLabel?`<button class="primary" type="button" data-add="${key}">${esc(addLabel)}</button>`:""}</div>`;
+  return `<div class="page-header"><div><h1>${esc(cfg.label)}</h1><p>${esc(cfg.desc)}</p></div>${addLabel?`<div style="display:flex;gap:8px;flex-wrap:wrap">${!cfg.noShare&&!cfg.finance&&key!=="perguntas"&&!cfg.photo?`<button class="secondary" type="button" data-import="${key}">📥 Importar lista</button>`:""}<button class="primary" type="button" data-add="${key}">${esc(addLabel)}</button></div>`:""}</div>`;
 }
 async function renderModule(key){
   const cfg=MODS[key];const rows=await getRows(key);
@@ -624,18 +666,40 @@ async function renderModule(key){
   $("#searchRecords").addEventListener("input",()=>renderFiltered(key));
   $("#categoryFilter")?.addEventListener("change",()=>renderFiltered(key));
   $("#statusFilter")?.addEventListener("change",()=>renderFiltered(key));
-  renderTop(key);renderFiltered(key);
+  renderTop(key);renderFiltered(key);applyFinTab(key);
+}
+const BIBLE_BOOKS=[["Gênesis","Genesis"],["Êxodo","Exodus"],["Levítico","Leviticus"],["Números","Numbers"],["Deuteronômio","Deuteronomy"],["Josué","Joshua"],["Juízes","Judges"],["Rute","Ruth"],["1 Samuel","1 Samuel"],["2 Samuel","2 Samuel"],["1 Reis","1 Kings"],["2 Reis","2 Kings"],["1 Crônicas","1 Chronicles"],["2 Crônicas","2 Chronicles"],["Esdras","Ezra"],["Neemias","Nehemiah"],["Ester","Esther"],["Jó","Job"],["Salmos","Psalms"],["Provérbios","Proverbs"],["Eclesiastes","Ecclesiastes"],["Cantares","Song of Solomon"],["Isaías","Isaiah"],["Jeremias","Jeremiah"],["Lamentações","Lamentations"],["Ezequiel","Ezekiel"],["Daniel","Daniel"],["Oseias","Hosea"],["Joel","Joel"],["Amós","Amos"],["Obadias","Obadiah"],["Jonas","Jonah"],["Miqueias","Micah"],["Naum","Nahum"],["Habacuque","Habakkuk"],["Sofonias","Zephaniah"],["Ageu","Haggai"],["Zacarias","Zechariah"],["Malaquias","Malachi"],["Mateus","Matthew"],["Marcos","Mark"],["Lucas","Luke"],["João","John"],["Atos","Acts"],["Romanos","Romans"],["1 Coríntios","1 Corinthians"],["2 Coríntios","2 Corinthians"],["Gálatas","Galatians"],["Efésios","Ephesians"],["Filipenses","Philippians"],["Colossenses","Colossians"],["1 Tessalonicenses","1 Thessalonians"],["2 Tessalonicenses","2 Thessalonians"],["1 Timóteo","1 Timothy"],["2 Timóteo","2 Timothy"],["Tito","Titus"],["Filemom","Philemon"],["Hebreus","Hebrews"],["Tiago","James"],["1 Pedro","1 Peter"],["2 Pedro","2 Peter"],["1 João","1 John"],["2 João","2 John"],["3 João","3 John"],["Judas","Jude"],["Apocalipse","Revelation"]];
+async function readBible(){
+  const out=$("#bibResult");const trans=$("#bibTrans").value,bookEn=$("#bibBook").value,bookPt=$("#bibBook").selectedOptions[0].textContent;
+  const ref=($("#bibRef").value||"").trim().replace(/\s+/g,"");
+  if(!/^\d+(:\d+(-\d+)?)?$/.test(ref)){out.innerHTML='<div class="error">Digite o capítulo (ex.: 3) ou capítulo e versículos (ex.: 3:16 ou 3:16-18).</div>';return;}
+  out.innerHTML='<div class="loading">Buscando…</div>';
+  try{
+    const r=await fetch("https://bible-api.com/"+encodeURIComponent(bookEn+" "+ref)+"?translation="+trans);
+    if(!r.ok)throw new Error("fail");
+    const j=await r.json();if(!j.verses||!j.verses.length)throw new Error("fail");
+    const title=bookPt+" "+ref+" · "+(trans==="kjv"?"King James":"Almeida");
+    out.innerHTML=`<h3 style="margin:6px 0">${esc(title)}</h3><div class="row-note" style="max-height:340px;overflow:auto">${j.verses.map(v=>`<sup>${v.verse}</sup> ${esc(v.text.trim())}`).join(" ")}</div><button class="secondary" type="button" data-savepassage="${esc(bookPt+" "+ref)}" style="margin-top:10px">Registrar esta leitura</button>`;
+  }catch(_){out.innerHTML='<div class="error">Não foi possível buscar este trecho agora. Confira a internet, o livro e o número do capítulo'+(trans==="almeida"?", ou tente a versão King James":"")+'.</div>';}
 }
 function renderTop(key){
   const cfg=MODS[key],rows=state.cache[key]||[],el=$("#moduleTop");if(!el)return;let html="";
-  if(cfg.finance){
-    const month=todayISO().slice(0,7);const inMonth=rows.filter(r=>(r.date||"").startsWith(month));
-    const sum=type=>inMonth.filter(r=>r.status===type).reduce((s,r)=>s+num(r.value),0);
-    const inc=sum("Entrada"),out=sum("Saída"),bal=inc-out;
-    html=`<div class="summary"><div class="sum-box in"><small>Entradas</small><b>${money(inc)}</b></div><div class="sum-box out"><small>Saídas</small><b>${money(out)}</b></div><div class="sum-box ${bal>=0?"in":"out"}"><small>Saldo</small><b>${money(bal)}</b></div></div><p class="small" style="margin:0 0 14px">Resumo de ${month.split("-").reverse().join("/")}</p>`;
-  }
+  if(cfg.finance){html=financeHtml(rows);}
   if(cfg.draw!==undefined){
     html+=`<div class="panel"><p class="eyebrow">Decidam sem ficar meia hora escolhendo</p><h3>O que vamos fazer juntos?</h3><button class="primary" type="button" data-draw="${key}">🎲 Sortear</button><p class="draw-result" id="drawResult" aria-live="polite">${esc(state.drawn&&state.drawnModule===key?state.drawn:"")}</p></div>`;
+  }
+  if(cfg.intro==="english"){
+    const lessons=rows.filter(r=>r.category==="Aula do curso"&&isMine(r));const done=lessons.filter(r=>r.status==="Concluído").length;
+    const pct=lessons.length?Math.round(done/lessons.length*100):0;
+    html+=`<div class="panel"><p class="eyebrow">Curso de inglês básico</p><h3 style="margin-bottom:6px">${lessons.length?`${done} de ${lessons.length} aulas concluídas`:"12 aulas para começar do zero"}</h3>${lessons.length?`<div class="bar" role="img" aria-label="${pct}% do curso"><i style="width:${pct}%"></i></div><p class="small" style="margin:6px 0 0">Mude o status de cada aula conforme avançar. Filtre por "Aula do curso" para ver só o curso.</p>`:`<p class="small">Cria 12 aulas na sua lista, cada uma com o conteúdo e um exercício. Você controla o status de cada uma.</p><button class="primary" type="button" data-startcourse="1">Começar o curso</button>`}</div><p class="small" style="margin:0 0 12px">Dica: use o botão Adicionar para guardar sites, canais, redes e apps com link e descrição.</p>`;
+  }
+  if(key==="biblia"){
+    html+=`<div class="panel"><p class="eyebrow">Ler a Bíblia</p>
+      <div class="toolbar" style="margin:0 0 8px"><select id="bibTrans" aria-label="Versão"><option value="kjv">King James (inglês)</option><option value="almeida">Almeida (português)</option></select>
+      <select id="bibBook" aria-label="Livro">${BIBLE_BOOKS.map(([pt,en])=>`<option value="${esc(en)}">${esc(pt)}</option>`).join("")}</select>
+      <input id="bibRef" placeholder="Capítulo ou versículos (ex.: 3 ou 3:16)" inputmode="text" style="min-width:150px">
+      <button class="primary" type="button" data-readbible="1">Ler</button></div>
+      <div id="bibResult" aria-live="polite"></div></div>`;
   }
   if(cfg.intro==="love"){
     html+=`<div class="love-intro"><p class="eyebrow">Conhecer você também é aprender a cuidar do seu coração.</p><blockquote>“Amar também é aprender o que não fazer para não machucar quem escolhemos amar.” ♥</blockquote><p class="small" style="margin-top:8px">Cada pessoa pode responder no próprio espaço e escolher quando compartilhar. A proposta é abrir diálogo, não criar uma lista de cobranças.</p><div class="prompt-list">${LOVE_PROMPTS.map(p=>`<div class="prompt-chip">${esc(p)}</div>`).join("")}</div><button class="primary" type="button" data-add="amor" style="margin-top:12px">＋ Escrever uma resposta</button></div>`;
@@ -644,6 +708,59 @@ function renderTop(key){
     html+=`<div class="quick-question"><p class="eyebrow">Pergunta de hoje</p><h3 id="questionText">${esc(state.question)}</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="secondary" type="button" data-newq="1">Sortear outra pergunta</button><button class="primary" type="button" data-answer="1">Responder</button></div></div>`;
   }
   el.innerHTML=html;
+}
+
+// ---------- finanças: painel, tabela, limite e dicas ----------
+const FIN_TIPS=[
+  ["📊","Regra 50-30-20","Destine cerca de 50% da renda para necessidades, 30% para desejos e 20% para poupar ou quitar dívidas. Ajuste os percentuais à realidade de vocês."],
+  ["🛟","Reserva de emergência","Construa aos poucos uma reserva de 3 a 6 meses de despesas essenciais, em algo seguro e de resgate fácil."],
+  ["🧾","Anote tudo por 30 dias","Registrar cada gasto, até o pequeno, mostra para onde o dinheiro vai de verdade."],
+  ["💳","Cuidado com o parcelado e o cartão","Evite o rotativo e juros altos. Parcelas pequenas somadas viram um peso grande no mês seguinte."],
+  ["🤝","Conversa mensal do casal","Reservem um momento por mês para olhar o painel juntos, definir prioridades e combinar metas."],
+  ["🎯","Dê um objetivo ao dinheiro","Poupar para uma viagem ou para a casa motiva mais do que poupar sem destino. Use Nossos Objetivos e Viagens."],
+  ["⏳","Espere 48 horas","Para compras não essenciais, espere dois dias. Muitas vontades passam sozinhas. Use a aba Compras e o preço-alvo."],
+  ["💸","Pague-se primeiro","Separe a poupança assim que o dinheiro entrar, antes de gastar com o resto."]
+];
+function finMonths(rows,n){const set=new Set();const d=new Date();for(let i=0;i<n;i++){const x=new Date(d.getFullYear(),d.getMonth()-i,1);set.add(x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0"));}return [...set].reverse();}
+function monthName(m){const [y,mo]=m.split("-");return new Date(+y,+mo-1,1).toLocaleDateString("pt-BR",{month:"short",year:"2-digit"}).replace(".","");}
+function sumBy(rows,type){return rows.filter(r=>r.status===type).reduce((s,r)=>s+num(r.value),0);}
+function financeHtml(rows){
+  const month=state.finMonth||todayISO().slice(0,7);state.finMonth=month;
+  const tab=state.finTab||"painel";
+  const inMonth=rows.filter(r=>(r.date||"").startsWith(month));
+  const inc=sumBy(inMonth,"Entrada"),out=sumBy(inMonth,"Saída"),bal=inc-out;
+  const limit=num(lsGet("nos_limite_gastos"));
+  let html=`<div class="toolbar"><input id="finMonth" type="month" value="${esc(month)}" aria-label="Mês" style="flex:0 0 auto;min-width:150px"></div>
+  <div class="summary"><div class="sum-box in"><small>Entradas</small><b>${money(inc)}</b></div><div class="sum-box out"><small>Saídas</small><b>${money(out)}</b></div><div class="sum-box ${bal>=0?"in":"out"}"><small>Saldo</small><b>${money(bal)}</b></div></div>
+  <p class="small" style="margin:6px 0 12px">Resumo de ${month.split("-").reverse().join("/")}</p>
+  <div class="toolbar fin-tabs" role="tablist">${[["painel","📊 Painel"],["tabela","🧮 Tabela de gastos"],["lista","📝 Lançamentos"],["dicas","💡 Educação financeira"]].map(([k,l])=>`<button type="button" role="tab" class="secondary${tab===k?" tab-on":""}" data-fintab="${k}">${l}</button>`).join("")}</div>`;
+  if(tab==="painel"){
+    const spend=inMonth.filter(r=>r.status==="Saída");
+    const cats={};spend.forEach(r=>{const c=r.category||"Outros";cats[c]=(cats[c]||0)+num(r.value);});
+    const catList=Object.entries(cats).sort((a,b)=>b[1]-a[1]);
+    const months=finMonths(rows,6);
+    const data=months.map(m=>{const rs=rows.filter(r=>(r.date||"").startsWith(m));return {m,i:sumBy(rs,"Entrada"),o:sumBy(rs,"Saída")};});
+    const max=Math.max(1,...data.flatMap(x=>[x.i,x.o]));
+    const pct=limit>0?Math.min(100,Math.round(out/limit*100)):0;
+    html+=`<div class="panel"><h3 style="margin-bottom:8px">🎯 Limite de gastos do mês</h3>
+      <div class="toolbar" style="margin:0"><input id="finLimit" type="number" step="any" inputmode="decimal" placeholder="Quanto vocês querem gastar por mês? (R$)" value="${limit>0?limit:""}"><button class="secondary" type="button" data-savelimit="1">Salvar limite</button></div>
+      ${limit>0?`<div class="bar" role="img" aria-label="${pct}% do limite"><i style="width:${pct}%${out>limit?";background:#d95a5a":""}"></i></div><p class="small" style="margin:6px 0 0">${out>limit?`Passou ${money(out-limit)} do limite.`:`Restam ${money(limit-out)} (${pct}% usado).`}</p>`:`<p class="small" style="margin:8px 0 0">O limite fica salvo só neste aparelho.</p>`}</div>
+    <div class="panel"><h3 style="margin-bottom:10px">Gastos por categoria</h3>${catList.length?catList.map(([c,v])=>`<div class="fin-row"><span>${esc(c)}</span><div class="bar"><i style="width:${Math.round(v/out*100)}%"></i></div><b>${money(v)} <small>${Math.round(v/out*100)}%</small></b></div>`).join(""):`<div class="empty">Sem saídas neste mês.</div>`}</div>
+    <div class="panel"><h3 style="margin-bottom:10px">Últimos 6 meses</h3><div class="fin-chart">${data.map(x=>`<div class="fin-col"><div class="fin-bars"><i class="g" style="height:${Math.round(x.i/max*100)}%" title="Entradas ${money(x.i)}"></i><i class="r" style="height:${Math.round(x.o/max*100)}%" title="Saídas ${money(x.o)}"></i></div><small>${esc(monthName(x.m))}</small></div>`).join("")}</div><p class="small" style="margin:8px 0 0"><span style="color:var(--green)">■</span> Entradas &nbsp; <span style="color:#d95a5a">■</span> Saídas</p></div>`;
+  }
+  if(tab==="tabela"){
+    const sorted=[...inMonth].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+    html+=sorted.length?`<div class="panel" style="overflow:auto"><table class="fin-table"><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Tipo</th><th style="text-align:right">Valor</th></tr></thead><tbody>${sorted.map(r=>`<tr><td>${esc((r.date||"").split("-").reverse().join("/"))}</td><td>${esc(r.name)}</td><td>${esc(r.category||"")}</td><td><span class="pill ${r.status==="Entrada"?"green":"red"}">${esc(r.status)}</span></td><td style="text-align:right">${r.status==="Saída"?"−":"+"}${money(r.value)}</td></tr>`).join("")}</tbody><tfoot><tr><td colspan="4">Entradas</td><td style="text-align:right">${money(inc)}</td></tr><tr><td colspan="4">Saídas</td><td style="text-align:right">${money(out)}</td></tr><tr><td colspan="4"><b>Saldo</b></td><td style="text-align:right"><b>${money(bal)}</b></td></tr></tfoot></table></div>`:`<div class="empty"><div class="emoji">🧮</div>Nenhum lançamento neste mês.</div>`;
+  }
+  if(tab==="dicas"){
+    html+=`<div class="agreement-list">${FIN_TIPS.map(([e,t,d])=>`<div class="agreement"><span style="font-size:22px">${e}</span><span><b>${esc(t)}</b><br>${esc(d)}</span></div>`).join("")}</div><p class="small" style="margin-top:12px">Dicas gerais de educação financeira, sem recomendação de investimento específico.</p>`;
+  }
+  return html;
+}
+function applyFinTab(key){
+  if(key!=="financas")return;const show=(state.finTab||"painel")==="lista";
+  const t=$(".toolbar"),l=$("#recordsList");
+  document.querySelectorAll("#pageContent > .toolbar").forEach(e=>e.style.display=show?"":"none");if(l)l.style.display=show?"":"none";
 }
 function renderFiltered(key){
   const cfg=MODS[key],rows=state.cache[key]||[];
@@ -716,6 +833,12 @@ function drawOne(key){
   state.drawn="🎲 "+pool[Math.floor(Math.random()*pool.length)];state.drawnModule=key;
   const el=$("#drawResult");if(el)el.textContent=state.drawn;
 }
+async function startCourse(btn){
+  setBusy(btn,true,"Criando aulas...");
+  try{for(const [name,note] of ENGLISH_COURSE)await send({action:"add",module:"ingles",name,note,category:"Aula do curso",status:"A estudar",date:"",link:"",shared:false});
+    state.cache.ingles=null;showToast("Curso criado!");await navigate("ingles");}
+  catch(err){showToast(err.message||"Não foi possível criar o curso.");state.cache.ingles=null;await navigate("ingles");}
+}
 async function changeStatus(id,value){
   const key=state.page,row=(state.cache[key]||[]).find(r=>r.id===id);if(!row)return;
   const before=row.status;row.status=value;renderTop(key);renderFiltered(key);
@@ -744,7 +867,7 @@ function openEntry(key,opts={}){
     const cats=[...cfg.categories];if(rec&&rec.category&&!cats.includes(rec.category))cats.push(rec.category);
     html+=`<label class="field">${esc(cfg.catLabel||"Tema ou categoria")}<select name="category" required>${cats.map(c=>`<option value="${esc(c)}" ${(rec?rec.category===c:c===cats[0])?"selected":""}>${esc(c)}</option>`).join("")}</select></label>`;
   }
-  const defName=rec?rec.name:(key==="ciclo"?"Período menstrual":key==="perguntas"?seed:"");
+  const defName=rec?rec.name:(key==="ciclo"?"Período menstrual":(key==="perguntas"||key==="biblia")?seed:"");
   html+=`<label class="field">${esc(cfg.nameLabel||(key==="ciclo"?"Identificação":"Título"))}<input name="name" maxlength="180" required value="${esc(defName)}" placeholder="${esc(key==="perguntas"?"Resposta: "+seed:"Ex.: um momento especial")}"></label>`;
   const defDate=rec?rec.date:(cfg.dateDefault==="today"?todayISO():"");
   html+=`<label class="field">${esc(cfg.range?"Data de início":(cfg.dateLabel||"Data (opcional)"))}<input name="date" type="date" ${cfg.range?"required":""} value="${esc(defDate)}"></label>`;
@@ -794,6 +917,42 @@ $("#entryForm").addEventListener("submit",async event=>{
   finally{setBusy(button,false,"Salvando...");}
 });
 
+
+// ---------- importar lista ----------
+function openImport(key){
+  const cfg=MODS[key];state.importModule=key;
+  $("#importError").classList.add("hidden");$("#importText").value="";$("#importShared").checked=!!cfg.share;
+  $("#importTitle").textContent="Importar lista · "+cfg.label;
+  $("#importCat").innerHTML=(cfg.categories?`<label class="field">${esc(cfg.catLabel||"Categoria")} (para todos os itens)<select id="importCategory">${cfg.categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("")}</select></label>`:"")+(cfg.statuses?`<label class="field">${esc(cfg.statusLabel||"Status")} (para todos os itens)<select id="importStatus">${cfg.statuses.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("")}</select></label>`:"");
+  $("#importDialog").showModal();
+}
+function parseImport(text){
+  return text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(line=>{
+    const p=line.split("|").map(x=>x.trim());
+    let [name,link,note]=[p[0]||"",p[1]||"",p.slice(2).join(" | ")];
+    if(/^https?:\/\//i.test(name)&&!link){link=name;name=name.replace(/^https?:\/\/(www\.)?/i,"").slice(0,80);}
+    if(link&&!/^https?:\/\//i.test(link)){note=[link,note].filter(Boolean).join(" | ");link="";}
+    return {name,link,note};
+  });
+}
+$("#cancelImport").addEventListener("click",()=>$("#importDialog").close());
+$("#importForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const key=state.importModule,cfg=MODS[key],btn=$("#saveImport"),err=$("#importError");err.classList.add("hidden");
+  const items=parseImport($("#importText").value);
+  if(!items.length){errorBox(err,"Cole pelo menos uma linha.");return;}
+  if(items.length>100){errorBox(err,"Máximo de 100 itens por vez. Divida a lista.");return;}
+  const category=$("#importCategory")?.value||"",status=$("#importStatus")?.value||"",shared=$("#importShared").checked;
+  let ok=0,fail=0;
+  for(let i=0;i<items.length;i++){
+    setBusy(btn,true,`Importando ${i+1}/${items.length}...`);
+    try{await send({action:"add",module:key,name:items[i].name,link:items[i].link,note:items[i].note,category,status,date:"",shared});ok++;}catch(_){fail++;}
+  }
+  setBusy(btn,false,"Importando...");state.cache[key]=null;$("#importDialog").close();
+  showToast(fail?`${ok} importados, ${fail} com erro.`:`${ok} itens importados ✔`);
+  await navigate(state.page);
+});
+
 // =====================================================================
 //  CLIQUES (uma única "escuta" para todos os botões gerados pela página)
 // =====================================================================
@@ -804,11 +963,18 @@ document.addEventListener("click",event=>{
   if((el=t.closest("[data-add]"))){openEntry(el.dataset.add||state.page);return;}
   if((el=t.closest("[data-edit]"))){const row=(state.cache[state.page]||[]).find(r=>r.id===el.dataset.edit);if(row)openEntry(state.page,{record:row});return;}
   if((el=t.closest("[data-del]"))){deleteRecord(el.dataset.del);return;}
+  if((el=t.closest("[data-fintab]"))){state.finTab=el.dataset.fintab;renderTop("financas");applyFinTab("financas");return;}
+  if((el=t.closest("[data-savelimit]"))){const v=num($("#finLimit").value);if(v>0)lsSet("nos_limite_gastos",String(v));else lsDel("nos_limite_gastos");renderTop("financas");applyFinTab("financas");showToast("Limite salvo.");return;}
+  if((el=t.closest("[data-import]"))){openImport(el.dataset.import);return;}
+  if((el=t.closest("[data-readbible]"))){readBible();return;}
+  if((el=t.closest("[data-savepassage]"))){openEntry("biblia",{seed:el.dataset.savepassage});return;}
+  if((el=t.closest("[data-startcourse]"))){startCourse(el);return;}
   if((el=t.closest("[data-draw]"))){drawOne(el.dataset.draw);return;}
   if((el=t.closest("[data-answer]"))){openEntry("perguntas",{seed:state.question});return;}
   if((el=t.closest("[data-newq]"))){state.question=QUESTIONS[Math.floor(Math.random()*QUESTIONS.length)];const q=$("#questionText");if(q)q.textContent=state.question;return;}
 });
 document.addEventListener("change",event=>{
+  if(event.target&&event.target.id==="finMonth"&&event.target.value){state.finMonth=event.target.value;renderTop("financas");applyFinTab("financas");return;}
   const el=event.target.closest&&event.target.closest("select[data-status]");
   if(el)changeStatus(el.dataset.status,el.value);
 });
