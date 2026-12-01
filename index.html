@@ -21,6 +21,8 @@
     @media(max-width:900px){.app{grid-template-columns:190px minmax(0,1fr)}.home-grid{grid-template-columns:1fr}}
     @media(max-width:650px){.app{display:block}.sidebar{position:static;height:auto;min-height:0;padding:10px 12px;gap:9px}.brand{display:flex;align-items:center;gap:8px;text-align:left;margin:0}.brand .heart{font-size:24px}.brand-name{font-size:21px;margin:0}.brand-line,.side-note{display:none}.nav-scroll{overflow:visible}.nav-group{display:none}.nav{display:flex;overflow-x:auto;gap:5px;padding:2px 0 4px}.nav button{width:auto;white-space:nowrap;min-height:39px;font-size:11px;padding:7px 9px}.nav .ico{width:auto}.topbar{height:48px}.hero{min-height:166px}.hero:after{right:-58px;top:0;font-size:180px}.content{padding:18px 13px}.page-head{display:block}.page-head .primary{margin-top:13px;width:100%}.page-title{font-size:25px}.toolbar{display:grid;grid-template-columns:1fr}.toolbar input{min-width:0}.card-grid{grid-template-columns:1fr}.memory{grid-template-columns:66px minmax(0,1fr)}.memory-art{min-height:68px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+    .server-box{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.server-box summary{cursor:pointer;font-weight:650;text-align:center;color:#6d4a58}.server-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.server-actions .secondary{flex:1;min-width:130px}.server-box .login-hint{margin-top:10px}
+    .refresh{border:0;background:transparent;color:#6d4a58;text-decoration:underline;font-size:12px}
     .memory-art{overflow:hidden}.memory-art img{width:100%;height:100%;min-height:74px;object-fit:cover}
   </style>
 </head>
@@ -33,6 +35,17 @@
       <label class="field">Sua senha<input id="loginPassword" type="password" autocomplete="current-password" required></label>
       <button id="loginButton" class="primary" type="submit">Entrar no nosso mundo</button>
       <p class="login-hint">Use o nome e a senha cadastrados na aba “usuarios”.</p>
+      <details id="serverBox" class="server-box">
+        <summary>⚙ Configurar servidor</summary>
+        <label class="field">URL do Apps Script (termina em /exec)
+          <input id="apiUrlInput" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec">
+        </label>
+        <div class="server-actions">
+          <button id="saveApiUrl" class="secondary" type="button">Salvar URL</button>
+          <button id="refreshApp" class="secondary" type="button">Atualizar página (limpar cache)</button>
+        </div>
+        <p id="serverStatus" class="login-hint" role="status"></p>
+      </details>
     </form>
   </section>
 
@@ -43,7 +56,7 @@
       <p class="side-note">“Cuidar também é<br>aprender a escutar.”</p>
     </aside>
     <main>
-      <div class="topbar"><span id="todayLabel"></span><span id="userBadge" class="user-badge"></span><button id="logoutButton" class="logout" type="button">Sair</button></div>
+      <div class="topbar"><span id="todayLabel"></span><span id="userBadge" class="user-badge"></span><button id="refreshData" class="refresh" type="button" title="Buscar de novo os registros">↻ Atualizar</button><button id="logoutButton" class="logout" type="button">Sair</button></div>
       <header class="hero"><div class="hero-content"><h1 class="hero-title">Nosso mundo</h1><p class="hero-sub">Lembranças, planos e pequenos gestos para cuidar do que construímos juntos.</p></div></header>
       <section id="pageContent" class="content" aria-live="polite"></section>
     </main>
@@ -106,6 +119,14 @@
     // Dentro do próprio Apps Script (URL .../exec), usa google.script.run automaticamente.
     const API_URL = "COLE_AQUI_A_URL_DO_APPS_SCRIPT"; // termina em /exec
 
+    // A URL pode ser colada na própria tela de entrada (fica salva neste aparelho).
+    const API_URL_KEY = "nos_api_url";
+    const API_URL_RE = /^https:\/\/script\.google\.com\/.+\/exec$/;
+    const lsGet = key => { try { return localStorage.getItem(key) || ""; } catch (_) { return ""; } };
+    const lsSet = (key, value) => { try { localStorage.setItem(key, value); return true; } catch (_) { return false; } };
+    const lsDel = key => { try { localStorage.removeItem(key); } catch (_) {} };
+    function getApiUrl(){ return (lsGet(API_URL_KEY) || API_URL).trim(); }
+
     function callApi(payload){
       const body = {...payload,nome:state.name,senha:state.password};
       if(window.google && google.script && google.script.run){
@@ -113,10 +134,11 @@
           google.script.run.withSuccessHandler(resolve).withFailureHandler(error=>reject(new Error(error && error.message ? error.message : String(error)))).api(body);
         });
       }
-      if(!/^https:\/\/script\.google\.com\/.+\/exec/.test(API_URL)){
-        return Promise.reject(new Error("Falta colar a URL do Apps Script (termina em /exec) em API_URL, no início do script do index.html."));
+      const url = getApiUrl();
+      if(!API_URL_RE.test(url)){
+        return Promise.reject(new Error("Falta configurar o servidor. Abra “⚙ Configurar servidor” aqui embaixo e cole a URL do Apps Script (termina em /exec)."));
       }
-      return fetch(API_URL,{method:"POST",body:JSON.stringify(body)}).then(
+      return fetch(url,{method:"POST",body:JSON.stringify(body)}).then(
         response=>response.text().then(text=>{
           try{return JSON.parse(text);}
           catch(_){throw new Error("O servidor não respondeu como esperado. Confira se a implantação está como \"Qualquer pessoa\" e se a URL termina em /exec.");}
@@ -133,10 +155,34 @@
       event.preventDefault();const button=$("#loginButton"),error=$("#loginError");error.classList.add("hidden");
       state.name=$("#loginName").value.trim();state.password=$("#loginPassword").value.trim();setBusy(button,true,"Entrando...");
       try{const result=await callApi({action:"login"});if(!result.ok)throw new Error(result.error||"Não foi possível entrar.");state.name=result.usuario||state.name;$("#loginView").classList.add("hidden");$("#appView").classList.remove("hidden");$("#userBadge").textContent=state.name;$("#todayLabel").textContent=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});renderNavigation();await navigate("home");}
-      catch(err){errorBox(error,err.message||"Não foi possível entrar.");}
+      catch(err){errorBox(error,err.message||"Não foi possível entrar.");if(/configurar o servidor/i.test(err.message||""))$("#serverBox").open=true;}
       finally{setBusy(button,false,"Entrando...");}
     });
     $("#logoutButton").addEventListener("click",()=>{state.name="";state.password="";state.cache={};$("#appView").classList.add("hidden");$("#loginView").classList.remove("hidden");$("#loginPassword").value="";});
+
+    $("#saveApiUrl").addEventListener("click",()=>{
+      const value=$("#apiUrlInput").value.trim(),status=$("#serverStatus");
+      if(!value){lsDel(API_URL_KEY);status.textContent=API_URL_RE.test(API_URL)?"URL salva removida. Usando a URL padrão da página.":"URL removida. Cole uma nova para entrar.";return;}
+      if(!API_URL_RE.test(value)){status.textContent="Essa URL não parece certa. Ela deve começar com https://script.google.com/ e terminar em /exec.";return;}
+      if(!lsSet(API_URL_KEY,value)){status.textContent="Este navegador não deixou salvar. Saia do modo anônimo e tente de novo.";return;}
+      $("#loginError").classList.add("hidden");status.textContent="URL salva neste aparelho ✔ Agora é só entrar.";
+    });
+    function recarregar(url){location.replace(url);}
+    async function refreshApp(){
+      try{
+        if(window.caches){const keys=await caches.keys();await Promise.all(keys.map(k=>caches.delete(k)));}
+        if(navigator.serviceWorker){const regs=await navigator.serviceWorker.getRegistrations();await Promise.all(regs.map(r=>r.unregister()));}
+      }catch(_){}
+      state.cache={};
+      const next=new URL(location.href);next.searchParams.set("v",Date.now());
+      recarregar(next.toString());
+    }
+    $("#refreshApp").addEventListener("click",refreshApp);
+    $("#refreshData").addEventListener("click",()=>{state.cache={};showToast("Atualizando…");navigate(state.page);});
+    (function initServerBox(){
+      $("#apiUrlInput").value=lsGet(API_URL_KEY)||(API_URL_RE.test(API_URL)?API_URL:"");
+      if(!API_URL_RE.test(getApiUrl())){$("#serverBox").open=true;$("#serverStatus").textContent="Cole aqui a URL do Apps Script para começar.";}
+    })();
 
     function renderNavigation(){
       const nav=$("#navigation");nav.innerHTML="";const groups=["Meu espaço","Nossa história","Nosso cuidado","Nossos gostos","Nossos planos"];
