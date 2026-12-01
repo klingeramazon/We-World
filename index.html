@@ -222,6 +222,37 @@
     .pr-player{border:1px solid var(--line);border-radius:14px;padding:13px;background:#fff}.pr-player.me{background:#fff7f9;border-color:#f0c4d4}
     .pr-pname{font-size:15px;margin-bottom:6px}.pr-badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;min-height:2px}
     .pr-nums{display:flex;justify-content:space-between;margin-top:12px;text-align:center;font-weight:700;font-size:15px}.pr-nums small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+    .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .cal-head b{font:700 15px Inter,sans-serif;text-transform:capitalize}
+    .cal-head button{border:1px solid var(--line);background:#fff;border-radius:9px;width:32px;height:32px;color:var(--pink);font-size:15px}
+    .cal-week{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:4px}
+    .cal-week span{text-align:center;font-size:10px;color:var(--muted);font-weight:700}
+    .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+    .cal-day{position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:12px;border-radius:10px;color:var(--ink);border:0;background:transparent;padding:0}
+    .cal-day.off{visibility:hidden}
+    .cal-day .circ{position:absolute;inset:3px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+    .cal-day.period .circ{background:var(--pink);color:#fff}
+    .cal-day.period.predicted .circ{background:transparent;border:2px dashed var(--pink);color:var(--pink)}
+    .cal-day.period.other .circ{background:#b98adf;color:#fff}
+    .cal-day.fertile .circ{background:#d7f0e6;color:#176b51;border:2px dashed var(--green)}
+    .cal-day.fertile.predicted .circ{background:transparent;border:2px dotted var(--green);color:var(--green)}
+    .cal-day.today{outline:2px solid #5aa9d9;outline-offset:1px}
+    .cal-day .badge{position:absolute;top:-2px;right:0;background:#fff;color:var(--pink);border-radius:50%;width:14px;height:14px;font-size:8px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px #0003}
+    .cal-dot{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:#5aa9d9}
+    .legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:10px;color:var(--muted)}
+    .legend span{display:inline-flex;align-items:center;gap:5px}
+    .dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+    .dot.r{background:var(--pink)}.dot.rp{background:transparent;border:2px dashed var(--pink)}
+    .dot.g{background:#d7f0e6;border:2px dashed var(--green)}.dot.dot-log{background:#5aa9d9;width:7px;height:7px}
+    .predict-box{background:var(--rose);border:1px solid #f5d2df;border-radius:12px;padding:10px 12px;font-size:12px;color:#79334e;margin-top:12px;line-height:1.5}
+    .phase-chip{background:#fff0f4;border:1px solid #f4d1dd;border-radius:12px;padding:9px 14px;font-size:13px;margin-bottom:14px;display:inline-block}
+    .reg-bars{display:flex;align-items:flex-end;gap:8px;height:90px}
+    .reg-bar{flex:1;background:linear-gradient(180deg,var(--pink2),var(--pink));border-radius:5px 5px 0 0;min-height:4px;position:relative}
+    .reg-bar small{position:absolute;top:-16px;left:0;right:0;text-align:center;font-size:9px;color:var(--muted)}
+    .chip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+    .chip{display:flex;align-items:center;gap:7px;background:var(--rose);border:1px solid transparent;border-radius:999px;padding:8px 11px;font-size:12px;color:#79334e;text-align:left}
+    .chip.on{background:var(--pink);color:#fff;border-color:var(--pink)}
+    .chip .ic{font-size:14px}
     .tab-on{background:var(--pink);color:#fff;border-color:var(--pink)}
     .fin-row{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;font-size:12px;margin-bottom:8px}
     .fin-row .bar{margin:0}.fin-row small{color:var(--muted);font-weight:400}
@@ -386,7 +417,7 @@ const MODS = {
   fixos:{label:"Gastos fixos",tile:"Fixos",emoji:"🔁",desc:"Contas e entradas que se repetem todo mês. Elas são lançadas sozinhas em Finanças, no dia combinado, quando alguém abre Finanças.",nameLabel:"Descrição (ex.: Aluguel)",categories:["Moradia","Alimentação","Transporte","Lazer","Saúde","Doações","Outros"],catLabel:"Categoria",statuses:["Saída","Entrada"],statusLabel:"Tipo",value:{label:"Valor",kind:"money",required:true},goal:{label:"Dia do mês (1 a 31)",kind:"day",required:true},share:true,back:"financas",placeholder:"Observações (opcional)."},
   metas:{label:"Metas de economia",tile:"Metas",emoji:"🐷",desc:"Guardem dinheiro juntos para um objetivo. Registrem cada depósito e acompanhem a barra de progresso.",nameLabel:"Meta (ex.: Viagem de fim de ano)",value:{label:"Já guardado",kind:"money"},goal:{label:"Valor da meta",kind:"money",required:true},dateLabel:"Prazo (opcional)",share:true,progress:"money",deposit:true,back:"financas",placeholder:"Para que é essa meta?"},
   gibis:{label:"Gibis",tile:"Gibis",emoji:"📚",desc:"Organize títulos e edições da coleção. O app avisa se você tentar cadastrar um gibi repetido.",nameLabel:"Título",categories:["Novo","Bom","Regular","Ruim"],catLabel:"Estado",statuses:["Tenho","Falta","Quero"],value:{label:"Valor pago",kind:"money"},goal:{label:"Edição / nº",kind:"text"},unique:true,placeholder:"Editora, ano ou onde guardou."},
-  ciclo:{label:"Meu Ciclo Menstrual",tile:"Ciclo",emoji:"🌙",desc:"Registre cada período com suas próprias datas. As informações ficam privadas para sua conta.",categories:["Menstruação","Outro sangramento"],placeholder:"Se quiser, anote sintomas ou observações para seu acompanhamento pessoal.",noShare:true,range:true},
+  ciclo:{label:"Meu Ciclo Menstrual",tile:"Ciclo",emoji:"🌙",desc:"Calendário, humor e sintomas. Tudo privado, só você vê.",categories:["Menstruação","Outro sangramento","Diário (humor e sintomas)"],placeholder:"Se quiser, anote sintomas ou observações para seu acompanhamento pessoal.",noShare:true,range:true},
   // ---- Nosso Mundo
   memorias:{label:"Nossas lembranças",tile:"Galeria",emoji:"📸",desc:"Fotos, histórias e momentos que queremos guardar.",categories:["Passeio","Viagem","Comemoração","Dia a dia","Outro"],share:true,photo:true,gallery:true,placeholder:"Conte o que aconteceu e por que esse momento é especial."},
   lugares:{label:"Mapa de Memórias",tile:"Lugares",emoji:"📍",desc:"Registrem lugares visitados e os momentos que viveram por lá.",categories:["Visitamos","Queremos conhecer","Lugar especial"],share:true,placeholder:"Endereço, cidade ou o que aconteceu nesse lugar."},
@@ -612,6 +643,7 @@ async function navigate(page){
     else if(GROUPS[page])renderGroup(page);
     else if(page==="praticar")await renderPractice();
     else if(page==="acordos")await renderAgreements();
+    else if(page==="ciclo")await renderCiclo();
     else if(MODS[page])await renderModule(page);
     else throw new Error("Seção não encontrada.");
   }catch(err){content.innerHTML=`<div class="error" role="alert">${esc(err.message||"Não foi possível carregar esta seção.")}</div>`;}
@@ -620,16 +652,17 @@ const tileHtml = key => `<button class="tile" type="button" data-open="${key}"><
 
 // ---------- início ----------
 async function renderHome(){
-  const [memories,dates]=await Promise.all([getRows("memorias"),getRows("datas")]);
+  const [memories,dates,cicloRows]=await Promise.all([getRows("memorias"),getRows("datas"),getRows("ciclo")]);
   const next=nearestDate(dates);
   const together=togetherInfo(dates);
+  const cstats=cicloRows.length?cicloStats(cicloRows,todayISO()):null;
   const last=memories[0];
   const photo=(memories.find(r=>r.photo)||{}).photo||"";
   const photoSrc=photo?(/^data:image\//i.test(photo)?photo:"data:image/jpeg;base64,"+photo):FALLBACK_PHOTO;
   setDailyQuestion();
   $("#pageContent").innerHTML=`
     <div class="welcome-row">
-      <div class="welcome"><div class="welcome-heart">♡</div><div><h2>Olá, ${esc(state.name)}!</h2><p>Que bom ter você por aqui. Que seja mais um dia para construirmos lindas memórias juntos! <b style="color:var(--pink)">♥</b></p>${together?`<p style="margin-top:7px"><b style="color:var(--pink)">💞 Juntos há ${together.days.toLocaleString("pt-BR")} dias</b> <span class="small">(${together.y?together.y+" ano"+(together.y===1?"":"s")+" e ":""}${together.m} ${together.m===1?"mês":"meses"})</span></p>`:`<p class="small" style="margin-top:6px"><a href="#" data-open="datas" style="color:#c62e60">Cadastre a data do namoro em Datas para ver os dias juntos →</a></p>`}</div></div>
+      <div class="welcome"><div class="welcome-heart">♡</div><div><h2>Olá, ${esc(state.name)}!</h2><p>Que bom ter você por aqui. Que seja mais um dia para construirmos lindas memórias juntos! <b style="color:var(--pink)">♥</b></p>${together?`<p style="margin-top:7px"><b style="color:var(--pink)">💞 Juntos há ${together.days.toLocaleString("pt-BR")} dias</b> <span class="small">(${together.y?together.y+" ano"+(together.y===1?"":"s")+" e ":""}${together.m} ${together.m===1?"mês":"meses"})</span></p>`:`<p class="small" style="margin-top:6px"><a href="#" data-open="datas" style="color:#c62e60">Cadastre a data do namoro em Datas para ver os dias juntos →</a></p>`}${cstats&&cstats.phase!=="—"?`<p class="small" style="margin-top:6px"><a href="#" data-open="ciclo" style="color:#c62e60">🌙 Hoje: ${esc(cstats.phase)} — ver meu ciclo →</a></p>`:""}</div></div>
       <div class="highlight">
         <div style="min-width:0"><div class="big">📸</div><h3>Hoje na nossa história</h3><p>${last?`<b>${esc(last.name)}</b><br>${esc(dateLabel(last.date)||"")}`:"Uma lembrança especial merece ser revivida."}</p><a href="#" data-open="memorias">Ver todas as lembranças →</a></div>
         <div class="polaroid"><img src="${esc(photoSrc)}" alt="Lembrança de casal"></div>
@@ -910,6 +943,7 @@ async function deleteRecord(id){
 //  FORMULÁRIO (novo / editar)
 // =====================================================================
 function openEntry(key,opts={}){
+  if(key==="ciclo"){openCicloEntry(opts);return;}
   const cfg=MODS[key];if(!cfg||cfg.special)return;
   const rec=opts.record||null,seed=opts.seed||"";
   state.editing=rec?rec.id:null;state.entryModule=key;
@@ -945,8 +979,27 @@ function compressPhoto(file){
 $("#cancelEntry").addEventListener("click",()=>$("#entryDialog").close());
 $("#entryForm").addEventListener("submit",async event=>{
   event.preventDefault();
-  const key=state.entryModule,cfg=MODS[key],form=event.currentTarget,button=$("#saveEntry"),error=$("#formError");
+  const key=state.entryModule,form=event.currentTarget,button=$("#saveEntry"),error=$("#formError");
   error.classList.add("hidden");
+  if(key==="ciclo"){
+    const editing=state.editing;
+    const category=$("#cicloCategory").value,date=$("#cicloDate").value;
+    const endDate=category!==CICLO_DIARY?($("#cicloEnd")?.value||""):"";
+    const noteText=$("#cicloNote").value||"";
+    if(!date){errorBox(error,"Informe a data.");return;}
+    const note=JSON.stringify({m:[...state.cicloChips.m],s:[...state.cicloChips.s],t:noteText});
+    const name=category===CICLO_DIARY?("Diário "+date):category;
+    setBusy(button,true,"Salvando...");
+    try{
+      const payload={module:"ciclo",name,category,date,endDate,note};
+      await send(editing?{...payload,action:"update",id:editing}:{...payload,action:"add"},editing?"Registro atualizado.":"Registro guardado.");
+      state.cache.ciclo=null;$("#entryDialog").close();form.reset();
+      await navigate("ciclo");
+    }catch(err){errorBox(error,err.message||"Não foi possível salvar.");}
+    finally{setBusy(button,false,"Salvando...");}
+    return;
+  }
+  const cfg=MODS[key];
   const fd=new FormData(form),editing=state.editing;
   const payload={module:key,name:fd.get("name")};
   if(cfg.categories)payload.category=fd.get("category")||"";
@@ -1151,6 +1204,160 @@ function finishLesson(){
 }
 document.addEventListener("submit",event=>{if(event.target&&event.target.id==="prForm"){event.preventDefault();prCheckTyped();}});
 
+
+// =====================================================================
+//  CICLO MENSTRUAL: calendário, humor/sintomas, previsão e PDF (tudo privado)
+// =====================================================================
+const CICLO_MOODS=[["Calma","😌"],["Feliz","🙂"],["Energética","⚡"],["Alegre","😋"],["Mudanças de humor","🌗"],["Irritada","😠"],["Triste","😢"],["Ansiosa","😰"],["Desanimada","😔"],["Culpada","😣"],["Pensamentos obsessivos","💭"],["Pouca energia","🔋"],["Apática","😑"],["Confusa","😕"],["Muito autocrítica","😖"]];
+const CICLO_SYMPTOMS=[["Está tudo bem","👍"],["Cólicas","😖"],["Seios sensíveis","🔘"],["Dor de cabeça","🤕"],["Acne","🔴"],["Dor nas costas","🦴"],["Fadiga","🔋"],["Desejos","🍫"],["Insônia","🌙"],["Dor abdominal","⭕"],["Coceira vaginal","⚠️"],["Ressecamento vaginal","💧"]];
+const CICLO_DIARY="Diário (humor e sintomas)";
+function isoAdd(iso,n){const [y,m,d]=iso.split("-").map(Number);return new Date(Date.UTC(y,m-1,d+n)).toISOString().slice(0,10);}
+function isoDiff(a,b){const [ay,am,ad]=a.split("-").map(Number),[by,bm,bd]=b.split("-").map(Number);return Math.round((Date.UTC(by,bm-1,bd)-Date.UTC(ay,am-1,ad))/86400000);}
+function cicloMonthGrid(ym){const [y,m]=ym.split("-").map(Number);const first=new Date(Date.UTC(y,m-1,1));const startDow=first.getUTCDay();const daysInMonth=new Date(Date.UTC(y,m,0)).getUTCDate();const cells=[];for(let i=0;i<startDow;i++)cells.push(null);for(let d=1;d<=daysInMonth;d++)cells.push(y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0"));return cells;}
+function cicloStats(rows,hojeIso){
+  hojeIso=hojeIso||todayISO();
+  const periodRows=rows.filter(r=>["Menstruação","Outro sangramento"].includes(r.category)&&/^\d{4}-\d{2}-\d{2}/.test(r.date||""));
+  const diaryRows=rows.filter(r=>r.category===CICLO_DIARY&&/^\d{4}-\d{2}-\d{2}/.test(r.date||""));
+  const mStarts=[...new Set(periodRows.filter(r=>r.category==="Menstruação").map(r=>r.date.slice(0,10)))].sort();
+  const gaps=[];for(let i=1;i<mStarts.length;i++){const g=isoDiff(mStarts[i-1],mStarts[i]);if(g>=15&&g<=60)gaps.push(g);}
+  const avgCycle=gaps.length?Math.round(gaps.slice(-6).reduce((a,b)=>a+b,0)/Math.min(gaps.length,6)):28;
+  const lens=[];periodRows.forEach(r=>{if(r.endDate){const l=isoDiff(r.date.slice(0,10),r.endDate.slice(0,10))+1;if(l>=1&&l<=15)lens.push(l);}});
+  const avgLen=lens.length?Math.round(lens.reduce((a,b)=>a+b,0)/lens.length):5;
+  const actualRanges=periodRows.map(r=>{const start=r.date.slice(0,10);const end=r.endDate?r.endDate.slice(0,10):isoAdd(start,avgLen-1);return {start,end,predicted:false,category:r.category};});
+  const predictedStarts=[];if(mStarts.length){let last=mStarts[mStarts.length-1];for(let i=0;i<6;i++){last=isoAdd(last,avgCycle);predictedStarts.push(last);}}
+  const predictedRanges=predictedStarts.map(s=>({start:s,end:isoAdd(s,avgLen-1),predicted:true,category:"Menstruação"}));
+  const allStarts=[...mStarts.map(d=>({date:d,predicted:false})),...predictedStarts.map(d=>({date:d,predicted:true}))];
+  const fertileRanges=[];
+  for(let i=0;i<allStarts.length-1;i++){const ov=isoAdd(allStarts[i+1].date,-14);fertileRanges.push({start:isoAdd(ov,-5),end:isoAdd(ov,1),predicted:allStarts[i].predicted||allStarts[i+1].predicted});}
+  let nextStart=null,daysToNext=null,late=null;
+  if(mStarts.length){nextStart=isoAdd(mStarts[mStarts.length-1],avgCycle);daysToNext=isoDiff(hojeIso,nextStart);if(daysToNext<0)late=-daysToNext;}
+  let phase="—";
+  if(actualRanges.concat(predictedRanges).some(r=>r.category==="Menstruação"&&hojeIso>=r.start&&hojeIso<=r.end))phase="Menstruação";
+  else if(fertileRanges.some(r=>hojeIso>=r.start&&hojeIso<=r.end))phase="Fase fértil";
+  else if(nextStart&&isoDiff(hojeIso,nextStart)>=0&&isoDiff(hojeIso,nextStart)<=5)phase="TPM provável";
+  else if(mStarts.length)phase="Fase não fértil";
+  const cycleLengths=gaps.slice(-6);
+  const regular=cycleLengths.length>=2?(Math.max(...cycleLengths)-Math.min(...cycleLengths)<=4):null;
+  const symCount={},symDaySum={};
+  diaryRows.forEach(r=>{let d={};try{d=JSON.parse(r.note||"{}");}catch(_){d={};}const dateIso=r.date.slice(0,10);const prior=mStarts.filter(s=>s<=dateIso).pop();const cycleDay=prior?isoDiff(prior,dateIso)+1:null;(d.s||[]).forEach(name=>{symCount[name]=(symCount[name]||0)+1;if(cycleDay){(symDaySum[name]=symDaySum[name]||[]).push(cycleDay);}});});
+  const symptomStats=Object.keys(symCount).map(name=>({name,count:symCount[name],avgDay:symDaySum[name]&&symDaySum[name].length?Math.round(symDaySum[name].reduce((a,b)=>a+b,0)/symDaySum[name].length):null})).sort((a,b)=>b.count-a.count).slice(0,5);
+  return {avgCycle,avgLen,actualRanges,predictedRanges,fertileRanges,nextStart,daysToNext,late,phase,cycleLengths,regular,symptomStats,mStarts,diaryRows};
+}
+function cicloDayInfo(iso,stats){
+  const inRange=r=>iso>=r.start&&iso<=r.end;
+  const m=stats.actualRanges.find(r=>r.category==="Menstruação"&&inRange(r))||stats.predictedRanges.find(inRange);
+  if(m)return {cls:"period"+(m.predicted?" predicted":""),badge:isoDiff(m.start,iso)+1};
+  const o=stats.actualRanges.find(r=>r.category==="Outro sangramento"&&inRange(r));
+  if(o)return {cls:"period other",badge:"●"};
+  const f=stats.fertileRanges.find(inRange);
+  if(f)return {cls:"fertile"+(f.predicted?" predicted":""),badge:""};
+  return {cls:"",badge:""};
+}
+async function renderCiclo(){
+  const rows=await getRows("ciclo");
+  const stats=cicloStats(rows,todayISO());
+  state.cicloMonth=state.cicloMonth||todayISO().slice(0,7);
+  const cells=cicloMonthGrid(state.cicloMonth);
+  const [yy,mm]=state.cicloMonth.split("-").map(Number);
+  const monthLabel=new Date(Date.UTC(yy,mm-1,1)).toLocaleDateString("pt-BR",{month:"long",year:"numeric",timeZone:"UTC"});
+  const hoje=todayISO();
+  const diaryByDate={};stats.diaryRows.forEach(r=>{const k=r.date.slice(0,10);(diaryByDate[k]=diaryByDate[k]||[]).push(r);});
+  const weekLabels=["D","S","T","Q","Q","S","S"];
+  const grid=cells.map(iso=>{
+    if(!iso)return '<div class="cal-day off"></div>';
+    const info=cicloDayInfo(iso,stats);const isToday=iso===hoje;const hasLog=diaryByDate[iso]?'<span class="cal-dot"></span>':"";
+    return `<button type="button" class="cal-day ${info.cls}${isToday?" today":""}" data-cicloday="${iso}"><span class="circ">${Number(iso.slice(8,10))}</span>${info.badge?`<span class="badge">${info.badge}</span>`:""}${hasLog}</button>`;
+  }).join("");
+  const alertBox=stats.late?`<div class="predict-box" style="background:#fde8e8;color:#8a2f2f">⚠️ Seu período está <b>${stats.late} dia${stats.late===1?"":"s"} atrasado</b> em relação à previsão. Pode ser só uma variação normal do ciclo.</div>`:"";
+  const lastFert=stats.fertileRanges.find(r=>r.end>=hoje)||stats.fertileRanges[stats.fertileRanges.length-1];
+  const predictBox=stats.nextStart?`<div class="predict-box">📅 Próximo período previsto: <b>${esc(dateLabel(stats.nextStart))}</b>${stats.daysToNext>=0?` (em ${stats.daysToNext} dia${stats.daysToNext===1?"":"s"})`:""}${lastFert?` · Janela fértil estimada: <b>${esc(dateLabel(lastFert.start))} a ${esc(dateLabel(lastFert.end))}</b>`:""}<br><span style="opacity:.75">Estimativa pela média dos seus últimos ciclos — não é um método contraceptivo.</span></div>`:'<div class="predict-box">Registre pelo menos 2 períodos de "Menstruação" para o app estimar sua janela fértil e o próximo período.</div>';
+  const phaseLine=stats.phase!=="—"?`<div class="phase-chip">💗 Hoje: <b>${esc(stats.phase)}</b></div>`:"";
+  const regBars=stats.cycleLengths.length?`<div class="panel"><p class="eyebrow">📊 Regularidade dos últimos ciclos</p><div class="reg-bars">${stats.cycleLengths.map(n=>`<div class="reg-bar" style="height:${Math.min(100,Math.round(n/45*100))}%"><small>${n}d</small></div>`).join("")}</div><p class="small" style="margin-top:8px">${stats.regular===true?"Seus ciclos estão bem regulares.":stats.regular===false?"Seus ciclos têm variado bastante — isso é comum, mas se tiver dúvidas vale conversar com seu ginecologista.":""}</p></div>`:"";
+  const symPanel=stats.symptomStats.length?`<div class="panel"><p class="eyebrow">🔁 Sintomas mais frequentes</p><div class="list">${stats.symptomStats.map(s=>`<div class="list-item"><div class="list-main"><strong>${esc(s.name)}</strong><div class="list-meta">Registrado ${s.count}x${s.avgDay?` · geralmente no dia ${s.avgDay} do ciclo`:""}</div></div></div>`).join("")}</div></div>`:"";
+  $("#pageContent").innerHTML=`
+   <div class="page-header"><div><h1>🌙 Meu Ciclo Menstrual</h1><p>Calendário privado — só você vê estes registros.</p></div>
+     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="secondary" type="button" data-ciclopdf="1">⬇️ Baixar PDF</button><button class="primary" type="button" data-cicloadd="1">＋ Registrar período</button></div></div>
+   ${phaseLine}
+   <div class="panel">
+     <div class="cal-head"><button type="button" data-cmonth="-1" aria-label="Mês anterior">‹</button><b>${esc(monthLabel)}</b><button type="button" data-cmonth="1" aria-label="Mês seguinte">›</button></div>
+     <div class="cal-week">${weekLabels.map(w=>`<span>${w}</span>`).join("")}</div>
+     <div class="cal-grid">${grid}</div>
+     <div class="legend"><span><i class="dot r"></i> Período</span><span><i class="dot rp"></i> Período previsto</span><span><i class="dot g"></i> Janela fértil estimada</span><span><i class="dot dot-log"></i> Com registro do dia</span></div>
+     ${alertBox}${predictBox}
+   </div>
+   ${regBars}${symPanel}
+   <div class="panel"><p class="eyebrow">Seus últimos registros</p><div class="list">${rows.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,15).map(cicloRowHtml).join("")||'<div class="empty">Nenhum registro ainda. Toque em um dia do calendário ou em "＋ Registrar período".</div>'}</div></div>`;
+}
+function cicloRowHtml(r){
+  let d={};try{d=JSON.parse(r.note||"{}");}catch(_){d={t:r.note};}
+  const chips=[...(d.m||[]),...(d.s||[])].map(x=>`<span class="pill">${esc(x)}</span>`).join("");
+  const label=r.category===CICLO_DIARY?"Diário":r.category;
+  return `<div class="list-item"><div class="list-main"><strong>${esc(label)} · ${esc(dateLabel(r.date))}${r.endDate?` → ${esc(dateLabel(r.endDate))}`:""}</strong>${chips?`<div class="pills" style="margin-top:6px">${chips}</div>`:""}${d.t?`<p class="row-note">${esc(d.t)}</p>`:""}</div><div class="list-side"><button class="icon-btn" type="button" data-edit="${esc(r.id)}" aria-label="Editar">✏️</button><button class="icon-btn" type="button" data-del="${esc(r.id)}" aria-label="Apagar">🗑️</button></div></div>`;
+}
+function openCicloEntry(opts={}){
+  const rec=opts.record||null;
+  state.editing=rec?rec.id:null;state.entryModule="ciclo";
+  let parsed={};if(rec){try{parsed=JSON.parse(rec.note||"{}");}catch(_){parsed={t:rec.note};}}
+  state.cicloChips={m:new Set(parsed.m||[]),s:new Set(parsed.s||[])};
+  const category=rec?rec.category:(opts.category||CICLO_DIARY);
+  const date=rec?rec.date.slice(0,10):(opts.date||todayISO());
+  const endDate=rec&&rec.endDate?rec.endDate.slice(0,10):"";
+  $("#formError").classList.add("hidden");
+  $("#dialogTitle").textContent=rec?"Editar registro do ciclo":"Novo registro do ciclo";
+  const isDiary=category===CICLO_DIARY;
+  const chipBtn=(kind,label,emoji,set)=>`<button type="button" class="chip${set.has(label)?" on":""}" data-chip="${esc(label)}" data-chipkind="${kind}"><span class="ic">${emoji}</span>${esc(label)}</button>`;
+  $("#formFields").innerHTML=`
+    <label class="field">Tipo<select id="cicloCategory">
+      <option value="Menstruação" ${category==="Menstruação"?"selected":""}>Menstruação</option>
+      <option value="Outro sangramento" ${category==="Outro sangramento"?"selected":""}>Outro sangramento</option>
+      <option value="${esc(CICLO_DIARY)}" ${isDiary?"selected":""}>${esc(CICLO_DIARY)}</option>
+    </select></label>
+    <label class="field">${isDiary?"Data do registro":"Data de início"}<input id="cicloDate" type="date" value="${esc(date)}" required></label>
+    <label id="cicloEndWrap" class="field" style="${isDiary?"display:none":""}">Data de fim (opcional)<input id="cicloEnd" type="date" value="${esc(endDate)}"></label>
+    <p class="eyebrow" style="margin-top:4px">Como você está?</p>
+    <div class="chip-grid">${CICLO_MOODS.map(([l,e])=>chipBtn("m",l,e,state.cicloChips.m)).join("")}</div>
+    <p class="eyebrow" style="margin-top:12px">Sintomas</p>
+    <div class="chip-grid">${CICLO_SYMPTOMS.map(([l,e])=>chipBtn("s",l,e,state.cicloChips.s)).join("")}</div>
+    <label class="field" style="margin-top:12px">Observações (opcional)<textarea id="cicloNote">${esc(parsed.t||"")}</textarea></label>
+    <p class="form-help">Este registro fica privado e só aparece para você.</p>`;
+  $("#cicloCategory").addEventListener("change",e=>{$("#cicloEndWrap").style.display=e.target.value===CICLO_DIARY?"none":"";});
+  $("#entryDialog").showModal();
+}
+let _jspdfLoading=null;
+function loadJsPDF(){
+  if(window.jspdf)return Promise.resolve();
+  if(_jspdfLoading)return _jspdfLoading;
+  _jspdfLoading=new Promise((resolve,reject)=>{
+    const s=document.createElement("script");
+    s.src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js";
+    s.onload=()=>resolve();s.onerror=()=>reject(new Error("Não foi possível carregar o gerador de PDF agora. Confira sua internet e tente de novo."));
+    document.head.appendChild(s);
+  });
+  return _jspdfLoading;
+}
+async function cicloExportPdf(){
+  try{
+    await loadJsPDF();
+    const rows=(state.cache.ciclo||await getRows("ciclo")).slice().sort((a,b)=>a.date.localeCompare(b.date));
+    const {jsPDF}=window.jspdf;const doc=new jsPDF();
+    doc.setFont("helvetica","bold");doc.setFontSize(16);doc.text("Meu Ciclo — histórico pessoal",14,18);
+    doc.setFont("helvetica","normal");doc.setFontSize(9);doc.text("Documento privado, gerado por você no app NÓS.",14,25);
+    let y=36;
+    rows.forEach(r=>{
+      let d={};try{d=JSON.parse(r.note||"{}");}catch(_){d={t:r.note};}
+      const title=(r.category===CICLO_DIARY?"Diário":r.category)+" — "+dateLabel(r.date)+(r.endDate?(" a "+dateLabel(r.endDate)):"");
+      if(y>270){doc.addPage();y=20;}
+      doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text(title,14,y);y+=6;
+      doc.setFont("helvetica","normal");doc.setFontSize(9);
+      const line=[...(d.m||[]),...(d.s||[])].join(", ");
+      if(line){const wrapped=doc.splitTextToSize("Humor/sintomas: "+line,180);doc.text(wrapped,14,y);y+=wrapped.length*5;}
+      if(d.t){const wrapped=doc.splitTextToSize(d.t,180);doc.text(wrapped,14,y);y+=wrapped.length*5;}
+      y+=6;
+    });
+    doc.save("meu-ciclo.pdf");
+  }catch(err){showToast(err.message||"Não foi possível gerar o PDF.");}
+}
+
 // =====================================================================
 //  CLIQUES (uma única "escuta" para todos os botões gerados pela página)
 // =====================================================================
@@ -1158,6 +1365,25 @@ document.addEventListener("click",event=>{
   const t=event.target;if(!t.closest)return;
   let el;
   if((el=t.closest("[data-open]"))){event.preventDefault();navigate(el.dataset.open);return;}
+  if((el=t.closest("[data-cicloday]"))){
+    const iso=el.dataset.cicloday;
+    const log=(state.cache.ciclo||[]).find(r=>r.category===CICLO_DIARY&&r.date.slice(0,10)===iso);
+    openCicloEntry({date:iso,category:log?log.category:CICLO_DIARY,record:log||null});
+    return;
+  }
+  if((el=t.closest("[data-cicloadd]"))){openCicloEntry({category:"Menstruação"});return;}
+  if((el=t.closest("[data-cmonth]"))){
+    const [y,m]=state.cicloMonth.split("-").map(Number);
+    const d=new Date(Date.UTC(y,m-1+Number(el.dataset.cmonth),1));
+    state.cicloMonth=d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0");
+    renderCiclo();return;
+  }
+  if((el=t.closest("[data-chip]"))){
+    const set=state.cicloChips[el.dataset.chipkind];const v=el.dataset.chip;
+    if(set.has(v))set.delete(v);else set.add(v);
+    el.classList.toggle("on");return;
+  }
+  if((el=t.closest("[data-ciclopdf]"))){cicloExportPdf();return;}
   if((el=t.closest("[data-addcat]"))){openEntry("amor");const s=$("#formFields [name=category]");if(s)s.value=el.dataset.addcat;return;}
   if((el=t.closest("[data-add]"))){openEntry(el.dataset.add||state.page);return;}
   if((el=t.closest("[data-edit]"))){const row=(state.cache[state.page]||[]).find(r=>r.id===el.dataset.edit);if(row)openEntry(state.page,{record:row});return;}
