@@ -204,6 +204,19 @@
     .love-card blockquote{margin:0;padding:8px 10px;border-left:3px solid var(--pink);background:#fff7f9;border-radius:0 8px 8px 0;font:italic 12px/1.5 Georgia,serif;color:#5d4850}
     .love-card cite{display:block;margin-top:5px;font:700 10px Inter,sans-serif;color:var(--pink);font-style:normal}
     .love-card button{align-self:flex-start;margin-top:auto}
+    .pr-stats{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 14px;font-weight:700;font-size:13px;color:#79334e}
+    .pr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+    .pr-unit{border:1px solid var(--line);background:#fff;border-radius:16px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);transition:.2s;text-align:center}
+    .pr-unit:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#edb6c9}
+    .pr-emoji{font-size:30px}.pr-unit small{color:var(--muted);font-size:11px}.pr-stars{color:#e0a100;letter-spacing:2px}
+    .pr-card{max-width:640px}.pr-q{font-size:16px;line-height:1.6;margin:0 0 12px}
+    .pr-say{font:italic 24px Georgia,serif;color:#79334e;margin:6px 0}
+    .pr-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
+    .pr-opts button{min-height:46px}
+    .pr-right{background:#e4f2ed!important;border-color:var(--green)!important;color:#1f6a52!important}
+    .pr-wrong{background:#fde8e8!important;border-color:#d95a5a!important}
+    #prForm{display:flex;gap:8px;flex-wrap:wrap}#prForm input{flex:1;min-width:180px;min-height:44px;border:1px solid #dbc9d0;border-radius:9px;padding:9px 11px;font-size:16px}
+    .pr-feedback{margin-top:14px}.pr-ok{color:var(--green);font-weight:700}.pr-no{color:#b13a3a;font-weight:700}
     .tab-on{background:var(--pink);color:#fff;border-color:var(--pink)}
     .fin-row{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;font-size:12px;margin-bottom:8px}
     .fin-row .bar{margin:0}.fin-row small{color:var(--muted);font-weight:400}
@@ -365,6 +378,8 @@ const MODS = {
   leitura:{label:"Leitura",tile:"Leitura",emoji:"📘",desc:"Acompanhe livros e seu progresso.",nameLabel:"Livro",statuses:["Quero ler","Lendo","Lido"],done:"Lido",value:{label:"Página atual",kind:"number"},goal:{label:"Total de páginas",kind:"number"},progress:true,placeholder:"Autor, o que está achando..."},
   biblia:{label:"Leitura Bíblica",tile:"Bíblia",emoji:"✝️",desc:"Registre a leitura e as reflexões do dia.",nameLabel:"Passagem (ex.: João 3)",statuses:["A ler","Lido"],done:"Lido",dateDefault:"today",dateLabel:"Data",noteLabel:"Reflexão",placeholder:"O que esta leitura trouxe para o seu dia?"},
   ingles:{label:"Inglês",tile:"Inglês",emoji:"🇬🇧",desc:"Sites, canais, redes e apps para estudar, mais um curso básico passo a passo.",nameLabel:"Nome (site, canal, aula...)",categories:["Site","Rede social / canal","Aplicativo","Podcast","Aula do curso"],catLabel:"Tipo",statuses:["A estudar","Estudando","Concluído"],done:"Concluído",share:true,intro:"english",placeholder:"Descreva para que serve e como pretendem usar."},
+  fixos:{label:"Gastos fixos",tile:"Fixos",emoji:"🔁",desc:"Contas e entradas que se repetem todo mês. Elas são lançadas sozinhas em Finanças, no dia combinado, quando alguém abre Finanças.",nameLabel:"Descrição (ex.: Aluguel)",categories:["Moradia","Alimentação","Transporte","Lazer","Saúde","Doações","Outros"],catLabel:"Categoria",statuses:["Saída","Entrada"],statusLabel:"Tipo",value:{label:"Valor",kind:"money",required:true},goal:{label:"Dia do mês (1 a 31)",kind:"day",required:true},share:true,back:"financas",placeholder:"Observações (opcional)."},
+  metas:{label:"Metas de economia",tile:"Metas",emoji:"🐷",desc:"Guardem dinheiro juntos para um objetivo. Registrem cada depósito e acompanhem a barra de progresso.",nameLabel:"Meta (ex.: Viagem de fim de ano)",value:{label:"Já guardado",kind:"money"},goal:{label:"Valor da meta",kind:"money",required:true},dateLabel:"Prazo (opcional)",share:true,progress:"money",deposit:true,back:"financas",placeholder:"Para que é essa meta?"},
   gibis:{label:"Gibis",tile:"Gibis",emoji:"📚",desc:"Organize títulos e edições da coleção. O app avisa se você tentar cadastrar um gibi repetido.",nameLabel:"Título",categories:["Novo","Bom","Regular","Ruim"],catLabel:"Estado",statuses:["Tenho","Falta","Quero"],value:{label:"Valor pago",kind:"money"},goal:{label:"Edição / nº",kind:"text"},unique:true,placeholder:"Editora, ano ou onde guardou."},
   ciclo:{label:"Meu Ciclo Menstrual",tile:"Ciclo",emoji:"🌙",desc:"Registre cada período com suas próprias datas. As informações ficam privadas para sua conta.",categories:["Menstruação","Outro sangramento"],placeholder:"Se quiser, anote sintomas ou observações para seu acompanhamento pessoal.",noShare:true,range:true},
   // ---- Nosso Mundo
@@ -461,7 +476,7 @@ const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, ch =
 const todayISO = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 const money = n => new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}).format(Number(n) || 0);
 const num = v => { const n = Number(String(v == null ? "" : v).replace(",", ".")); return isNaN(n) ? 0 : n; };
-const fmtKind = (kind, v) => kind === "money" ? money(v) : kind === "number" ? String(num(v)) : String(v);
+const fmtKind = (kind, v) => kind === "money" ? money(v) : (kind === "number" || kind === "day") ? String(num(v)) : String(v);
 const isMine = row => String(row.author).trim().toLowerCase() === state.name.trim().toLowerCase();
 
 function dateLabel(value){if(!value)return "";const d=new Date(value+(/T/.test(value)?"":"T12:00:00"));return isNaN(d)?value:d.toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"});}
@@ -574,10 +589,12 @@ function renderNavigation(){
 function navFor(page){
   if(page==="home"||page==="memorias"||page==="configuracoes"||GROUPS[page])return page;
   for(const [key,group] of Object.entries(GROUPS)){if(!group.pageOnly&&group.modules.includes(page))return key;}
+  if(page==="praticar"||(MODS[page]&&MODS[page].back))return "meu-espaco";
   return "home";
 }
 async function navigate(page){
   state.page=page;
+  if(page==="financas")state.cache.financas=null;   // sempre busca de novo (lança os fixos do mês)
   const active=navFor(page);
   document.querySelectorAll("#navigation button").forEach(b=>b.classList.toggle("active",b.dataset.nav===active));
   const content=$("#pageContent");
@@ -588,6 +605,7 @@ async function navigate(page){
     if(page==="home")await renderHome();
     else if(page==="configuracoes")renderSettings();
     else if(GROUPS[page])renderGroup(page);
+    else if(page==="praticar")renderPractice();
     else if(page==="acordos")await renderAgreements();
     else if(MODS[page])await renderModule(page);
     else throw new Error("Seção não encontrada.");
@@ -599,13 +617,14 @@ const tileHtml = key => `<button class="tile" type="button" data-open="${key}"><
 async function renderHome(){
   const [memories,dates]=await Promise.all([getRows("memorias"),getRows("datas")]);
   const next=nearestDate(dates);
+  const together=togetherInfo(dates);
   const last=memories[0];
   const photo=(memories.find(r=>r.photo)||{}).photo||"";
   const photoSrc=photo?(/^data:image\//i.test(photo)?photo:"data:image/jpeg;base64,"+photo):FALLBACK_PHOTO;
   setDailyQuestion();
   $("#pageContent").innerHTML=`
     <div class="welcome-row">
-      <div class="welcome"><div class="welcome-heart">♡</div><div><h2>Olá, ${esc(state.name)}!</h2><p>Que bom ter você por aqui. Que seja mais um dia para construirmos lindas memórias juntos! <b style="color:var(--pink)">♥</b></p></div></div>
+      <div class="welcome"><div class="welcome-heart">♡</div><div><h2>Olá, ${esc(state.name)}!</h2><p>Que bom ter você por aqui. Que seja mais um dia para construirmos lindas memórias juntos! <b style="color:var(--pink)">♥</b></p>${together?`<p style="margin-top:7px"><b style="color:var(--pink)">💞 Juntos há ${together.days.toLocaleString("pt-BR")} dias</b> <span class="small">(${together.y?together.y+" ano"+(together.y===1?"":"s")+" e ":""}${together.m} ${together.m===1?"mês":"meses"})</span></p>`:`<p class="small" style="margin-top:6px"><a href="#" data-open="datas" style="color:#c62e60">Cadastre a data do namoro em Datas para ver os dias juntos →</a></p>`}</div></div>
       <div class="highlight">
         <div style="min-width:0"><div class="big">📸</div><h3>Hoje na nossa história</h3><p>${last?`<b>${esc(last.name)}</b><br>${esc(dateLabel(last.date)||"")}`:"Uma lembrança especial merece ser revivida."}</p><a href="#" data-open="memorias">Ver todas as lembranças →</a></div>
         <div class="polaroid"><img src="${esc(photoSrc)}" alt="Lembrança de casal"></div>
@@ -627,6 +646,16 @@ async function renderHome(){
       <article class="bottom-card quote"><span class="symbol">“</span>Eu escolho você, hoje e sempre. ♡</article>
       <article class="bottom-card"><span class="symbol">♡</span><div><h3>Motivos para Amar</h3><p>Porque você torna minha vida melhor!</p><button type="button" data-open="motivos">Ver lista →</button></div></article>
     </div>`;
+}
+function togetherInfo(rows){
+  const cands=rows.filter(r=>/^\d{4}-\d{2}-\d{2}/.test(r.date||"")&&/namoro/i.test(r.category||"")).sort((a,b)=>a.date.localeCompare(b.date));
+  if(!cands.length)return null;
+  const p=cands[0].date.slice(0,10).split("-").map(Number);const t=new Date();
+  const start=Date.UTC(p[0],p[1]-1,p[2]),now=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate());
+  if(now<start)return null;
+  const days=Math.floor((now-start)/86400000);
+  let y=t.getFullYear()-p[0],m=t.getMonth()+1-p[1];if(t.getDate()<p[2])m--;if(m<0){y--;m+=12;}
+  return {days,y,m};
 }
 function setDailyQuestion(){state.question=QUESTIONS[Math.floor(Date.now()/86400000)%QUESTIONS.length];}
 
@@ -693,6 +722,7 @@ async function readBible(){
 }
 function renderTop(key){
   const cfg=MODS[key],rows=state.cache[key]||[],el=$("#moduleTop");if(!el)return;let html="";
+  if(cfg.back)html+=`<p style="margin:0 0 12px"><button class="link-btn" type="button" data-open="${cfg.back}">← Voltar para Finanças</button></p>`;
   if(cfg.finance){html=financeHtml(rows);}
   if(cfg.draw!==undefined){
     html+=`<div class="panel"><p class="eyebrow">Decidam sem ficar meia hora escolhendo</p><h3>O que vamos fazer juntos?</h3><button class="primary" type="button" data-draw="${key}">🎲 Sortear</button><p class="draw-result" id="drawResult" aria-live="polite">${esc(state.drawn&&state.drawnModule===key?state.drawn:"")}</p></div>`;
@@ -700,7 +730,7 @@ function renderTop(key){
   if(cfg.intro==="english"){
     const lessons=rows.filter(r=>r.category==="Aula do curso"&&isMine(r));const done=lessons.filter(r=>r.status==="Concluído").length;
     const pct=lessons.length?Math.round(done/lessons.length*100):0;
-    html+=`<div class="panel"><p class="eyebrow">Curso de inglês básico</p><h3 style="margin-bottom:6px">${lessons.length?`${done} de ${lessons.length} aulas concluídas`:"12 aulas para começar do zero"}</h3>${lessons.length?`<div class="bar" role="img" aria-label="${pct}% do curso"><i style="width:${pct}%"></i></div><p class="small" style="margin:6px 0 0">Mude o status de cada aula conforme avançar. Filtre por "Aula do curso" para ver só o curso.</p>`:`<p class="small">Cria 12 aulas na sua lista, cada uma com o conteúdo e um exercício. Você controla o status de cada uma.</p><button class="primary" type="button" data-startcourse="1">Começar o curso</button>`}</div><p class="small" style="margin:0 0 12px">Dica: use o botão Adicionar para guardar sites, canais, redes e apps com link e descrição.</p>`;
+    html+=`<div class="panel"><div style="margin:0 0 14px"><button class="primary" type="button" data-open="praticar">🎓 Praticar inglês (regras, áudio, escrita e pronúncia)</button></div><p class="eyebrow">Curso de inglês básico</p><h3 style="margin-bottom:6px">${lessons.length?`${done} de ${lessons.length} aulas concluídas`:"12 aulas para começar do zero"}</h3>${lessons.length?`<div class="bar" role="img" aria-label="${pct}% do curso"><i style="width:${pct}%"></i></div><p class="small" style="margin:6px 0 0">Mude o status de cada aula conforme avançar. Filtre por "Aula do curso" para ver só o curso.</p>`:`<p class="small">Cria 12 aulas na sua lista, cada uma com o conteúdo e um exercício. Você controla o status de cada uma.</p><button class="primary" type="button" data-startcourse="1">Começar o curso</button>`}</div><p class="small" style="margin:0 0 12px">Dica: use o botão Adicionar para guardar sites, canais, redes e apps com link e descrição.</p>`;
   }
   if(key==="biblia"){
     html+=`<div class="panel"><p class="eyebrow">Ler a Bíblia</p>
@@ -739,7 +769,7 @@ function financeHtml(rows){
   const inMonth=rows.filter(r=>(r.date||"").startsWith(month));
   const inc=sumBy(inMonth,"Entrada"),out=sumBy(inMonth,"Saída"),bal=inc-out;
   const limit=num(lsGet("nos_limite_gastos"));
-  let html=`<div class="toolbar"><input id="finMonth" type="month" value="${esc(month)}" aria-label="Mês" style="flex:0 0 auto;min-width:150px"></div>
+  let html=`<div class="toolbar"><input id="finMonth" type="month" value="${esc(month)}" aria-label="Mês" style="flex:0 0 auto;min-width:150px"><button class="secondary" type="button" data-open="fixos">🔁 Gastos fixos</button><button class="secondary" type="button" data-open="metas">🐷 Metas de economia</button></div>
   <div class="summary"><div class="sum-box in"><small>Entradas</small><b>${money(inc)}</b></div><div class="sum-box out"><small>Saídas</small><b>${money(out)}</b></div><div class="sum-box ${bal>=0?"in":"out"}"><small>Saldo</small><b>${money(bal)}</b></div></div>
   <p class="small" style="margin:6px 0 12px">Resumo de ${month.split("-").reverse().join("/")}</p>
   <div class="toolbar fin-tabs" role="tablist">${[["painel","📊 Painel"],["tabela","🧮 Tabela de gastos"],["lista","📝 Lançamentos"],["dicas","💡 Educação financeira"]].map(([k,l])=>`<button type="button" role="tab" class="secondary${tab===k?" tab-on":""}" data-fintab="${k}">${l}</button>`).join("")}</div>`;
@@ -786,6 +816,7 @@ function sideHtml(key,row){
   if(cfg.statuses&&!cfg.finance&&(mine||(row.shared&&!cfg.noShare))){
     html+=`<select class="mini-select" data-status="${esc(row.id)}" aria-label="${esc(cfg.statusLabel||"Status")}">${cfg.statuses.map(s=>`<option value="${esc(s)}" ${s===row.status?"selected":""}>${esc(s)}</option>`).join("")}</select>`;
   }
+  if(cfg.deposit&&(mine||row.shared))html+=`<button class="icon-btn" type="button" data-deposit="${esc(row.id)}" aria-label="Depositar">💰 Depositar</button>`;
   if(mine)html+=`<button class="icon-btn" type="button" data-edit="${esc(row.id)}" aria-label="Editar">✏️</button><button class="icon-btn" type="button" data-del="${esc(row.id)}" aria-label="Apagar">🗑️</button>`;
   return html;
 }
@@ -808,7 +839,7 @@ function itemHtml(key,row){
   const onTarget=key==="compras"&&row.value!==""&&row.goal!==""&&row.status!==cfg.done&&num(row.value)<=num(row.goal);
   const done=cfg.done&&row.status===cfg.done;
   let progress="";
-  if(cfg.progress&&num(row.goal)>0){const pct=Math.min(100,Math.round(num(row.value)/num(row.goal)*100));progress=`<div class="bar" role="img" aria-label="${pct}% lido"><i style="width:${pct}%"></i></div><div class="small">${pct}% lido</div>`;}
+  if(cfg.progress&&num(row.goal)>0){const raw=num(row.value)/num(row.goal)*100,pct=Math.min(100,Math.round(raw));const lab=cfg.progress==="money"?(raw>=100?"🎉 Meta alcançada!":`${pct}% da meta · faltam ${money(num(row.goal)-num(row.value))}`):`${pct}% lido`;progress=`<div class="bar" role="img" aria-label="${pct}%"><i style="width:${pct}%"></i></div><div class="small">${lab}</div>`;}
   const cls=["list-item",done?"done":"",onTarget?"alert":"",cfg.finance?(row.status==="Entrada"?"in":"out"):""].join(" ");
   return `<article class="${cls}"><div class="list-main"><strong>${esc(row.name)}</strong><div class="list-meta">${meta.join(" · ")}</div>${row.note?`<p class="row-note">${esc(row.note)}</p>`:""}${row.link?`<p class="list-meta" style="margin:6px 0 0"><a href="${esc(safeUrl(row.link))}" target="_blank" rel="noopener">Abrir link ↗</a></p>`:""}${progress}${pillsHtml(key,row,onTarget)}</div><div class="list-side">${sideHtml(key,row)}</div></article>`;
 }
@@ -848,6 +879,15 @@ async function startCourse(btn){
     state.cache.ingles=null;showToast("Curso criado!");await navigate("ingles");}
   catch(err){showToast(err.message||"Não foi possível criar o curso.");state.cache.ingles=null;await navigate("ingles");}
 }
+async function depositGoal(id){
+  const key=state.page,row=(state.cache[key]||[]).find(r=>r.id===id);if(!row)return;
+  const txt=prompt(`Quanto você quer depositar em "${row.name}"? (use negativo para retirar)`,"");
+  if(txt===null)return;const v=Number(String(txt).replace(",","."));
+  if(!txt.trim()||isNaN(v)||v===0){showToast("Digite um valor válido.");return;}
+  const novo=Math.max(0,num(row.value)+v);
+  try{await send({action:"update",module:key,id,value:novo},"Depósito registrado 💰");state.cache[key]=null;await navigate(state.page);}
+  catch(err){showToast(err.message||"Não foi possível registrar.");}
+}
 async function changeStatus(id,value){
   const key=state.page,row=(state.cache[key]||[]).find(r=>r.id===id);if(!row)return;
   const before=row.status;row.status=value;renderTop(key);renderFiltered(key);
@@ -882,7 +922,7 @@ function openEntry(key,opts={}){
   html+=`<label class="field">${esc(cfg.range?"Data de início":(cfg.dateLabel||"Data (opcional)"))}<input name="date" type="date" ${cfg.range?"required":""} value="${esc(defDate)}"></label>`;
   if(cfg.range)html+=`<label class="field">Data de fim (opcional)<input name="endDate" type="date" value="${v("endDate")}"></label>`;
   if(cfg.value)html+=`<label class="field">${esc(cfg.value.label)}<input name="value" type="${cfg.value.kind==="text"?"text":"number"}" step="any" inputmode="decimal" ${cfg.value.required?"required":""} value="${v("value")}"></label>`;
-  if(cfg.goal)html+=`<label class="field">${esc(cfg.goal.label)}<input name="goal" type="${cfg.goal.kind==="text"?"text":"number"}" step="any" maxlength="60" value="${v("goal")}"></label>`;
+  if(cfg.goal)html+=`<label class="field">${esc(cfg.goal.label)}<input name="goal" type="${cfg.goal.kind==="text"?"text":"number"}" step="${cfg.goal.kind==="day"?"1":"any"}" ${cfg.goal.kind==="day"?'min="1" max="31"':""} ${cfg.goal.required?"required":""} maxlength="60" value="${v("goal")}"></label>`;
   if(cfg.statuses)html+=`<label class="field">${esc(cfg.statusLabel||"Status")}<select name="status">${cfg.statuses.map(s=>`<option value="${esc(s)}" ${(rec?rec.status===s:s===cfg.statuses[0])?"selected":""}>${esc(s)}</option>`).join("")}</select></label>`;
   html+=`<label class="field">${esc(cfg.noteLabel||(key==="ciclo"?"Sintomas ou observações":"Descrição"))}<textarea name="note" maxlength="3000" placeholder="${esc(cfg.placeholder||"")}">${v("note")}</textarea></label>`;
   if(key!=="ciclo")html+=`<label class="field">Link (opcional)<input name="link" type="url" maxlength="1000" placeholder="https://" value="${v("link")}"></label>`;
@@ -907,7 +947,7 @@ $("#entryForm").addEventListener("submit",async event=>{
   if(cfg.categories)payload.category=fd.get("category")||"";
   payload.date=fd.get("date")||"";
   if(cfg.range)payload.endDate=fd.get("endDate")||"";
-  if(cfg.value)payload.value=fd.get("value")||"";
+  if(cfg.value)payload.value=fd.get("value")||(key==="metas"?"0":"");
   if(cfg.goal)payload.goal=fd.get("goal")||"";
   if(cfg.statuses)payload.status=fd.get("status")||cfg.statuses[0];
   payload.note=fd.get("note")||"";
@@ -962,6 +1002,115 @@ $("#importForm").addEventListener("submit",async event=>{
   await navigate(state.page);
 });
 
+const EN_UNITS=[{"id": "cumprimentos", "title": "Cumprimentos", "emoji": "👋", "rule": "<b>Hello</b> e <b>Hi</b> servem para qualquer hora. Use <b>Good morning</b> (até o meio-dia), <b>Good afternoon</b> (tarde) e <b>Good evening</b> (ao chegar à noite). <b>Good night</b> é para se despedir ou ir dormir. Para perguntar como a pessoa está: <b>How are you?</b> — resposta comum: <i>I'm fine, thank you. And you?</i>", "words": [["hello", "olá"], ["goodbye", "tchau"], ["please", "por favor"], ["thank you", "obrigado(a)"], ["sorry", "desculpe"], ["welcome", "bem-vindo(a)"], ["friend", "amigo(a)"], ["good night", "boa noite (despedida)"]], "phrases": [["How are you?", "Como você está?"], ["I'm fine, thank you.", "Estou bem, obrigado(a)."], ["Nice to meet you.", "Prazer em conhecer você."]]}, {"id": "tobe", "title": "Verbo To Be", "emoji": "🧩", "rule": "<b>To be</b> = ser/estar. <b>I am</b> (I'm), <b>you are</b> (you're), <b>he/she/it is</b> (he's, she's, it's), <b>we/they are</b>. Negativa: acrescente <b>not</b> (<i>I am not</i>, <i>she isn't</i>). Pergunta: inverta o verbo e o sujeito: <i>Are you happy?</i>", "words": [["happy", "feliz"], ["tired", "cansado(a)"], ["hungry", "com fome"], ["ready", "pronto(a)"], ["late", "atrasado(a)"], ["busy", "ocupado(a)"], ["together", "juntos"], ["at home", "em casa"]], "phrases": [["I am happy.", "Eu estou feliz."], ["She is at home.", "Ela está em casa."], ["We are together.", "Nós estamos juntos."]]}, {"id": "artigos", "title": "Artigos e plural", "emoji": "📦", "rule": "<b>a</b> (um/uma) vem antes de som de consoante: <i>a book</i>. <b>an</b> vem antes de som de vogal: <i>an apple</i>. <b>the</b> = o/a/os/as. Plural: geralmente <b>+s</b> (<i>books</i>), com s/x/ch/sh <b>+es</b> (<i>boxes</i>). Irregulares: <i>child → children</i>, <i>man → men</i>, <i>woman → women</i>.", "words": [["apple", "maçã"], ["book", "livro"], ["car", "carro"], ["dog", "cachorro"], ["cat", "gato"], ["water", "água"], ["food", "comida"], ["children", "crianças"]], "phrases": [["I have a dog.", "Eu tenho um cachorro."], ["She eats an apple.", "Ela come uma maçã."], ["The books are on the table.", "Os livros estão na mesa."]]}, {"id": "presente", "title": "Presente simples", "emoji": "⏰", "rule": "Usado para <b>hábitos e rotina</b>. Com <b>he/she/it</b> acrescente <b>-s</b>: <i>he works</i>. Negativa: <b>do not</b> (don't) / <b>does not</b> (doesn't) + verbo base: <i>She doesn't work</i>. Pergunta: <b>Do/Does</b> + sujeito + verbo base: <i>Do you study English?</i>", "words": [["work", "trabalhar"], ["study", "estudar"], ["eat", "comer"], ["sleep", "dormir"], ["wake up", "acordar"], ["cook", "cozinhar"], ["read", "ler"], ["walk", "caminhar"]], "phrases": [["I wake up at six.", "Eu acordo às seis."], ["He works every day.", "Ele trabalha todos os dias."], ["Do you study English?", "Você estuda inglês?"]]}, {"id": "restaurante", "title": "Comida e restaurante", "emoji": "🍽️", "rule": "Para pedir com educação use <b>I would like</b> (I'd like): <i>I would like a coffee, please.</i> <b>I want</b> soa mais direto. Para pedir algo: <b>Can I have...?</b> Para pagar: <b>The bill, please.</b>", "words": [["menu", "cardápio"], ["bill", "conta"], ["coffee", "café"], ["bread", "pão"], ["rice", "arroz"], ["chicken", "frango"], ["juice", "suco"], ["dessert", "sobremesa"]], "phrases": [["I would like a coffee, please.", "Eu gostaria de um café, por favor."], ["Can I have the bill?", "Posso ver a conta?"], ["The food is delicious.", "A comida está deliciosa."]]}, {"id": "perguntas", "title": "Perguntas (Wh-)", "emoji": "❓", "rule": "Palavra interrogativa + auxiliar + sujeito + verbo: <b>Where do you live?</b> <b>What</b> = o que/qual, <b>where</b> = onde, <b>when</b> = quando, <b>who</b> = quem, <b>why</b> = por que, <b>how</b> = como. Com o verbo <i>to be</i> não precisa de do/does: <i>What is your name?</i>", "words": [["what", "o que"], ["where", "onde"], ["when", "quando"], ["who", "quem"], ["why", "por que"], ["how", "como"], ["which", "qual"], ["how much", "quanto custa"]], "phrases": [["What is your name?", "Qual é o seu nome?"], ["Where do you live?", "Onde você mora?"], ["How much is this?", "Quanto custa isto?"]]}, {"id": "passado", "title": "Passado simples", "emoji": "⏪", "rule": "Verbos regulares ganham <b>-ed</b>: <i>walk → walked</i>. Irregulares mudam: <i>go → went</i>, <i>eat → ate</i>, <i>see → saw</i>, <i>have → had</i>, <i>buy → bought</i>. Negativa: <b>did not</b> (didn't) + verbo base. Pergunta: <b>Did</b> + sujeito + verbo base: <i>Did you eat?</i>", "words": [["went", "foi / fui"], ["ate", "comeu / comi"], ["saw", "viu / vi"], ["had", "teve / tive"], ["bought", "comprou / comprei"], ["played", "jogou / tocou"], ["watched", "assistiu"], ["traveled", "viajou"]], "phrases": [["I went to the beach yesterday.", "Eu fui à praia ontem."], ["We watched a movie.", "Nós assistimos a um filme."], ["Did you eat?", "Você comeu?"]]}, {"id": "futuro", "title": "Futuro e planos", "emoji": "🚀", "rule": "<b>will</b> + verbo: decisões na hora e promessas (<i>I will help you</i>). <b>be going to</b> + verbo: planos já pensados (<i>We are going to travel</i>). Negativa: <i>will not (won't)</i> / <i>am/is/are not going to</i>.", "words": [["tomorrow", "amanhã"], ["next week", "semana que vem"], ["plan", "plano"], ["dream", "sonho"], ["trip", "viagem"], ["save money", "economizar dinheiro"], ["buy", "comprar"], ["build", "construir"]], "phrases": [["We are going to travel next year.", "Nós vamos viajar no ano que vem."], ["I will call you tomorrow.", "Eu ligo para você amanhã."], ["I want to save money.", "Eu quero economizar dinheiro."]]}];
+const EN_VOCAB=[["achieve", "alcançar, conquistar", "I want to achieve my goals this year.", "Verbos"], ["improve", "melhorar", "I practice every day to improve my English.", "Verbos"], ["keep going", "continuar, não desistir", "It's hard, but keep going.", "Verbos"], ["try", "tentar", "Let's try again.", "Verbos"], ["learn", "aprender", "I learn ten new words a week.", "Verbos"], ["remember", "lembrar", "I always remember my notes.", "Verbos"], ["forget", "esquecer", "Don't forget to study today.", "Verbos"], ["start", "começar", "I start studying at eight.", "Verbos"], ["finish", "terminar", "I will finish this lesson today.", "Verbos"], ["decide", "decidir", "I decided to learn to code.", "Verbos"], ["build", "construir", "I want to build my own app.", "Verbos"], ["fix", "consertar, corrigir", "I need to fix this bug.", "Verbos"], ["share", "compartilhar", "I share my code on GitHub.", "Verbos"], ["ask", "perguntar, pedir", "Don't be afraid to ask for help.", "Verbos"], ["wait", "esperar", "Please wait a moment.", "Verbos"], ["enjoy", "curtir, aproveitar", "I enjoy playing games.", "Verbos"], ["need", "precisar", "I need more practice.", "Verbos"], ["practice", "praticar", "Practice makes progress.", "Verbos"], ["give up", "desistir", "Never give up.", "Verbos"], ["figure out", "descobrir, entender", "I figured out the problem.", "Verbos"], ["get used to", "acostumar-se com", "I'm getting used to the routine.", "Verbos"], ["habit", "hábito", "Studying daily is a good habit.", "Disciplina"], ["routine", "rotina", "My morning routine is simple.", "Disciplina"], ["schedule", "agenda, cronograma", "I made a study schedule.", "Disciplina"], ["goal", "meta, objetivo", "My goal is to speak fluently.", "Disciplina"], ["deadline", "prazo final", "The deadline is Friday.", "Disciplina"], ["progress", "progresso", "I see progress every week.", "Disciplina"], ["effort", "esforço", "It takes effort.", "Disciplina"], ["discipline", "disciplina", "Discipline beats motivation.", "Disciplina"], ["motivation", "motivação", "Motivation comes and goes.", "Disciplina"], ["consistency", "constância", "Consistency is the key.", "Disciplina"], ["break", "pausa, intervalo", "Take a short break.", "Disciplina"], ["focus", "foco, focar", "I need to focus.", "Disciplina"], ["reminder", "lembrete", "I set a daily reminder.", "Disciplina"], ["challenge", "desafio", "This is a fun challenge.", "Disciplina"], ["mistake", "erro", "Mistakes help me learn.", "Disciplina"], ["step", "passo, etapa", "One step at a time.", "Disciplina"], ["bug", "erro de programação", "There is a bug in my game.", "Tecnologia"], ["code", "código", "I write code every day.", "Tecnologia"], ["function", "função", "This function adds two numbers.", "Tecnologia"], ["variable", "variável", "The variable stores my score.", "Tecnologia"], ["loop", "laço, repetição", "The loop runs ten times.", "Tecnologia"], ["file", "arquivo", "Save the file.", "Tecnologia"], ["repository", "repositório", "I created a new repository.", "Tecnologia"], ["commit", "registro de alterações (Git)", "I made a commit today.", "Tecnologia"], ["download", "baixar", "Download the file.", "Tecnologia"], ["update", "atualizar, atualização", "Update the app.", "Tecnologia"], ["password", "senha", "Never share your password.", "Tecnologia"], ["screen", "tela", "The screen is too bright.", "Tecnologia"], ["feature", "recurso, funcionalidade", "I added a new feature.", "Tecnologia"], ["score", "pontuação", "My score is 100.", "Jogos"], ["level", "fase, nível", "I reached level five.", "Jogos"], ["player", "jogador", "The player jumps over the wall.", "Jogos"], ["though", "embora, porém", "It's hard, though I like it.", "Dia a dia"], ["maybe", "talvez", "Maybe tomorrow.", "Dia a dia"], ["already", "já", "I already finished.", "Dia a dia"], ["still", "ainda", "I'm still learning.", "Dia a dia"], ["enough", "suficiente", "That's enough for today.", "Dia a dia"], ["sometimes", "às vezes", "Sometimes I feel tired.", "Dia a dia"], ["usually", "geralmente", "I usually wake up early.", "Dia a dia"], ["how about", "que tal", "How about studying now?", "Dia a dia"], ["looking forward to", "ansioso por", "I'm looking forward to the weekend.", "Dia a dia"]];
+
+// =====================================================================
+//  PRATICAR INGLÊS (estilo Duolingo): regras, áudio, escrita, pronúncia e quiz
+//  O progresso (XP, sequência, estrelas) fica salvo neste aparelho.
+// =====================================================================
+const PR_KEY = () => "nos_ingles_" + String(state.name || "").toLowerCase();
+function prLoad(){const base={xp:0,streak:0,last:"",units:{}};try{return Object.assign(base,JSON.parse(lsGet(PR_KEY())||"{}"));}catch(_){return base;}}
+function prSave(p){lsSet(PR_KEY(),JSON.stringify(p));}
+const shuffle = arr => { const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const normEn = s => String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let prev=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const cur=[i];for(let j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur;}return prev[n];}
+function similar(a,b){a=normEn(a);b=normEn(b);if(a===b)return 1;const d=lev(a,b);return 1-d/Math.max(a.length,b.length,1);}
+function speak(text){
+  if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined")return false;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.85;speechSynthesis.speak(u);return true;}catch(_){return false;}
+}
+const hasMic = () => !!(window.SpeechRecognition||window.webkitSpeechRecognition);
+function prUnitPool(id){
+  if(id==="vocab")return {words:EN_VOCAB.map(v=>[v[0],v[1]]),phrases:EN_VOCAB.filter(v=>v[2]).map(v=>[v[2],""])};
+  const u=EN_UNITS.find(x=>x.id===id);return {words:u.words,phrases:u.phrases};
+}
+function prBuild(id){
+  const {words,phrases}=prUnitPool(id);
+  const everyone=[...EN_UNITS.flatMap(u=>u.words),...EN_VOCAB.map(v=>[v[0],v[1]])];
+  const opts=(correct,idx)=>shuffle([correct,...shuffle([...new Set(everyone.map(w=>w[idx]).filter(x=>x!==correct))]).slice(0,3)]);
+  const w=shuffle(words);const take=n=>w.splice(0,Math.min(n,w.length));
+  const qs=[];
+  take(4).forEach(x=>qs.push({t:"mc-en",en:x[0],pt:x[1],options:opts(x[1],1),answer:x[1]}));
+  take(3).forEach(x=>qs.push({t:"mc-pt",en:x[0],pt:x[1],options:opts(x[0],0),answer:x[0]}));
+  const rest=shuffle([...words]);
+  rest.slice(0,2).forEach(x=>qs.push({t:"listen",en:x[0],pt:x[1],answer:x[0]}));
+  rest.slice(2,4).forEach(x=>qs.push({t:"write",en:x[0],pt:x[1],answer:x[0]}));
+  const ph=shuffle(phrases).slice(0,1);
+  ph.forEach(x=>qs.push({t:"speak",en:x[0],pt:x[1],answer:x[0]}));
+  return shuffle(qs.filter(q=>q.t!=="speak")).concat(qs.filter(q=>q.t==="speak"));
+}
+function prBadge(p){return `<div class="pr-stats"><span>⭐ ${p.xp} XP</span><span>🔥 ${p.streak} dia${p.streak===1?"":"s"} seguidos</span></div>`;}
+function renderPractice(){
+  const p=prLoad(),c=$("#pageContent");state.lesson=null;
+  const stars=n=>"★".repeat(n||0)+"☆".repeat(3-(n||0));
+  const card=(id,emoji,title,sub)=>`<button class="pr-unit" type="button" data-prunit="${id}"><span class="pr-emoji">${emoji}</span><b>${esc(title)}</b><small>${esc(sub)}</small><span class="pr-stars">${stars((p.units[id]||{}).stars)}</span></button>`;
+  c.innerHTML=`<p style="margin:0 0 12px"><button class="link-btn" type="button" data-open="ingles">← Voltar para Inglês</button></p>
+    <div class="page-header"><div><h1>🎓 Praticar inglês</h1><p>Regra, áudio, escrita e pronúncia. Faça uma lição por dia para manter a sequência.</p></div></div>
+    ${prBadge(p)}
+    <div class="pr-grid">${EN_UNITS.map((u,i)=>card(u.id,u.emoji,`${i+1}. ${u.title}`,`${u.words.length} palavras`)).join("")}${card("vocab","📚","Vocabulário do casal",`${EN_VOCAB.length} palavras`)}</div>
+    <p class="small" style="margin-top:14px">${("speechSynthesis" in window)?"🔊 Áudio disponível neste aparelho.":"⚠️ Este navegador não tem áudio de voz; use o Chrome."} ${hasMic()?"🎤 Reconhecimento de voz disponível.":"Para treinar a pronúncia por voz, use o Chrome no celular (sem isso, você confirma manualmente)."} O progresso fica salvo neste aparelho.</p>`;
+}
+function renderUnitView(id){
+  const c=$("#pageContent");const isV=id==="vocab";const u=isV?null:EN_UNITS.find(x=>x.id===id);
+  const list=isV?EN_VOCAB.map(v=>[v[0],v[1],v[3]]):u.words.map(w=>[w[0],w[1],""]);
+  c.innerHTML=`<p style="margin:0 0 12px"><button class="link-btn" type="button" data-prhome="1">← Unidades</button></p>
+   <div class="page-header"><div><h1>${isV?"📚 Vocabulário do casal":u.emoji+" "+esc(u.title)}</h1><p>${isV?"As palavras que escolhemos para estudar juntos.":"Leia a regra, ouça as palavras e depois faça a lição."}</p></div><button class="primary" type="button" data-prstart="${id}">▶ Começar lição</button></div>
+   ${isV?"":`<div class="panel"><p class="eyebrow">Regra</p><p style="margin:0;font-size:14px;line-height:1.6">${u.rule}</p></div>`}
+   <div class="panel"><p class="eyebrow">Palavras (toque no 🔊 para ouvir)</p><div class="list">${list.map(([en,pt,cat])=>`<div class="list-item"><div class="list-main"><strong>${esc(en)}</strong><div class="list-meta">${esc(pt)}${cat?" · "+esc(cat):""}</div></div><div class="list-side"><button class="icon-btn" type="button" data-prspeak="${esc(en)}" aria-label="Ouvir ${esc(en)}">🔊</button></div></div>`).join("")}</div></div>
+   ${isV?"":`<div class="panel"><p class="eyebrow">Frases</p><div class="list">${u.phrases.map(([en,pt])=>`<div class="list-item"><div class="list-main"><strong>${esc(en)}</strong><div class="list-meta">${esc(pt)}</div></div><div class="list-side"><button class="icon-btn" type="button" data-prspeak="${esc(en)}" aria-label="Ouvir">🔊</button></div></div>`).join("")}</div></div>`}`;
+}
+function startLesson(id){state.lesson={id,qs:prBuild(id),i:0,ok:0,done:false,answered:false};renderQuestion();}
+function renderQuestion(){
+  const L=state.lesson,c=$("#pageContent");
+  if(L.i>=L.qs.length){finishLesson();return;}
+  const q=L.qs[L.i];L.answered=false;
+  const pct=Math.round(L.i/L.qs.length*100);
+  let body="";
+  if(q.t==="mc-en")body=`<p class="pr-q">O que significa <b>${esc(q.en)}</b>? <button class="icon-btn" type="button" data-prspeak="${esc(q.en)}">🔊</button></p><div class="pr-opts">${q.options.map(o=>`<button class="secondary" type="button" data-propt="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+  else if(q.t==="mc-pt")body=`<p class="pr-q">Como se diz <b>${esc(q.pt)}</b> em inglês?</p><div class="pr-opts">${q.options.map(o=>`<button class="secondary" type="button" data-propt="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+  else if(q.t==="listen")body=`<p class="pr-q">🎧 Ouça e escreva em inglês o que você ouviu. <button class="primary" type="button" data-prspeak="${esc(q.en)}">🔊 Ouvir</button></p><form id="prForm"><input id="prInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Digite aqui"><button class="primary" type="submit">Verificar</button></form>`;
+  else if(q.t==="write")body=`<p class="pr-q">✍️ Escreva em inglês: <b>${esc(q.pt)}</b></p><form id="prForm"><input id="prInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Digite aqui"><button class="primary" type="submit">Verificar</button></form>`;
+  else body=`<p class="pr-q">🎤 Pronúncia: leia em voz alta</p><p class="pr-say">${esc(q.en)}</p>${q.pt?`<p class="small">${esc(q.pt)}</p>`:""}<div class="pr-opts"><button class="secondary" type="button" data-prspeak="${esc(q.en)}">🔊 Ouvir modelo</button>${hasMic()?`<button class="primary" type="button" data-prmic="1">🎤 Falar agora</button>`:`<button class="primary" type="button" data-prself="1">Repeti em voz alta ✔</button>`}<button class="secondary" type="button" data-prskip="1">Pular</button></div>`;
+  c.innerHTML=`<p style="margin:0 0 10px"><button class="link-btn" type="button" data-prhome="1">✕ Sair da lição</button></p><div class="bar" aria-label="progresso"><i style="width:${pct}%"></i></div><p class="small" style="margin:6px 0 12px">Pergunta ${L.i+1} de ${L.qs.length}</p><div class="panel pr-card">${body}<div id="prFeedback" class="pr-feedback" aria-live="polite"></div></div>`;
+  if(q.t==="mc-en"||q.t==="listen")speak(q.en);
+  const inp=$("#prInput");if(inp)inp.focus();
+}
+function prAnswer(correct,extra){
+  const L=state.lesson;if(!L||L.answered)return;L.answered=true;
+  const q=L.qs[L.i];if(correct)L.ok++;
+  document.querySelectorAll("[data-propt]").forEach(b=>{b.disabled=true;if(b.dataset.propt===q.answer)b.classList.add("pr-right");else if(!correct&&b===extra)b.classList.add("pr-wrong");});
+  const f=$("#prFeedback");
+  f.innerHTML=`<p class="${correct?"pr-ok":"pr-no"}">${correct?"✔ Muito bem!":"✘ Resposta: <b>"+esc(q.answer)+"</b>"}${q.t!=="mc-pt"&&q.pt?` <span class="small">(${esc(q.pt)})</span>`:""}</p><button class="primary" type="button" data-prnext="1">${L.i+1>=L.qs.length?"Ver resultado":"Continuar"}</button>`;
+  const nb=$("[data-prnext]");if(nb)nb.focus();
+}
+function prCheckTyped(){
+  const L=state.lesson,q=L.qs[L.i],v=($("#prInput")||{}).value||"";if(!v.trim())return;
+  const s=similar(v,q.answer);
+  prAnswer(s>=1||(s>=.85&&normEn(q.answer).length>=5));
+  if(s<1&&s>=.85&&normEn(q.answer).length>=5){const f=$("#prFeedback p");if(f)f.innerHTML="✔ Quase! O certo é <b>"+esc(q.answer)+"</b>";}
+  const form=$("#prForm");if(form)form.querySelectorAll("input,button").forEach(e=>e.disabled=true);
+}
+function prListen(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
+  const q=state.lesson.qs[state.lesson.i];const r=new SR();r.lang="en-US";r.interimResults=false;r.maxAlternatives=3;
+  const f=$("#prFeedback");f.innerHTML='<p class="small">🎤 Ouvindo… fale agora.</p>';
+  r.onresult=e=>{const alts=[...e.results[0]].map(a=>a.transcript);const best=Math.max(...alts.map(a=>similar(a,q.answer)));
+    prAnswer(best>=.8);const fb=$("#prFeedback p");if(fb)fb.innerHTML=(best>=.8?"✔ Ótima pronúncia!":"✘ Entendi: “"+esc(alts[0])+"”. Tente de novo ouvindo o modelo.")+(best>=.8?"":"");};
+  r.onerror=()=>{f.innerHTML='<p class="pr-no">Não consegui ouvir. Permita o microfone ou use “Pular”.</p>';};
+  try{r.start();}catch(_){}
+}
+function finishLesson(){
+  const L=state.lesson,c=$("#pageContent"),p=prLoad();
+  const pct=Math.round(L.ok/L.qs.length*100),stars=pct>=90?3:pct>=70?2:pct>=40?1:0,xp=L.ok*10+(stars===3?10:0);
+  p.xp+=xp;const today=todayISO();
+  if(p.last!==today){const y=new Date(Date.now()-new Date().getTimezoneOffset()*60000-86400000).toISOString().slice(0,10);p.streak=p.last===y?p.streak+1:1;p.last=today;}
+  const prev=p.units[L.id]||{};p.units[L.id]={stars:Math.max(prev.stars||0,stars),best:Math.max(prev.best||0,pct)};prSave(p);
+  c.innerHTML=`<div class="panel" style="text-align:center"><p style="font-size:42px;margin:0">${stars===3?"🏆":stars>=1?"🎉":"💪"}</p><h2 style="font-family:Georgia,serif">${L.ok} de ${L.qs.length} certas (${pct}%)</h2><p class="pr-stars" style="font-size:26px">${"★".repeat(stars)}${"☆".repeat(3-stars)}</p><p>+${xp} XP · 🔥 ${p.streak} dia${p.streak===1?"":"s"} seguidos</p><div class="settings-actions" style="justify-content:center"><button class="primary" type="button" data-prstart="${L.id}">Fazer outra lição</button><button class="secondary" type="button" data-prhome="1">Unidades</button></div></div>`;
+  state.lesson=null;
+}
+document.addEventListener("submit",event=>{if(event.target&&event.target.id==="prForm"){event.preventDefault();prCheckTyped();}});
+
 // =====================================================================
 //  CLIQUES (uma única "escuta" para todos os botões gerados pela página)
 // =====================================================================
@@ -972,6 +1121,16 @@ document.addEventListener("click",event=>{
   if((el=t.closest("[data-addcat]"))){openEntry("amor");const s=$("#formFields [name=category]");if(s)s.value=el.dataset.addcat;return;}
   if((el=t.closest("[data-add]"))){openEntry(el.dataset.add||state.page);return;}
   if((el=t.closest("[data-edit]"))){const row=(state.cache[state.page]||[]).find(r=>r.id===el.dataset.edit);if(row)openEntry(state.page,{record:row});return;}
+  if((el=t.closest("[data-deposit]"))){depositGoal(el.dataset.deposit);return;}
+  if((el=t.closest("[data-prunit]"))){renderUnitView(el.dataset.prunit);return;}
+  if((el=t.closest("[data-prstart]"))){startLesson(el.dataset.prstart);return;}
+  if((el=t.closest("[data-prhome]"))){renderPractice();return;}
+  if((el=t.closest("[data-prspeak]"))){if(!speak(el.dataset.prspeak))showToast("Este navegador não tem áudio de voz.");return;}
+  if((el=t.closest("[data-propt]"))){const q=state.lesson&&state.lesson.qs[state.lesson.i];if(q)prAnswer(el.dataset.propt===q.answer,el);return;}
+  if((el=t.closest("[data-prnext]"))){state.lesson.i++;renderQuestion();return;}
+  if((el=t.closest("[data-prmic]"))){prListen();return;}
+  if((el=t.closest("[data-prself]"))){prAnswer(true);return;}
+  if((el=t.closest("[data-prskip]"))){prAnswer(false);return;}
   if((el=t.closest("[data-del]"))){deleteRecord(el.dataset.del);return;}
   if((el=t.closest("[data-fintab]"))){state.finTab=el.dataset.fintab;renderTop("financas");applyFinTab("financas");return;}
   if((el=t.closest("[data-savelimit]"))){const v=num($("#finLimit").value);if(v>0)lsSet("nos_limite_gastos",String(v));else lsDel("nos_limite_gastos");renderTop("financas");applyFinTab("financas");showToast("Limite salvo.");return;}
